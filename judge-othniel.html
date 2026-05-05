@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OTHNIEL · עָתְנִיאֵל — Judge 1 · The First Saviour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700;900&family=Frank+Ruhl+Libre:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { ink:'#050810', deep:'#0a1628', mid:'#11203a', slate:'#1a2c4a',
+      gold:'#d4b06a', gold2:'#e8d5a0', parch:'#ece1c4', ember:'#c45a3a', heroclr:'#3b6ea8' },
+    fontFamily: { display:['Cinzel','"Noto Serif KR"','serif'], serif:['"Cormorant Garamond"','"Frank Ruhl Libre"','serif'], hebrew:['"Frank Ruhl Libre"','serif'], sans:['Inter','"Noto Serif KR"','sans-serif'] }
+  }}}
+</script>
+<style>
+  html,body { background:#050810; color:#ece1c4; }
+  body { font-family: Inter,'Noto Serif KR',sans-serif; }
+  .display { font-family: Cinzel,'Noto Serif KR',serif; letter-spacing:.05em; }
+  .serif { font-family:'Cormorant Garamond','Frank Ruhl Libre',serif; }
+  .hebrew { font-family:'Frank Ruhl Libre',serif; direction:rtl; }
+  html { scroll-behavior:smooth; }
+  .scene { position:relative; min-height:92vh;
+    background:
+      radial-gradient(ellipse 1200px 600px at 30% 25%, rgba(59,110,168,.4), transparent 70%),
+      radial-gradient(ellipse 800px 400px at 80% 60%, rgba(212,176,106,.25), transparent 70%),
+      linear-gradient(180deg,#050810 0%,#0a1628 50%,#1a2c4a 100%);
+    overflow:hidden;
+  }
+  .stars{ position:absolute; inset:0;
+    background-image:
+      radial-gradient(1px 1px at 12% 13%, rgba(232,213,160,.7), transparent 60%),
+      radial-gradient(1px 1px at 78% 22%, rgba(232,213,160,.5), transparent 60%),
+      radial-gradient(1.5px 1.5px at 42% 70%, rgba(255,255,255,.6), transparent 60%),
+      radial-gradient(1px 1px at 60% 8%, rgba(232,213,160,.6), transparent 60%);
+  }
+  .ornate-line { height:1px; background: linear-gradient(90deg, transparent, #d4b06a 20%, #d4b06a 80%, transparent); }
+  .gold-frame { background: linear-gradient(#0a1628,#0a1628) padding-box, linear-gradient(135deg,#d4b06a 0%,#6a4f25 50%,#d4b06a 100%) border-box; border:1px solid transparent; }
+  .text-shadow-gold { text-shadow: 0 0 18px rgba(212,176,106,.45), 0 0 60px rgba(59,110,168,.3); }
+  .vignette { background: radial-gradient(ellipse at center, transparent 50%, rgba(5,8,16,.95) 100%); }
+  .stat-bar { height:6px; background: rgba(232,213,160,.1); position:relative; overflow:hidden; }
+  .stat-fill { height:100%; background:linear-gradient(90deg,#d4b06a,#3b6ea8); }
+  .drop::first-letter { font-family:Cinzel,serif; float:left; font-size:5rem; line-height:.85; padding-right:.5rem; padding-top:.3rem; color:#d4b06a; }
+  .chapter-num { font-family:Cinzel,serif; color:rgba(212,176,106,.18); font-size:14rem; line-height:.8; font-weight:900; }
+  .sigil-big { width:180px; height:180px; background: radial-gradient(circle at center, rgba(59,110,168,.5), transparent 70%); position:relative; border-radius:50%; filter: drop-shadow(0 0 60px rgba(59,110,168,.4)); }
+  .sigil-big::before { content:'ע'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Frank Ruhl Libre',serif; font-size:120px; color:#ece1c4; text-shadow: 0 0 40px rgba(59,110,168,.8), 0 0 80px rgba(212,176,106,.6); }
+  .sigil-big::after { content:''; position:absolute; inset:-10px; border:1px solid rgba(212,176,106,.4); border-radius:50%; animation:spin 60s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .verse { position:relative; padding-left:2.5rem; }
+  .verse::before { content:attr(data-v); position:absolute; left:0; top:.25rem; font-family:Cinzel,serif; font-size:.7rem; color:#d4b06a; letter-spacing:.2em; }
+  .illust-plate { aspect-ratio:21/9; min-height:260px;
+    background: radial-gradient(ellipse at center, rgba(59,110,168,.07) 0%, rgba(10,22,40,.95) 70%), linear-gradient(135deg,#0a1628 0%,#11203a 100%);
+    position:relative; }
+  .illust-plate::before { content:""; position:absolute; inset:14px; border:1px dashed rgba(212,176,106,.18); pointer-events:none; }
+  .illust-corner { position:absolute; width:18px; height:18px; border-color:#d4b06a; }
+  .illust-corner.tl{top:6px;left:6px;border-top:2px solid;border-left:2px solid;}
+  .illust-corner.tr{top:6px;right:6px;border-top:2px solid;border-right:2px solid;}
+  .illust-corner.bl{bottom:6px;left:6px;border-bottom:2px solid;border-left:2px solid;}
+  .illust-corner.br{bottom:6px;right:6px;border-bottom:2px solid;border-right:2px solid;}
+  .illust-glyph { font-family:'Frank Ruhl Libre',serif; font-size:96px; line-height:1; color:rgba(232,213,160,.4); text-shadow:0 0 30px rgba(212,176,106,.4); }
+  .kbd-hint{ position:fixed; bottom:16px; right:16px; z-index:60; display:flex; gap:6px; align-items:center; padding:8px 12px; background:rgba(5,8,16,.85); backdrop-filter:blur(10px); border:1px solid rgba(212,176,106,.3); border-radius:4px; font-family:Cinzel,serif; font-size:10px; letter-spacing:.15em; color:rgba(232,213,160,.7); }
+  kbd { display:inline-block; padding:2px 7px; background:rgba(212,176,106,.12); border:1px solid rgba(212,176,106,.35); border-radius:3px; font-family:monospace; font-size:11px; color:#e8d5a0; }
+  #shortcut-help{ position:fixed; inset:0; z-index:80; background:rgba(5,8,16,.92); backdrop-filter:blur(16px); display:flex; align-items:center; justify-content:center; }
+  #shortcut-help.hidden{ display:none; }
+  @media (max-width: 767px) { .kbd-hint { display:none; } }
+</style>
+</head>
+<body>
+<header class="fixed top-0 inset-x-0 z-50 border-b border-gold/20 backdrop-blur-md bg-ink/70">
+  <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+    <a href="judges-roster.html" class="display tracking-[0.3em] text-xs text-parch/80 hover:text-gold2 transition">← BACK TO ROSTER</a>
+    <div class="hidden md:flex items-center gap-2 text-[11px] tracking-[0.3em] uppercase text-parch/50">
+      <a href="judges-roster.html" class="hover:text-gold">ROSTER</a><span>/</span><span class="text-gold/60">JUDGES</span><span>/</span><span class="text-gold2">OTHNIEL</span>
+    </div>
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">01 / 12</div>
+  </div>
+</header>
+<section class="scene pt-20">
+  <div class="stars"></div>
+  <div class="absolute inset-0 vignette pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto px-6 pt-24 pb-12 text-center">
+    <div class="display text-gold/60 tracking-[0.5em] text-[11px]">— JUDGE ONE — THE FIRST SAVIOUR —</div>
+    <div class="mt-12 flex justify-center"><div class="sigil-big"></div></div>
+    <h1 class="display text-7xl md:text-[10rem] text-parch text-shadow-gold leading-[0.85] uppercase mt-10">OTHNIEL</h1>
+    <div class="hebrew text-5xl md:text-7xl text-gold mt-6 tracking-wider">עָתְנִיאֵל</div>
+    <div class="ornate-line my-10 max-w-md mx-auto"></div>
+    <p class="serif italic text-2xl md:text-3xl text-parch/85 max-w-3xl mx-auto leading-snug">"여호와의 영이 그에게 임하셨으므로<br/>그가 이스라엘의 사사가 되어 나가서 싸울 때에…"</p>
+    <p class="text-[11px] tracking-[0.4em] text-gold/70 mt-3">JUDGES 3:10</p>
+    <div class="mt-14 flex flex-wrap justify-center gap-3">
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">CLASS · LIBERATOR</span>
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">TRIBE · JUDAH</span>
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">JUDGES 3:7-11</span>
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">PEACE · 40 YEARS</span>
+    </div>
+  </div>
+</section>
+<nav class="sticky top-12 z-40 border-y border-gold/20 bg-ink/90 backdrop-blur-md">
+  <div class="max-w-7xl mx-auto px-6 flex justify-center overflow-x-auto">
+    <div class="flex gap-1 md:gap-3">
+      <a href="#origin" class="px-4 md:px-6 py-4 display tracking-[0.25em] text-[11px] text-parch/60 border-b-2 border-transparent hover:text-gold2 hover:border-gold/40 transition whitespace-nowrap">I · ORIGIN</a>
+      <a href="#bride" class="px-4 md:px-6 py-4 display tracking-[0.25em] text-[11px] text-parch/60 border-b-2 border-transparent hover:text-gold2 hover:border-gold/40 transition whitespace-nowrap">II · BRIDE-WON</a>
+      <a href="#battle" class="px-4 md:px-6 py-4 display tracking-[0.25em] text-[11px] text-parch/60 border-b-2 border-transparent hover:text-gold2 hover:border-gold/40 transition whitespace-nowrap">III · BATTLE</a>
+      <a href="#reign" class="px-4 md:px-6 py-4 display tracking-[0.25em] text-[11px] text-parch/60 border-b-2 border-transparent hover:text-gold2 hover:border-gold/40 transition whitespace-nowrap">IV · REIGN</a>
+      <a href="#legacy" class="px-4 md:px-6 py-4 display tracking-[0.25em] text-[11px] text-parch/60 border-b-2 border-transparent hover:text-gold2 hover:border-gold/40 transition whitespace-nowrap">V · LEGACY</a>
+    </div>
+  </div>
+</nav>
+<section class="border-b border-gold/15 bg-deep/60">
+  <div class="max-w-7xl mx-auto px-6 py-12 grid lg:grid-cols-3 gap-10">
+    <div>
+      <div class="display text-gold tracking-[0.4em] text-[11px]">— PROFILE —</div>
+      <div class="text-parch text-sm space-y-2 serif mt-3">
+        <div class="flex justify-between border-b border-gold/10 py-2"><span class="text-parch/60">Father</span><span>Kenaz · 그나스</span></div>
+        <div class="flex justify-between border-b border-gold/10 py-2"><span class="text-parch/60">Uncle</span><span>Caleb · 갈렙</span></div>
+        <div class="flex justify-between border-b border-gold/10 py-2"><span class="text-parch/60">Wife</span><span>Achsah · 악사</span></div>
+        <div class="flex justify-between border-b border-gold/10 py-2"><span class="text-parch/60">Adversary</span><span>Cushan-Rishathaim of Aram</span></div>
+        <div class="flex justify-between border-b border-gold/10 py-2"><span class="text-parch/60">Yoke</span><span>8 years (3:8)</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="display text-gold tracking-[0.4em] text-[11px]">— STATS —</div>
+      <div class="space-y-3 mt-3">
+        <div><div class="flex justify-between text-[11px] tracking-[0.25em] uppercase text-parch/70 mb-1"><span>Faith</span><span class="text-gold2">9</span></div><div class="stat-bar"><div class="stat-fill" style="width:90%"></div></div></div>
+        <div><div class="flex justify-between text-[11px] tracking-[0.25em] uppercase text-parch/70 mb-1"><span>Valor</span><span class="text-gold2">9</span></div><div class="stat-bar"><div class="stat-fill" style="width:90%"></div></div></div>
+        <div><div class="flex justify-between text-[11px] tracking-[0.25em] uppercase text-parch/70 mb-1"><span>Discipline</span><span class="text-gold2">9</span></div><div class="stat-bar"><div class="stat-fill" style="width:90%"></div></div></div>
+        <div><div class="flex justify-between text-[11px] tracking-[0.25em] uppercase text-parch/70 mb-1"><span>Leadership</span><span class="text-gold2">8</span></div><div class="stat-bar"><div class="stat-fill" style="width:80%"></div></div></div>
+        <div><div class="flex justify-between text-[11px] tracking-[0.25em] uppercase text-parch/70 mb-1"><span>Cunning</span><span class="text-gold2">7</span></div><div class="stat-bar"><div class="stat-fill" style="width:70%"></div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="display text-gold tracking-[0.4em] text-[11px]">— ABILITIES —</div>
+      <ul class="space-y-2 text-sm serif text-parch/85 mt-3">
+        <li class="flex gap-2"><span class="text-gold">⚔</span> <span><b class="text-gold2">City-Taker</b> — 기럇 세벨 점령 (Joshua 15:17)</span></li>
+        <li class="flex gap-2"><span class="text-gold">💧</span> <span><b class="text-gold2">Bridal Springs</b> — 악사를 위한 위·아래 샘 (15:19)</span></li>
+        <li class="flex gap-2"><span class="text-gold">🌬</span> <span><b class="text-gold2">Spirit-Bearer</b> — 사사기 첫 영의 강림 (3:10)</span></li>
+        <li class="flex gap-2"><span class="text-gold">🛡</span> <span><b class="text-gold2">King-Defeater</b> — 구산 리사다임 격파</span></li>
+        <li class="flex gap-2"><span class="text-gold">🕊</span> <span><b class="text-gold2">First Pattern</b> — 모든 사사의 모범</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section id="origin" class="relative py-32 border-b border-gold/15">
+  <div class="absolute top-10 right-6 chapter-num select-none">I</div>
+  <div class="max-w-5xl mx-auto px-6 relative">
+    <div class="display text-gold tracking-[0.5em] text-xs">CHAPTER ONE</div>
+    <h2 class="display text-5xl md:text-7xl text-parch mt-2 uppercase">Origin</h2>
+    <div class="serif italic text-gold2 text-2xl mt-2">— 갈렙의 조카, 그나스의 아들 —</div>
+    <div class="ornate-line my-8 max-w-xs"></div>
+    <div class="illust-plate gold-frame rounded-sm my-10 overflow-hidden">
+      <img src="images/othniel-origin.png" alt="Scene I — Of the Line of Kenaz" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+      <span class="illust-corner tl z-10"></span><span class="illust-corner tr z-10"></span>
+      <span class="illust-corner bl z-10"></span><span class="illust-corner br z-10"></span>
+      <div class="absolute inset-x-0 bottom-3 text-center z-10">
+        <div class="display text-gold tracking-[0.4em] text-[10px] inline-block px-3 py-1.5 bg-ink/70 backdrop-blur-sm rounded-sm">— SCENE I · OF THE LINE OF KENAZ —</div>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-12 gap-8 items-start">
+      <div class="md:col-span-7 serif text-parch/90 text-lg leading-relaxed space-y-5">
+        <p class="drop">유다 지파 갈렙의 동생 그나스의 아들. 갈렙은 12 정탐꾼 중 하나로 가나안 점령을 끝까지 신뢰한 인물 — 그 가문의 후예가 옷니엘이었다.</p>
+        <p>여호수아의 시대가 끝나고, 그 세대가 다 죽고, <span class="text-gold2">"여호와를 알지 못하는 다른 세대"</span>가 일어났을 때 (Judg 2:10), 이스라엘은 곧 길을 잃었다. 첫 압제자, 메소포타미아의 왕 구산 리사다임이 8년간 다스렸다.</p>
+      </div>
+      <aside class="md:col-span-5 gold-frame rounded-sm p-6 bg-deep/40">
+        <div class="display text-gold tracking-[0.3em] text-[11px] mb-3">— THE FIRST CYCLE —</div>
+        <ul class="space-y-3 text-parch/85 text-sm serif">
+          <li class="verse" data-v="I.">악을 행하다 (3:7)</li>
+          <li class="verse" data-v="II.">구산 리사다임에게 팔리다 (3:8)</li>
+          <li class="verse" data-v="III.">8년 압제 후 부르짖다 (3:9)</li>
+          <li class="verse" data-v="IV.">구원자 옷니엘이 일어나다 (3:9)</li>
+        </ul>
+        <p class="text-[12px] text-parch/60 mt-4 italic">사사기의 모든 사이클이 여기서 패턴을 시작한다.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+<section id="bride" class="relative py-32 border-b border-gold/15 bg-deep/40">
+  <div class="absolute top-10 right-6 chapter-num select-none">II</div>
+  <div class="max-w-5xl mx-auto px-6 relative">
+    <div class="display text-gold tracking-[0.5em] text-xs">CHAPTER TWO</div>
+    <h2 class="display text-5xl md:text-7xl text-parch mt-2 uppercase">Bride-Won</h2>
+    <div class="serif italic text-gold2 text-2xl mt-2">— 기럇 세벨, 그리고 악사 —</div>
+    <div class="ornate-line my-8 max-w-xs"></div>
+    <div class="illust-plate gold-frame rounded-sm my-10 overflow-hidden">
+      <img src="images/othniel-bride.png" alt="Scene II — The City of the Book" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+      <span class="illust-corner tl z-10"></span><span class="illust-corner tr z-10"></span>
+      <span class="illust-corner bl z-10"></span><span class="illust-corner br z-10"></span>
+      <div class="absolute inset-x-0 bottom-3 text-center z-10">
+        <div class="display text-gold tracking-[0.4em] text-[10px] inline-block px-3 py-1.5 bg-ink/70 backdrop-blur-sm rounded-sm">— SCENE II · THE CITY OF THE BOOK —</div>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-12 gap-8">
+      <div class="md:col-span-7 serif text-parch/90 text-lg leading-relaxed space-y-5">
+        <p class="drop">사사가 되기 전, 그의 첫 시험은 사사기가 아니라 여호수아서에 기록된다. 갈렙이 헤브론을 정복할 때 — "기럇 세벨(책의 성)을 쳐서 빼앗는 자에게 내가 내 딸 악사를 아내로 주리라."</p>
+        <p>옷니엘이 그 성을 쳐서 빼앗았다. 그래서 갈렙이 자기 딸을 그에게 주었다.</p>
+        <p>악사는 결혼하며 아버지께 청한다 — "내게 복을 주소서. 아버지께서 나를 남방 땅으로 보내시니, 샘물도 내게 주소서." 갈렙은 <span class="text-gold2">윗 샘과 아랫 샘</span>을 그녀에게 주었다.</p>
+      </div>
+      <blockquote class="md:col-span-5 gold-frame rounded-sm p-8 bg-ink/60">
+        <div class="display text-gold tracking-[0.3em] text-[11px] mb-3">— THE PRIZE —</div>
+        <div class="serif italic text-xl text-parch leading-snug">"내게 샘물을 주소서.<br/><span class="text-gold2">윗 샘과 아랫 샘을…"</span></div>
+        <div class="ornate-line my-4"></div>
+        <p class="text-[12px] tracking-[0.3em] uppercase text-gold/70">Joshua 15:19</p>
+        <p class="text-parch/70 text-sm serif italic mt-3">— 사사가 되기 전, 이미 가정과 땅을 얻은 자.</p>
+      </blockquote>
+    </div>
+  </div>
+</section>
+<section id="battle" class="relative py-32 border-b border-gold/15">
+  <div class="absolute top-10 right-6 chapter-num select-none">III</div>
+  <div class="max-w-5xl mx-auto px-6 relative">
+    <div class="display text-gold tracking-[0.5em] text-xs">CHAPTER THREE</div>
+    <h2 class="display text-5xl md:text-7xl text-parch mt-2 uppercase">Battle</h2>
+    <div class="serif italic text-gold2 text-2xl mt-2">— 메소포타미아 왕을 꺾다 —</div>
+    <div class="ornate-line my-8 max-w-xs"></div>
+    <div class="illust-plate gold-frame rounded-sm my-10 overflow-hidden">
+      <img src="images/othniel-battle.png" alt="Scene III — Against Cushan-Rishathaim" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+      <span class="illust-corner tl z-10"></span><span class="illust-corner tr z-10"></span>
+      <span class="illust-corner bl z-10"></span><span class="illust-corner br z-10"></span>
+      <div class="absolute inset-x-0 bottom-3 text-center z-10">
+        <div class="display text-gold tracking-[0.4em] text-[10px] inline-block px-3 py-1.5 bg-ink/70 backdrop-blur-sm rounded-sm">— SCENE III · AGAINST CUSHAN-RISHATHAIM —</div>
+      </div>
+    </div>
+    <p class="serif text-parch/90 text-lg leading-relaxed mb-12 max-w-3xl drop">이스라엘 자손이 부르짖자, 여호와께서 한 구원자를 일으키셨다. 본문은 짧다. 그러나 결정적이다.</p>
+    <blockquote class="serif italic text-2xl md:text-3xl text-gold2 leading-snug border-l-2 border-gold pl-6 my-8 max-w-3xl">
+      "여호와의 영이 그에게 임하셨으므로<br/>
+      그가 이스라엘의 사사가 되어 나가서 싸울 때에<br/>
+      <span class="text-parch">여호와께서 메소포타미아 왕 구산 리사다임을 그의 손에 넘겨 주시매<br/>옷니엘의 손이 구산 리사다임을 이기니라."</span>
+    </blockquote>
+    <p class="text-[11px] tracking-[0.3em] text-gold/70 mt-3">JUDGES 3:10</p>
+    <div class="grid md:grid-cols-3 gap-px bg-gold/20 mt-12">
+      <article class="bg-deep p-8"><div class="display text-6xl text-heroclr">1st</div><h3 class="display text-2xl text-parch mt-3 uppercase">Judge</h3><p class="serif text-parch/75 mt-2 text-[15px]">사사기 시대의 첫 구원자.</p></article>
+      <article class="bg-deep p-8"><div class="display text-6xl text-heroclr">1st</div><h3 class="display text-2xl text-parch mt-3 uppercase">Spirit</h3><p class="serif text-parch/75 mt-2 text-[15px]">"여호와의 영이 임함" — 사사기에서 처음 등장하는 표현.</p></article>
+      <article class="bg-deep p-8"><div class="display text-6xl text-heroclr">8 → 40y</div><h3 class="display text-2xl text-parch mt-3 uppercase">Yoke To Rest</h3><p class="serif text-parch/75 mt-2 text-[15px]">8년 압제가 끊기고, 40년 평화가 임함.</p></article>
+    </div>
+  </div>
+</section>
+<section id="reign" class="relative py-32 border-b border-gold/15 bg-deep/40">
+  <div class="absolute top-10 right-6 chapter-num select-none">IV</div>
+  <div class="max-w-5xl mx-auto px-6 relative">
+    <div class="display text-gold tracking-[0.5em] text-xs">CHAPTER FOUR</div>
+    <h2 class="display text-5xl md:text-7xl text-parch mt-2 uppercase">Reign</h2>
+    <div class="serif italic text-gold2 text-2xl mt-2">— 그 땅이 평온하다 —</div>
+    <div class="ornate-line my-8 max-w-xs"></div>
+    <div class="illust-plate gold-frame rounded-sm my-10 overflow-hidden">
+      <img src="images/othniel-reign.png" alt="Scene IV — Forty Years of Shalom" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+      <span class="illust-corner tl z-10"></span><span class="illust-corner tr z-10"></span>
+      <span class="illust-corner bl z-10"></span><span class="illust-corner br z-10"></span>
+      <div class="absolute inset-x-0 bottom-3 text-center z-10">
+        <div class="display text-gold tracking-[0.4em] text-[10px] inline-block px-3 py-1.5 bg-ink/70 backdrop-blur-sm rounded-sm">— SCENE IV · FORTY YEARS OF SHALOM —</div>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-12 gap-8">
+      <div class="md:col-span-7 serif text-parch/90 text-lg leading-relaxed space-y-5">
+        <p class="drop">"그 땅이 평온한 지 40년이라" — 사사기에서 가장 자주 반복될 후렴구가 처음으로 울린다. 옷니엘은 본문에 어떤 흠도 남기지 않는다.</p>
+        <p>그는 죄도, 우상도, 비극적 서원도, 무너진 신전도, 들릴라도 만나지 않는다. 그저 사사로 살았고, 그 땅이 쉬었고, 그가 죽었다.</p>
+        <p>그래서 본문은 그를 모든 사사의 <span class="text-gold2">기준선</span>으로 세운다.</p>
+      </div>
+      <aside class="md:col-span-5 gold-frame rounded-sm p-6 bg-deep/40">
+        <div class="display text-gold tracking-[0.3em] text-[11px] mb-3">— THE PATTERN —</div>
+        <ul class="space-y-3 text-parch/85 text-sm serif">
+          <li class="verse" data-v="I.">압제 → 부르짖음</li>
+          <li class="verse" data-v="II.">구원자 일어남</li>
+          <li class="verse" data-v="III.">여호와의 영이 임함</li>
+          <li class="verse" data-v="IV.">대적을 이김</li>
+          <li class="verse" data-v="V.">땅의 평온 (X년)</li>
+          <li class="verse" data-v="VI.">사사가 죽음</li>
+        </ul>
+        <p class="text-[12px] text-parch/60 mt-4 italic">— 이후 11명의 사사가 이 6단계를 변주해간다.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+<section id="legacy" class="relative py-32 border-b border-gold/15">
+  <div class="absolute top-10 right-6 chapter-num select-none">V</div>
+  <div class="max-w-5xl mx-auto px-6 relative">
+    <div class="display text-gold tracking-[0.5em] text-xs">CHAPTER FIVE</div>
+    <h2 class="display text-5xl md:text-7xl text-parch mt-2 uppercase">Legacy</h2>
+    <div class="serif italic text-gold2 text-2xl mt-2">— 시작이 곧 모범 —</div>
+    <div class="ornate-line my-8 max-w-xs"></div>
+    <div class="illust-plate gold-frame rounded-sm my-10 overflow-hidden">
+      <img src="images/othniel-legacy.png" alt="Scene V — The First of the Twelve" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+      <span class="illust-corner tl z-10"></span><span class="illust-corner tr z-10"></span>
+      <span class="illust-corner bl z-10"></span><span class="illust-corner br z-10"></span>
+      <div class="absolute inset-x-0 bottom-3 text-center z-10">
+        <div class="display text-gold tracking-[0.4em] text-[10px] inline-block px-3 py-1.5 bg-ink/70 backdrop-blur-sm rounded-sm">— SCENE V · THE FIRST OF THE TWELVE —</div>
+      </div>
+    </div>
+    <div class="serif text-parch/90 text-lg leading-relaxed space-y-6 max-w-3xl">
+      <p class="drop">그가 죽은 후 — 본문은 가차 없이 다음 절로 넘어간다. "이스라엘 자손이 또 여호와의 목전에 악을 행하니라" (3:12).</p>
+      <p>그러나 그가 남긴 것은 흔적이 아니라 <span class="text-gold2">패턴</span>이다. 부르짖으면 응답하시고, 영을 부으시고, 한 사람을 일으키신다는 것. 그 첫 증거가 옷니엘이다.</p>
+    </div>
+    <div class="mt-16 grid md:grid-cols-3 gap-px bg-gold/20">
+      <div class="bg-deep p-8 text-center"><div class="display text-5xl text-gold">5v</div><div class="text-[11px] tracking-[0.3em] uppercase text-parch/60 mt-2">Verses In Judges</div></div>
+      <div class="bg-deep p-8 text-center"><div class="display text-5xl text-gold">40y</div><div class="text-[11px] tracking-[0.3em] uppercase text-parch/60 mt-2">Years Of Peace</div></div>
+      <div class="bg-deep p-8 text-center"><div class="display text-5xl text-gold">I</div><div class="text-[11px] tracking-[0.3em] uppercase text-parch/60 mt-2">First Of The Twelve</div></div>
+    </div>
+  </div>
+</section>
+<section class="border-b border-gold/15 bg-ink">
+  <div class="max-w-7xl mx-auto px-6 py-10 grid md:grid-cols-2 gap-px bg-gold/20">
+    <a href="judges-roster.html" class="bg-deep p-8 hover:bg-mid transition group">
+      <div class="display tracking-[0.3em] text-[11px] text-gold/70">← ROSTER</div>
+      <div class="display text-3xl text-parch mt-2 group-hover:text-gold2">JUDGES OF ISRAEL</div>
+      <div class="serif italic text-parch/60 mt-1">전체 라인업으로</div>
+    </a>
+    <a href="judge-ehud.html" class="bg-deep p-8 hover:bg-mid transition group md:text-right">
+      <div class="display tracking-[0.3em] text-[11px] text-gold/70">NEXT →</div>
+      <div class="display text-3xl text-parch mt-2 group-hover:text-gold2">EHUD</div>
+      <div class="serif italic text-parch/60 mt-1">에훗 · Judge II</div>
+    </a>
+  </div>
+</section>
+<footer class="bg-ink/80 backdrop-blur-sm">
+  <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-4">
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">© NON-COMMERCIAL · CHARACTER DETAIL — JUDGE I · OTHNIEL</div>
+    <div class="hebrew text-2xl text-gold/60">עָתְנִיאֵל · בֶּן־קְנַז</div>
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">BUILT WITH <span class="text-gold">LAZYWEB MCP</span></div>
+  </div>
+</footer>
+<script src="judges-app.js"></script>
+</body>
+</html>

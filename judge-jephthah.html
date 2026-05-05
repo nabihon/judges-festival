@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JEPHTHAH · יִפְתָּח — Judge 8 · The Vow-Bound</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700;900&family=Frank+Ruhl+Libre:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { ink:'#050810', deep:'#0a1628', mid:'#11203a', slate:'#1a2c4a',
+      gold:'#d4b06a', gold2:'#e8d5a0', parch:'#ece1c4', ember:'#c45a3a', blood:'#8b1c2b', heroclr:'#8b1c2b' },
+    fontFamily: { display:['Cinzel','"Noto Serif KR"','serif'], serif:['"Cormorant Garamond"','"Frank Ruhl Libre"','serif'], hebrew:['"Frank Ruhl Libre"','serif'], sans:['Inter','"Noto Serif KR"','sans-serif'] }
+  }}}
+</script>
+<style>
+  html,body { background:#050810; color:#ece1c4; }
+  body { font-family: Inter,'Noto Serif KR',sans-serif; }
+  .display { font-family: Cinzel,'Noto Serif KR',serif; letter-spacing:.05em; }
+  .serif { font-family:'Cormorant Garamond','Frank Ruhl Libre',serif; }
+  .hebrew { font-family:'Frank Ruhl Libre',serif; direction:rtl; }
+  html { scroll-behavior:smooth; }
+  .scene { position:relative; min-height:92vh;
+    background:
+      radial-gradient(ellipse 1200px 600px at 50% 30%, rgba(139,28,43,.4), transparent 70%),
+      radial-gradient(ellipse 800px 400px at 20% 80%, rgba(196,90,58,.3), transparent 70%),
+      linear-gradient(180deg,#050810 0%,#0a1628 40%,#1a0a14 100%);
+    overflow:hidden;
+  }
+  .stars{ position:absolute; inset:0;
+    background-image:
+      radial-gradient(1px 1px at 12% 13%, rgba(232,213,160,.7), transparent 60%),
+      radial-gradient(1px 1px at 78% 22%, rgba(232,213,160,.5), transparent 60%);
+  }
+  .ornate-line { height:1px; background: linear-gradient(90deg, transparent, #d4b06a 20%, #d4b06a 80%, transparent); }
+  .gold-frame { background: linear-gradient(#0a1628,#0a1628) padding-box, linear-gradient(135deg,#d4b06a 0%,#6a4f25 50%,#d4b06a 100%) border-box; border:1px solid transparent; }
+  .text-shadow-gold { text-shadow: 0 0 18px rgba(212,176,106,.45), 0 0 60px rgba(139,28,43,.3); }
+  .vignette { background: radial-gradient(ellipse at center, transparent 50%, rgba(5,8,16,.95) 100%); }
+  .stat-bar { height:6px; background: rgba(232,213,160,.1); position:relative; overflow:hidden; }
+  .stat-fill { height:100%; background:linear-gradient(90deg,#d4b06a,#8b1c2b); }
+  .stat-fill.weak{ background:linear-gradient(90deg,#3a4a5a,#6a7a8a); }
+  .drop::first-letter { font-family:Cinzel,serif; float:left; font-size:5rem; line-height:.85; padding-right:.5rem; padding-top:.3rem; color:#d4b06a; }
+  .chapter-num { font-family:Cinzel,serif; color:rgba(212,176,106,.18); font-size:14rem; line-height:.8; font-weight:900; }
+  .sigil-big { width:180px; height:180px; background: radial-gradient(circle at center, rgba(139,28,43,.5), transparent 70%); position:relative; border-radius:50%; filter: drop-shadow(0 0 60px rgba(139,28,43,.4)); }
+  .sigil-big::before { content:'י'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Frank Ruhl Libre',serif; font-size:120px; color:#ece1c4; text-shadow: 0 0 40px rgba(139,28,43,.8), 0 0 80px rgba(212,176,106,.6); }
+  .sigil-big::after { content:''; position:absolute; inset:-10px; border:1px solid rgba(212,176,106,.4); border-radius:50%; animation:spin 60s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .verse { position:relative; padding-left:2.5rem; }
+  .verse::before { content:attr(data-v); position:absolute; left:0; top:.25rem; font-family:Cinzel,serif; font-size:.7rem; color:#d4b06a; letter-spacing:.2em; }
+  .illust-plate { aspect-ratio:21/9; min-height:260px;
+    background: radial-gradient(ellipse at center, rgba(139,28,43,.07) 0%, rgba(10,22,40,.95) 70%), linear-gradient(135deg,#0a1628 0%,#11203a 100%);
+    position:relative; }
+  .illust-plate::before { content:""; position:absolute; inset:14px; border:1px dashed rgba(212,176,106,.18); pointer-events:none; }
+  .illust-corner { position:absolute; width:18px; height:18px; border-color:#d4b06a; }
+  .illust-corner.tl{top:6px;left:6px;border-top:2px solid;border-left:2px solid;}
+  .illust-corner.tr{top:6px;right:6px;border-top:2px solid;border-right:2px solid;}
+  .illust-corner.bl{bottom:6px;left:6px;border-bottom:2px solid;border-left:2px solid;}
+  .illust-corner.br{bottom:6px;right:6px;border-bottom:2px solid;border-right:2px solid;}
+  .illust-glyph { font-family:'Frank Ruhl Libre',serif; font-size:96px; line-height:1; color:rgba(232,213,160,.4); text-shadow:0 0 30px rgba(212,176,106,.4); }
+  .kbd-hint{ position:fixed; bottom:16px; right:16px; z-index:60; display:flex; gap:6px; align-items:center; padding:8px 12px; background:rgba(5,8,16,.85); backdrop-filter:blur(10px); border:1px solid rgba(212,176,106,.3); border-radius:4px; font-family:Cinzel,serif; font-size:10px; letter-spacing:.15em; color:rgba(232,213,160,.7); }
+  kbd { display:inline-block; padding:2px 7px; background:rgba(212,176,106,.12); border:1px solid rgba(212,176,106,.35); border-radius:3px; font-family:monospace; font-size:11px; color:#e8d5a0; }
+  #shortcut-help{ position:fixed; inset:0; z-index:80; background:rgba(5,8,16,.92); backdrop-filter:blur(16px); display:flex; align-items:center; justify-content:center; }
+  #shortcut-help.hidden{ display:none; }
+  @media (max-width: 767px) { .kbd-hint { display:none; } }
+</style>
+</head>
+<body>
+<header class="fixed top-0 inset-x-0 z-50 border-b border-gold/20 backdrop-blur-md bg-ink/70">
+  <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+    <a href="judges-roster.html" class="display tracking-[0.3em] text-xs text-parch/80 hover:text-gold2 transition">← BACK TO ROSTER</a>
+    <div class="hidden md:flex items-center gap-2 text-[11px] tracking-[0.3em] uppercase text-parch/50">
+      <a href="judges-roster.html" class="hover:text-gold">ROSTER</a><span>/</span><span class="text-gold/60">JUDGES</span><span>/</span><span class="text-gold2">JEPHTHAH</span>
+    </div>
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">08 / 12</div>
+  </div>
+</header>
+<section class="scene pt-20">
+  <div class="stars"></div>
+  <div class="absolute inset-0 vignette pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto px-6 pt-24 pb-12 text-center">
+    <div class="display text-gold/60 tracking-[0.5em] text-[11px]">— JUDGE EIGHT — THE VOW-BOUND OUTCAST —</div>
+    <div class="mt-12 flex justify-center"><div class="sigil-big"></div></div>
+    <h1 class="display text-7xl md:text-[10rem] text-parch text-shadow-gold leading-[0.85] uppercase mt-10">JEPHTHAH</h1>
+    <div class="hebrew text-5xl md:text-7xl text-gold mt-6 tracking-wider">יִפְתָּח</div>
+    <div class="ornate-line my-10 max-w-md mx-auto"></div>
+    <p class="serif italic text-2xl md:text-3xl text-parch/85 max-w-3xl mx-auto leading-snug">"내가 여호와께 입을 열었으니<br/>능히 돌이키지 못하리로다."</p>
+    <p class="text-[11px] tracking-[0.4em] text-gold/70 mt-3">JUDGES 11:35</p>
+    <div class="mt-14 flex flex-wrap justify-center gap-3">
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">CLASS · VOW-BOUND</span>
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">TRIBE · GILEAD</span>
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">JUDGES 11-12</span>
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">JUDGED · 6 YEARS</span>
+    </div>
+  </div>
+</section>
+<nav class="sticky top-12 z-40 border-y border-gold/20 bg-ink/90 backdrop-blur-md">
+  <div class="max-w-7xl mx-auto px-6 flex justify-center overflow-x-auto">
+    <div class="flex gap-1 md:gap-3">
+      <a href="#exile" class="px-4 md:px-6 py-4 display tracking-[0.25em] text-[11px] text-parch/60 border-b-2 border-transparent hover:text-gold2 hover:border-gold/40 transition whitespace-nowrap">I · EXILE</a>
+      <a href="#return" class="px-4 md:px-6 py-4 display tracking-[0.25em] text-[11px] text-parch/60 border-b-2 border-transparent hover:text-gold2 hover:border-gold/40 transition whitespace-nowrap">II · RETURN</a>
+      <a href="#vow" class="px-4 md:px-6 py-4 display tracking-[0.25em] text-[11px] text-parch/60 border-b-2 border-transparent hover:text-gold2 hover:border-gold/40 transition whitespace-nowrap">III · VOW</a>
+      <a href="#price" class="px-4 md:px-6 py-4 display tracking-[0.25em] text-[11px] text-parch/60 border-b-2 border-transparent hover:text-gold2 hover:border-gold/40 transition whitespace-nowrap">IV · PRICE</a>
+      <a href="#shibboleth" class="px-4 md:px-6 py-4 display tracking-[0.25em] text-[11px] text-parch/60 border-b-2 border-transparent hover:text-gold2 hover:border-gold/40 transition whitespace-nowrap">V · SHIBBOLETH</a>
+    </div>
+  </div>
+</nav>
+<section class="border-b border-gold/15 bg-deep/60">
+  <div class="max-w-7xl mx-auto px-6 py-12 grid lg:grid-cols-3 gap-10">
+    <div>
+      <div class="display text-gold tracking-[0.4em] text-[11px]">— PROFILE —</div>
+      <div class="text-parch text-sm space-y-2 serif mt-3">
+        <div class="flex justify-between border-b border-gold/10 py-2"><span class="text-parch/60">Father</span><span>Gilead · 길르앗</span></div>
+        <div class="flex justify-between border-b border-gold/10 py-2"><span class="text-parch/60">Mother</span><span>Harlot · 기생</span></div>
+        <div class="flex justify-between border-b border-gold/10 py-2"><span class="text-parch/60">Title</span><span>Mighty warrior · 큰 용사</span></div>
+        <div class="flex justify-between border-b border-gold/10 py-2"><span class="text-parch/60">Adversary</span><span>Ammonites · 암몬</span></div>
+        <div class="flex justify-between border-b border-gold/10 py-2"><span class="text-parch/60">Daughter</span><span>Only child · 무남독녀</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="display text-gold tracking-[0.4em] text-[11px]">— STATS —</div>
+      <div class="space-y-3 mt-3">
+        <div><div class="flex justify-between text-[11px] tracking-[0.25em] uppercase text-parch/70 mb-1"><span>Resolve</span><span class="text-gold2">10</span></div><div class="stat-bar"><div class="stat-fill" style="width:100%"></div></div></div>
+        <div><div class="flex justify-between text-[11px] tracking-[0.25em] uppercase text-parch/70 mb-1"><span>Strength</span><span class="text-gold2">9</span></div><div class="stat-bar"><div class="stat-fill" style="width:90%"></div></div></div>
+        <div><div class="flex justify-between text-[11px] tracking-[0.25em] uppercase text-parch/70 mb-1"><span>Faith</span><span class="text-gold2">7</span></div><div class="stat-bar"><div class="stat-fill" style="width:70%"></div></div></div>
+        <div><div class="flex justify-between text-[11px] tracking-[0.25em] uppercase text-parch/70 mb-1"><span>Diplomacy</span><span class="text-gold2">6</span></div><div class="stat-bar"><div class="stat-fill" style="width:60%"></div></div></div>
+        <div><div class="flex justify-between text-[11px] tracking-[0.25em] uppercase text-parch/70 mb-1"><span>Patience</span><span class="text-gold2">2</span></div><div class="stat-bar"><div class="stat-fill weak" style="width:20%"></div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="display text-gold tracking-[0.4em] text-[11px]">— ABILITIES —</div>
+      <ul class="space-y-2 text-sm serif text-parch/85 mt-3">
+        <li class="flex gap-2"><span class="text-gold">🏞</span> <span><b class="text-gold2">Outcast Camp</b> — 돕 땅에서 잡류와 거함 (11:3)</span></li>
+        <li class="flex gap-2"><span class="text-gold">📜</span> <span><b class="text-gold2">Diplomat's Letter</b> — 암몬 왕에게 사절 (11:14-27)</span></li>
+        <li class="flex gap-2"><span class="text-gold">🌬</span> <span><b class="text-gold2">Spirit-Filled</b> — 여호와의 영이 임함 (11:29)</span></li>
+        <li class="flex gap-2"><span class="text-gold">⚱</span> <span><b class="text-gold2">Rash Vow</b> — 가장 먼저 나오는 자… (11:30-31)</span></li>
+        <li class="flex gap-2"><span class="text-gold">🔠</span> <span><b class="text-gold2">Shibboleth Test</b> — 발음으로 적을 가림 (12:6)</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section id="exile" class="relative py-32 border-b border-gold/15">
+  <div class="absolute top-10 right-6 chapter-num select-none">I</div>
+  <div class="max-w-5xl mx-auto px-6 relative">
+    <div class="display text-gold tracking-[0.5em] text-xs">CHAPTER ONE</div>
+    <h2 class="display text-5xl md:text-7xl text-parch mt-2 uppercase">Exile</h2>
+    <div class="serif italic text-gold2 text-2xl mt-2">— 쫓겨난 큰 용사 —</div>
+    <div class="ornate-line my-8 max-w-xs"></div>
+    <div class="illust-plate gold-frame rounded-sm my-10 overflow-hidden">
+      <img src="images/jephthah-exile.png" alt="Scene I — Cast Out from His Father's House" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+      <span class="illust-corner tl z-10"></span><span class="illust-corner tr z-10"></span>
+      <span class="illust-corner bl z-10"></span><span class="illust-corner br z-10"></span>
+      <div class="absolute inset-x-0 bottom-3 text-center z-10">
+        <div class="display text-gold tracking-[0.4em] text-[10px] inline-block px-3 py-1.5 bg-ink/70 backdrop-blur-sm rounded-sm">— SCENE I · CAST OUT FROM HIS FATHER'S HOUSE —</div>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-12 gap-8 items-start">
+      <div class="md:col-span-7 serif text-parch/90 text-lg leading-relaxed space-y-5">
+        <p class="drop">길르앗이 기생에게서 낳은 아들. 본문은 첫 절에서 그를 두 번 정의한다 — <span class="text-gold2">"큰 용사"</span> 그리고 <span class="text-ember">"기생의 아들."</span></p>
+        <p>아내가 낳은 형제들이 자라자 그를 쫓아낸다. "너는 다른 여인의 자식이니, 우리 아버지의 집에서 기업을 잇지 못하리라." 그는 형제들을 피해 <span class="text-gold2">돕 땅</span>으로 가서 거하며, 거기서 잡류가 그에게 모였다.</p>
+      </div>
+      <aside class="md:col-span-5 gold-frame rounded-sm p-6 bg-deep/40">
+        <div class="display text-gold tracking-[0.3em] text-[11px] mb-3">— TWO LABELS —</div>
+        <ul class="space-y-3 text-parch/85 text-sm serif">
+          <li class="verse" data-v="I.">큰 용사 (mighty warrior)</li>
+          <li class="verse" data-v="II.">기생의 아들 (son of harlot)</li>
+        </ul>
+        <p class="text-[12px] text-parch/60 mt-4 italic">본문은 두 정체성의 긴장을 처음부터 보여준다. 그를 쫓아낸 자들이 곧 그를 다시 부른다.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+<section id="return" class="relative py-32 border-b border-gold/15 bg-deep/40">
+  <div class="absolute top-10 right-6 chapter-num select-none">II</div>
+  <div class="max-w-5xl mx-auto px-6 relative">
+    <div class="display text-gold tracking-[0.5em] text-xs">CHAPTER TWO</div>
+    <h2 class="display text-5xl md:text-7xl text-parch mt-2 uppercase">Return</h2>
+    <div class="serif italic text-gold2 text-2xl mt-2">— 길르앗 장로들의 부름 —</div>
+    <div class="ornate-line my-8 max-w-xs"></div>
+    <div class="illust-plate gold-frame rounded-sm my-10 overflow-hidden">
+      <img src="images/jephthah-return.png" alt="Scene II — Be Our Head" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+      <span class="illust-corner tl z-10"></span><span class="illust-corner tr z-10"></span>
+      <span class="illust-corner bl z-10"></span><span class="illust-corner br z-10"></span>
+      <div class="absolute inset-x-0 bottom-3 text-center z-10">
+        <div class="display text-gold tracking-[0.4em] text-[10px] inline-block px-3 py-1.5 bg-ink/70 backdrop-blur-sm rounded-sm">— SCENE II · "BE OUR HEAD" —</div>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-12 gap-8">
+      <div class="md:col-span-7 serif text-parch/90 text-lg leading-relaxed space-y-5">
+        <p class="drop">암몬 자손이 이스라엘을 치자, 길르앗 장로들이 돕 땅으로 사람을 보낸다. "와서 우리의 장관이 되어, 암몬 자손과 싸울 수 있게 하소서."</p>
+        <p>그가 답한다. <span class="text-ember">"너희가 나를 미워하여 내 아버지 집에서 쫓아내지 아니하였느냐? 너희가 환난을 당한 이제 어찌하여 내게 이르렀느냐?"</span></p>
+        <p>그러나 합의한다 — 그가 이기면 그들의 머리가 되리라. 백성이 미스바에서 그를 머리로 세웠다. 그가 미스바에서 자기의 모든 말을 여호와 앞에 아뢰었다.</p>
+      </div>
+      <blockquote class="md:col-span-5 gold-frame rounded-sm p-8 bg-ink/60">
+        <div class="display text-gold tracking-[0.3em] text-[11px] mb-3">— DIPLOMATIC LETTER —</div>
+        <div class="serif italic text-xl text-parch leading-snug">"여호와는 재판장이시니<br/><span class="text-gold2">우리 사이에 판결하시리라."</span></div>
+        <div class="ornate-line my-4"></div>
+        <p class="text-[12px] tracking-[0.3em] uppercase text-gold/70">Judges 11:27</p>
+        <p class="text-parch/70 text-sm serif italic mt-3">— 그는 먼저 칼을 들지 않고, 역사로 응답한다 — 출애굽 이래 300년의 점유 기록을.</p>
+      </blockquote>
+    </div>
+  </div>
+</section>
+<section id="vow" class="relative py-32 border-b border-gold/15" style="background: linear-gradient(180deg,#0a1628 0%,#1a0a14 100%);">
+  <div class="absolute top-10 right-6 chapter-num select-none">III</div>
+  <div class="max-w-5xl mx-auto px-6 relative">
+    <div class="display text-blood tracking-[0.5em] text-xs">CHAPTER THREE · THE WORD GIVEN</div>
+    <h2 class="display text-5xl md:text-7xl text-ember mt-2 uppercase">Vow</h2>
+    <div class="serif italic text-parch/80 text-2xl mt-2">— 입을 연 자, 입을 닫지 못한 자 —</div>
+    <div class="ornate-line my-8 max-w-xs" style="background: linear-gradient(90deg, transparent, #8b1c2b 20%, #8b1c2b 80%, transparent);"></div>
+    <div class="illust-plate rounded-sm my-10 overflow-hidden" style="border:1px solid rgba(139,28,43,.4);">
+      <img src="images/jephthah-vow.png" alt="Scene III — The Words That Bind" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+      <span class="illust-corner tl z-10" style="border-color:#8b1c2b;"></span><span class="illust-corner tr z-10" style="border-color:#8b1c2b;"></span>
+      <span class="illust-corner bl z-10" style="border-color:#8b1c2b;"></span><span class="illust-corner br z-10" style="border-color:#8b1c2b;"></span>
+      <div class="absolute inset-x-0 bottom-3 text-center z-10">
+        <div class="display tracking-[0.4em] text-[10px] inline-block px-3 py-1.5 bg-ink/80 backdrop-blur-sm rounded-sm" style="color:#c45a3a;">— SCENE III · THE WORDS THAT BIND —</div>
+      </div>
+    </div>
+    <div class="serif text-parch/90 text-lg leading-relaxed space-y-5 max-w-3xl">
+      <p class="drop">여호와의 영이 그에게 임했다. 그는 미스바를 지나 길르앗과 므낫세를 지나 암몬 자손에게 다다랐다. 그리고 — <span class="text-ember">서원했다.</span></p>
+      <blockquote class="border-l-2 border-blood pl-5 italic text-parch/95 text-xl">
+        "주께서 과연 암몬 자손을 내 손에 넘겨 주시면, 내가 암몬 자손에게서 평안히 돌아올 때에 — 누구든지 내 집 문에서 나와서 나를 영접하는 그는 여호와께 돌릴 것이니, 내가 그를 번제로 드리겠나이다."
+      </blockquote>
+      <p>그가 입을 열었다. 본문은 그 직후의 전쟁을 짧게 처리한다. 압복강 가의 20개 성읍이 함락되었다. <span class="text-ember">"이스라엘 자손 앞에 항복하였더라."</span></p>
+    </div>
+  </div>
+</section>
+<section id="price" class="relative py-32 border-b border-gold/15" style="background: linear-gradient(180deg,#1a0a14 0%,#0a1628 100%);">
+  <div class="absolute top-10 right-6 chapter-num select-none">IV</div>
+  <div class="max-w-5xl mx-auto px-6 relative">
+    <div class="display text-blood tracking-[0.5em] text-xs">CHAPTER FOUR · THE PRICE</div>
+    <h2 class="display text-5xl md:text-7xl text-ember mt-2 uppercase">Price</h2>
+    <div class="serif italic text-parch/80 text-2xl mt-2">— 무남독녀, 두 달의 산 —</div>
+    <div class="ornate-line my-8 max-w-xs" style="background: linear-gradient(90deg, transparent, #8b1c2b 20%, #8b1c2b 80%, transparent);"></div>
+    <div class="illust-plate rounded-sm my-10 overflow-hidden" style="border:1px solid rgba(139,28,43,.4);">
+      <img src="images/jephthah-price.png" alt="Scene IV — The Timbrel at the Door" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+      <span class="illust-corner tl z-10" style="border-color:#8b1c2b;"></span><span class="illust-corner tr z-10" style="border-color:#8b1c2b;"></span>
+      <span class="illust-corner bl z-10" style="border-color:#8b1c2b;"></span><span class="illust-corner br z-10" style="border-color:#8b1c2b;"></span>
+      <div class="absolute inset-x-0 bottom-3 text-center z-10">
+        <div class="display tracking-[0.4em] text-[10px] inline-block px-3 py-1.5 bg-ink/80 backdrop-blur-sm rounded-sm" style="color:#c45a3a;">— SCENE IV · THE TIMBREL AT THE DOOR —</div>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-12 gap-10 items-start">
+      <div class="md:col-span-7 serif text-parch/90 text-lg leading-relaxed space-y-5">
+        <p class="drop">미스바, 자기 집. 그가 돌아왔을 때 — <span class="text-ember">자기 외동딸</span>이 소고를 잡고 춤추며 나와 그를 영접했다. 그에게는 자식이 그 외에 없었다.</p>
+        <p>그가 옷을 찢으며 외친다 — "슬프다 내 딸이여. 너는 나를 참담하게 하는 자요, 나를 괴롭게 하는 자 중 하나이로다. 내가 여호와를 향하여 입을 열었으니 능히 돌이키지 못하리로다."</p>
+        <p>딸이 답한다. <span class="text-gold2">"내 아버지여, 입을 여시어 여호와께 약속하셨은즉, 주께서 행하실 대로 내게 행하소서."</span> 그리고 청한다 — "두 달만 나를 떠나서, 산에서 친구들과 더불어 나의 처녀로 죽음을 인하여 애곡하게 하소서."</p>
+      </div>
+      <aside class="md:col-span-5 space-y-6">
+        <div class="rounded-sm p-6" style="background: linear-gradient(#1a0a14,#1a0a14) padding-box, linear-gradient(135deg,#8b1c2b 0%,#3a0a14 50%,#8b1c2b 100%) border-box; border:1px solid transparent;">
+          <div class="display tracking-[0.3em] text-[11px] mb-3" style="color:#e0a040">— ISRAEL'S CUSTOM —</div>
+          <p class="serif italic text-parch/85 text-sm">"이로부터 이스라엘 가운데에 규례가 되어 — 매년 이스라엘의 처녀들이 가서 길르앗 사람 입다의 딸을 위하여 나흘씩 애곡하더라."</p>
+          <p class="text-[11px] tracking-[0.3em] mt-3" style="color:rgba(196,90,58,.8)">JUDGES 11:39-40</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+<section id="shibboleth" class="relative py-32 border-b border-gold/15">
+  <div class="absolute top-10 right-6 chapter-num select-none">V</div>
+  <div class="max-w-5xl mx-auto px-6 relative">
+    <div class="display text-gold tracking-[0.5em] text-xs">CHAPTER FIVE</div>
+    <h2 class="display text-5xl md:text-7xl text-parch mt-2 uppercase">Shibboleth</h2>
+    <div class="serif italic text-gold2 text-2xl mt-2">— 한 글자에 갈리는 형제 —</div>
+    <div class="ornate-line my-8 max-w-xs"></div>
+    <div class="illust-plate gold-frame rounded-sm my-10 overflow-hidden">
+      <img src="images/jephthah-shibboleth.png" alt="Scene V — The Fords and the Word" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+      <span class="illust-corner tl z-10"></span><span class="illust-corner tr z-10"></span>
+      <span class="illust-corner bl z-10"></span><span class="illust-corner br z-10"></span>
+      <div class="absolute inset-x-0 bottom-3 text-center z-10">
+        <div class="display text-gold tracking-[0.4em] text-[10px] inline-block px-3 py-1.5 bg-ink/70 backdrop-blur-sm rounded-sm">— SCENE V · THE FORDS AND THE WORD —</div>
+      </div>
+    </div>
+    <div class="serif text-parch/90 text-lg leading-relaxed space-y-6 max-w-3xl">
+      <p class="drop">에브라임 사람들이 시비를 건다 — "어찌하여 우리를 부르지 아니하고 혼자 갔느냐?" 그들이 입다와 길르앗 사람을 비방하며 — "너희 길르앗 사람들은 에브라임 중에서, 므낫세 중에서 도망한 자라."</p>
+      <p>입다는 더 이상 외교하지 않는다. 길르앗 사람을 모아 에브라임을 친다. 그리고 요단강 나루를 지키며 발음 시험을 둔다.</p>
+      <blockquote class="serif italic text-2xl md:text-3xl text-gold2 leading-snug border-l-2 border-gold pl-6 my-8">
+        "<span class="text-parch">'십볼렛(שִׁבֹּלֶת)'을 발음하라.</span>"<br/>
+        "씹볼렛(סִבֹּלֶת)이라 — 그가 능히 그렇게 발음하지 못하므로<br/>
+        <span class="text-parch">곧 그를 잡아서 요단강 나루터에서 죽였더라."</span>
+      </blockquote>
+      <p>그날 에브라임 사람 <span class="text-gold2">42,000명</span>이 죽었다. 사사 시대의 가장 큰 동족 학살.</p>
+      <p>입다는 6년을 다스리고 죽어 길르앗에 묻혔다.</p>
+    </div>
+    <div class="mt-16 grid md:grid-cols-3 gap-px bg-gold/20">
+      <div class="bg-deep p-8 text-center"><div class="display text-5xl text-gold">42K</div><div class="text-[11px] tracking-[0.3em] uppercase text-parch/60 mt-2">Ephraimites Slain</div></div>
+      <div class="bg-deep p-8 text-center"><div class="display text-5xl text-gold">6y</div><div class="text-[11px] tracking-[0.3em] uppercase text-parch/60 mt-2">Years Judged</div></div>
+      <div class="bg-deep p-8 text-center"><div class="display text-5xl text-gold">VIII</div><div class="text-[11px] tracking-[0.3em] uppercase text-parch/60 mt-2">Of The Twelve Judges</div></div>
+    </div>
+  </div>
+</section>
+<section class="relative py-24 bg-deep/40 border-b border-gold/15">
+  <div class="max-w-5xl mx-auto px-6 text-center">
+    <div class="display text-gold tracking-[0.5em] text-xs">— ECHOES —</div>
+    <h3 class="display text-3xl md:text-5xl text-parch mt-3 uppercase">Hebrews Hall of Faith</h3>
+    <div class="ornate-line my-6 max-w-xs mx-auto"></div>
+    <blockquote class="serif italic text-2xl text-parch/85 leading-relaxed max-w-3xl mx-auto">"기드온, 바락, 삼손과 <span class="text-gold2">입다</span>와 다윗과 사무엘과… 약속을 받았으며, 사자들의 입을 막기도 하였다."</blockquote>
+    <p class="text-[11px] tracking-[0.3em] text-gold/70 mt-4">HEBREWS 11:32-33</p>
+    <p class="serif italic text-parch/60 mt-6">— 그의 서원의 비극은 잊히지 않지만, 그의 부르심은 믿음의 명단에 남는다.</p>
+  </div>
+</section>
+<section class="border-b border-gold/15 bg-ink">
+  <div class="max-w-7xl mx-auto px-6 py-10 grid md:grid-cols-2 gap-px bg-gold/20">
+    <a href="judge-jair.html" class="bg-deep p-8 hover:bg-mid transition group">
+      <div class="display tracking-[0.3em] text-[11px] text-gold/70">← PREVIOUS</div>
+      <div class="display text-3xl text-parch mt-2 group-hover:text-gold2">JAIR</div>
+      <div class="serif italic text-parch/60 mt-1">야일 · Judge VII</div>
+    </a>
+    <a href="judge-ibzan.html" class="bg-deep p-8 hover:bg-mid transition group md:text-right">
+      <div class="display tracking-[0.3em] text-[11px] text-gold/70">NEXT →</div>
+      <div class="display text-3xl text-parch mt-2 group-hover:text-gold2">IBZAN</div>
+      <div class="serif italic text-parch/60 mt-1">입산 · Judge IX</div>
+    </a>
+  </div>
+</section>
+<footer class="bg-ink/80 backdrop-blur-sm">
+  <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-4">
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">© NON-COMMERCIAL · CHARACTER DETAIL — JUDGE VIII · JEPHTHAH</div>
+    <div class="hebrew text-2xl text-gold/60">יִפְתָּח · הַגִּלְעָדִי</div>
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">BUILT WITH <span class="text-gold">LAZYWEB MCP</span></div>
+  </div>
+</footer>
+<script src="judges-app.js"></script>
+</body>
+</html>

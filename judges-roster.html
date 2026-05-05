@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JUDGES OF ISRAEL — Character Select</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700;900&family=Frank+Ruhl+Libre:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink:    '#050810',
+          deep:   '#0a1628',
+          mid:    '#11203a',
+          slate:  '#1a2c4a',
+          gold:   '#d4b06a',
+          gold2:  '#e8d5a0',
+          parch:  '#ece1c4',
+          ember:  '#c45a3a',
+          blood:  '#8b1c2b',
+        },
+        fontFamily: {
+          display: ['Cinzel', '"Noto Serif KR"', 'serif'],
+          serif:   ['"Cormorant Garamond"', '"Frank Ruhl Libre"', 'serif'],
+          hebrew:  ['"Frank Ruhl Libre"', 'serif'],
+          sans:    ['Inter', '"Noto Serif KR"', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html, body { background:#050810; color:#ece1c4; }
+  body { font-family: Inter,'Noto Serif KR',sans-serif; }
+
+  /* starfield + nebula */
+  .stars {
+    background-color:#050810;
+    background-image:
+      radial-gradient(1px 1px at 22% 13%, rgba(232,213,160,.55), transparent 60%),
+      radial-gradient(1px 1px at 78% 22%, rgba(232,213,160,.4), transparent 60%),
+      radial-gradient(1.5px 1.5px at 12% 70%, rgba(255,255,255,.5), transparent 60%),
+      radial-gradient(1px 1px at 60% 80%, rgba(232,213,160,.5), transparent 60%),
+      radial-gradient(1px 1px at 90% 60%, rgba(255,255,255,.4), transparent 60%),
+      radial-gradient(1px 1px at 35% 40%, rgba(212,176,106,.45), transparent 60%),
+      radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,.3), transparent 60%),
+      radial-gradient(800px 400px at 50% -10%, rgba(212,176,106,.18), transparent 70%),
+      radial-gradient(600px 500px at 90% 80%, rgba(139,28,43,.18), transparent 70%),
+      radial-gradient(700px 500px at 0% 60%, rgba(26,44,74,.6), transparent 70%),
+      linear-gradient(180deg,#0a1628 0%, #050810 100%);
+    background-attachment: fixed;
+  }
+  .grain::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image: radial-gradient(rgba(212,176,106,.04) 1px, transparent 1px);
+    background-size: 3px 3px; mix-blend-mode: overlay;
+  }
+  .ornate-line {
+    height:1px;
+    background: linear-gradient(90deg, transparent, #d4b06a 20%, #d4b06a 80%, transparent);
+  }
+  .gold-frame {
+    background:
+      linear-gradient(#0a1628,#0a1628) padding-box,
+      linear-gradient(135deg, #d4b06a 0%, #6a4f25 50%, #d4b06a 100%) border-box;
+    border: 1px solid transparent;
+  }
+  .gold-frame:hover { background:
+      linear-gradient(#11203a,#0a1628) padding-box,
+      linear-gradient(135deg, #e8d5a0 0%, #d4b06a 50%, #e8d5a0 100%) border-box;
+  }
+  .glow-gold { box-shadow: 0 0 0 1px rgba(212,176,106,.25), 0 20px 60px -20px rgba(212,176,106,.4); }
+  .clip-banner { clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%); }
+  .display { font-family: Cinzel,'Noto Serif KR',serif; letter-spacing:.05em; }
+  .serif { font-family:'Cormorant Garamond','Frank Ruhl Libre',serif; }
+  .hebrew { font-family:'Frank Ruhl Libre',serif; direction:rtl; }
+  .text-shadow-gold { text-shadow: 0 0 18px rgba(212,176,106,.45); }
+  .stat-bar { height:4px; background: rgba(232,213,160,.12); position:relative; overflow:hidden; }
+  .stat-fill { height:100%; background:linear-gradient(90deg,#d4b06a,#e8d5a0); }
+  .card-tilt { transition: transform .35s ease, box-shadow .35s ease; }
+  .card-tilt:hover { transform: translateY(-6px) scale(1.01); box-shadow: 0 30px 60px -20px rgba(212,176,106,.35); }
+  .scribe { font-family:'Cormorant Garamond',serif; font-style:italic; color:#d4b06a; }
+  .vignette {
+    background:
+      radial-gradient(ellipse at center, transparent 60%, rgba(5,8,16,.85) 100%);
+  }
+  /* class color tints (each judge) */
+  .c-othniel { --c:#3b6ea8; }
+  .c-ehud    { --c:#7a3da8; }
+  .c-shamgar { --c:#a83d3d; }
+  .c-deborah { --c:#d4b06a; }
+  .c-gideon  { --c:#c47a3a; }
+  .c-tola    { --c:#5d8a8a; }
+  .c-jair    { --c:#5d8a4d; }
+  .c-jephthah{ --c:#8b1c2b; }
+  .c-ibzan   { --c:#3a8a8a; }
+  .c-elon    { --c:#6a6f7a; }
+  .c-abdon   { --c:#8a7a3a; }
+  .c-samson  { --c:#e0a040; }
+  .accent-bar{ background: var(--c); }
+  .accent-text{ color: var(--c); }
+  .accent-shadow{ box-shadow: 0 -2px 0 0 var(--c) inset; }
+
+  /* sigil glyph */
+  .sigil {
+    width:64px; height:64px;
+    background: radial-gradient(circle at center, var(--c), transparent 70%);
+    border-radius:50%;
+    position:relative;
+  }
+  .sigil::before {
+    content: attr(data-glyph);
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Frank Ruhl Libre',serif; font-size:32px; color:#ece1c4;
+    text-shadow: 0 0 12px var(--c);
+  }
+</style>
+</head>
+<body class="stars">
+
+<!-- TOP NAV -->
+<header class="relative z-30">
+  <div class="border-b border-gold/20 backdrop-blur-sm bg-ink/40">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-7 h-7 rounded-full bg-gradient-to-br from-gold2 to-gold flex items-center justify-center">
+          <span class="hebrew text-ink text-sm font-bold">שׁ</span>
+        </div>
+        <span class="display text-gold tracking-[0.3em] text-sm">JUDGES OF ISRAEL</span>
+      </div>
+      <ul class="hidden md:flex items-center gap-7 text-[12px] tracking-[0.3em] uppercase text-parch/70 font-semibold">
+        <li><a href="#world" class="hover:text-gold2">World</a></li>
+        <li><a href="#roster" class="hover:text-gold2 text-gold2">Roster</a></li>
+        <li><a href="#chronicles" class="hover:text-gold2">Chronicles</a></li>
+        <li><a href="#cycle" class="hover:text-gold2">Cycle</a></li>
+        <li><a href="judges-timeline.html" class="hover:text-gold2 text-gold/80">Timeline →</a></li>
+        <li><a href="judges-battle.html" class="hover:text-gold2 text-ember/80">Battle →</a></li>
+        <li><a href="judges-epilogue.html" class="hover:text-gold2 text-ember/80">Epilogue →</a></li>
+        <li><a href="#archive" class="hover:text-gold2">Archive</a></li>
+      </ul>
+      <a href="judges-battle.html" class="text-[11px] tracking-[0.3em] uppercase px-3 py-1.5 border border-ember/40 text-gold2 hover:text-parch hover:border-ember/80 transition rounded-sm">⚔ BATTLE</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO BANNER WITH CHARACTER LINEUP -->
+<section id="world" class="relative overflow-hidden">
+  <div class="absolute inset-0 vignette pointer-events-none"></div>
+
+  <!-- top lineup strip · clickable mini-roster -->
+  <div id="judges-lineup" class="relative grid grid-cols-6 md:grid-cols-12 gap-2 px-4 sm:px-6 pt-8 md:pt-10">
+    <a href="judge-othniel.html" class="group col-span-1 aspect-[3/4] gold-frame rounded-sm relative overflow-hidden hover:ring-1 hover:ring-gold/80 transition">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#3b6ea8]/40 to-ink/90 group-hover:from-[#3b6ea8]/70 transition"></div>
+      <div class="sigil c-othniel absolute top-1/3 left-1/2 -translate-x-1/2 scale-50" data-glyph="א"></div>
+      <div class="absolute bottom-1 left-0 right-0 text-center text-[9px] tracking-[0.2em] text-gold2 uppercase group-hover:opacity-0 transition">01</div>
+      <div class="absolute inset-x-0 bottom-0 bg-ink/90 backdrop-blur-sm py-1 text-center display text-[9px] tracking-[0.25em] text-gold uppercase opacity-0 group-hover:opacity-100 transition">OTHNIEL</div>
+    </a>
+    <a href="judge-ehud.html" class="group col-span-1 aspect-[3/4] gold-frame rounded-sm relative overflow-hidden hover:ring-1 hover:ring-gold/80 transition">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#7a3da8]/40 to-ink/90 group-hover:from-[#7a3da8]/70 transition"></div>
+      <div class="sigil c-ehud absolute top-1/3 left-1/2 -translate-x-1/2 scale-50" data-glyph="ב"></div>
+      <div class="absolute bottom-1 left-0 right-0 text-center text-[9px] tracking-[0.2em] text-gold2 uppercase group-hover:opacity-0 transition">02</div>
+      <div class="absolute inset-x-0 bottom-0 bg-ink/90 backdrop-blur-sm py-1 text-center display text-[9px] tracking-[0.25em] text-gold uppercase opacity-0 group-hover:opacity-100 transition">EHUD</div>
+    </a>
+    <a href="judge-shamgar.html" class="group col-span-1 aspect-[3/4] gold-frame rounded-sm relative overflow-hidden hover:ring-1 hover:ring-gold/80 transition">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#a83d3d]/40 to-ink/90 group-hover:from-[#a83d3d]/70 transition"></div>
+      <div class="sigil c-shamgar absolute top-1/3 left-1/2 -translate-x-1/2 scale-50" data-glyph="ג"></div>
+      <div class="absolute bottom-1 left-0 right-0 text-center text-[9px] tracking-[0.2em] text-gold2 uppercase group-hover:opacity-0 transition">03</div>
+      <div class="absolute inset-x-0 bottom-0 bg-ink/90 backdrop-blur-sm py-1 text-center display text-[9px] tracking-[0.25em] text-gold uppercase opacity-0 group-hover:opacity-100 transition">SHAMGAR</div>
+    </a>
+    <a href="judge-deborah.html" class="group col-span-1 aspect-[3/4] gold-frame rounded-sm relative overflow-hidden ring-1 ring-gold/60 hover:ring-gold/90 transition">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#d4b06a]/50 to-ink/90 group-hover:from-[#d4b06a]/75 transition"></div>
+      <div class="sigil c-deborah absolute top-1/3 left-1/2 -translate-x-1/2 scale-50" data-glyph="ד"></div>
+      <div class="absolute bottom-1 left-0 right-0 text-center text-[9px] tracking-[0.2em] text-gold2 uppercase group-hover:opacity-0 transition">04</div>
+      <div class="absolute inset-x-0 bottom-0 bg-ink/90 backdrop-blur-sm py-1 text-center display text-[9px] tracking-[0.25em] text-gold uppercase opacity-0 group-hover:opacity-100 transition">DEBORAH</div>
+    </a>
+    <a href="judge-gideon.html" class="group col-span-1 aspect-[3/4] gold-frame rounded-sm relative overflow-hidden hover:ring-1 hover:ring-gold/80 transition">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#c47a3a]/40 to-ink/90 group-hover:from-[#c47a3a]/70 transition"></div>
+      <div class="sigil c-gideon absolute top-1/3 left-1/2 -translate-x-1/2 scale-50" data-glyph="ה"></div>
+      <div class="absolute bottom-1 left-0 right-0 text-center text-[9px] tracking-[0.2em] text-gold2 uppercase group-hover:opacity-0 transition">05</div>
+      <div class="absolute inset-x-0 bottom-0 bg-ink/90 backdrop-blur-sm py-1 text-center display text-[9px] tracking-[0.25em] text-gold uppercase opacity-0 group-hover:opacity-100 transition">GIDEON</div>
+    </a>
+    <a href="judge-tola.html" class="group col-span-1 aspect-[3/4] gold-frame rounded-sm relative overflow-hidden hover:ring-1 hover:ring-gold/80 transition">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#5d8a8a]/40 to-ink/90 group-hover:from-[#5d8a8a]/70 transition"></div>
+      <div class="sigil c-tola absolute top-1/3 left-1/2 -translate-x-1/2 scale-50" data-glyph="ו"></div>
+      <div class="absolute bottom-1 left-0 right-0 text-center text-[9px] tracking-[0.2em] text-gold2 uppercase group-hover:opacity-0 transition">06</div>
+      <div class="absolute inset-x-0 bottom-0 bg-ink/90 backdrop-blur-sm py-1 text-center display text-[9px] tracking-[0.25em] text-gold uppercase opacity-0 group-hover:opacity-100 transition">TOLA</div>
+    </a>
+    <a href="judge-jair.html" class="group col-span-1 aspect-[3/4] gold-frame rounded-sm relative overflow-hidden hover:ring-1 hover:ring-gold/80 transition">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#5d8a4d]/40 to-ink/90 group-hover:from-[#5d8a4d]/70 transition"></div>
+      <div class="sigil c-jair absolute top-1/3 left-1/2 -translate-x-1/2 scale-50" data-glyph="ז"></div>
+      <div class="absolute bottom-1 left-0 right-0 text-center text-[9px] tracking-[0.2em] text-gold2 uppercase group-hover:opacity-0 transition">07</div>
+      <div class="absolute inset-x-0 bottom-0 bg-ink/90 backdrop-blur-sm py-1 text-center display text-[9px] tracking-[0.25em] text-gold uppercase opacity-0 group-hover:opacity-100 transition">JAIR</div>
+    </a>
+    <a href="judge-jephthah.html" class="group col-span-1 aspect-[3/4] gold-frame rounded-sm relative overflow-hidden hover:ring-1 hover:ring-gold/80 transition">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#8b1c2b]/50 to-ink/90 group-hover:from-[#8b1c2b]/75 transition"></div>
+      <div class="sigil c-jephthah absolute top-1/3 left-1/2 -translate-x-1/2 scale-50" data-glyph="ח"></div>
+      <div class="absolute bottom-1 left-0 right-0 text-center text-[9px] tracking-[0.2em] text-gold2 uppercase group-hover:opacity-0 transition">08</div>
+      <div class="absolute inset-x-0 bottom-0 bg-ink/90 backdrop-blur-sm py-1 text-center display text-[9px] tracking-[0.25em] text-gold uppercase opacity-0 group-hover:opacity-100 transition">JEPHTHAH</div>
+    </a>
+    <a href="judge-ibzan.html" class="group col-span-1 aspect-[3/4] gold-frame rounded-sm relative overflow-hidden hover:ring-1 hover:ring-gold/80 transition">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#3a8a8a]/40 to-ink/90 group-hover:from-[#3a8a8a]/70 transition"></div>
+      <div class="sigil c-ibzan absolute top-1/3 left-1/2 -translate-x-1/2 scale-50" data-glyph="ט"></div>
+      <div class="absolute bottom-1 left-0 right-0 text-center text-[9px] tracking-[0.2em] text-gold2 uppercase group-hover:opacity-0 transition">09</div>
+      <div class="absolute inset-x-0 bottom-0 bg-ink/90 backdrop-blur-sm py-1 text-center display text-[9px] tracking-[0.25em] text-gold uppercase opacity-0 group-hover:opacity-100 transition">IBZAN</div>
+    </a>
+    <a href="judge-elon.html" class="group col-span-1 aspect-[3/4] gold-frame rounded-sm relative overflow-hidden hover:ring-1 hover:ring-gold/80 transition">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#6a6f7a]/40 to-ink/90 group-hover:from-[#6a6f7a]/70 transition"></div>
+      <div class="sigil c-elon absolute top-1/3 left-1/2 -translate-x-1/2 scale-50" data-glyph="י"></div>
+      <div class="absolute bottom-1 left-0 right-0 text-center text-[9px] tracking-[0.2em] text-gold2 uppercase group-hover:opacity-0 transition">10</div>
+      <div class="absolute inset-x-0 bottom-0 bg-ink/90 backdrop-blur-sm py-1 text-center display text-[9px] tracking-[0.25em] text-gold uppercase opacity-0 group-hover:opacity-100 transition">ELON</div>
+    </a>
+    <a href="judge-abdon.html" class="group col-span-1 aspect-[3/4] gold-frame rounded-sm relative overflow-hidden hover:ring-1 hover:ring-gold/80 transition">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#8a7a3a]/40 to-ink/90 group-hover:from-[#8a7a3a]/70 transition"></div>
+      <div class="sigil c-abdon absolute top-1/3 left-1/2 -translate-x-1/2 scale-50" data-glyph="כ"></div>
+      <div class="absolute bottom-1 left-0 right-0 text-center text-[9px] tracking-[0.2em] text-gold2 uppercase group-hover:opacity-0 transition">11</div>
+      <div class="absolute inset-x-0 bottom-0 bg-ink/90 backdrop-blur-sm py-1 text-center display text-[9px] tracking-[0.25em] text-gold uppercase opacity-0 group-hover:opacity-100 transition">ABDON</div>
+    </a>
+    <a href="judge-samson.html" class="group col-span-1 aspect-[3/4] gold-frame rounded-sm relative overflow-hidden ring-1 ring-ember/60 hover:ring-ember/90 transition">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#e0a040]/60 via-[#c45a3a]/40 to-ink/90 group-hover:from-[#e0a040]/80 transition"></div>
+      <div class="sigil c-samson absolute top-1/3 left-1/2 -translate-x-1/2 scale-50" data-glyph="ל"></div>
+      <div class="absolute bottom-1 left-0 right-0 text-center text-[9px] tracking-[0.2em] text-gold2 uppercase group-hover:opacity-0 transition">12</div>
+      <div class="absolute inset-x-0 bottom-0 bg-ink/90 backdrop-blur-sm py-1 text-center display text-[9px] tracking-[0.25em] text-ember uppercase opacity-0 group-hover:opacity-100 transition">SAMSON</div>
+    </a>
+  </div>
+
+  <!-- HERO TITLE -->
+  <div class="relative max-w-7xl mx-auto px-6 py-24 text-center">
+    <div class="display text-gold tracking-[0.4em] text-xs mb-6">— BOOK OF JUDGES —</div>
+    <h1 class="display text-6xl md:text-8xl text-parch text-shadow-gold leading-[1] uppercase">
+      Judges<br/>
+      <span class="text-gold">of Israel</span>
+    </h1>
+    <div class="mt-6 hebrew text-3xl text-gold2 tracking-wide">סֵפֶר שׁוֹפְטִים</div>
+    <div class="ornate-line my-8 max-w-md mx-auto"></div>
+    <p class="serif text-2xl text-parch/80 max-w-2xl mx-auto leading-relaxed italic">
+      "The Lord raised up judges, who delivered them out of the hand of those that spoiled them."
+    </p>
+    <p class="text-xs tracking-[0.3em] text-gold/60 mt-3">JUDGES 2:16</p>
+
+    <div class="mt-12 inline-flex flex-col sm:flex-row gap-4">
+      <a href="#roster" class="px-10 py-4 gold-frame rounded-sm display text-gold tracking-[0.3em] text-sm hover:text-gold2 hover:glow-gold transition">
+        SELECT JUDGE
+      </a>
+      <a href="#cycle" class="px-10 py-4 border border-gold/40 rounded-sm display tracking-[0.3em] text-sm text-parch/80 hover:bg-gold/10 hover:text-gold2 transition">
+        VIEW CHRONICLE
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WORLD STATS BAR -->
+<section class="relative border-y border-gold/20 bg-ink/60 backdrop-blur-sm">
+  <div class="max-w-7xl mx-auto px-6 py-6 grid grid-cols-2 md:grid-cols-5 gap-6">
+    <div class="text-center">
+      <div class="display text-3xl text-gold">XII</div>
+      <div class="text-[10px] tracking-[0.3em] uppercase text-parch/60 mt-1">Judges Raised</div>
+    </div>
+    <div class="text-center border-l border-gold/15 md:border-l">
+      <div class="display text-3xl text-gold">VII</div>
+      <div class="text-[10px] tracking-[0.3em] uppercase text-parch/60 mt-1">Cycles Of Sin</div>
+    </div>
+    <div class="text-center md:border-l border-gold/15">
+      <div class="display text-3xl text-gold">VI</div>
+      <div class="text-[10px] tracking-[0.3em] uppercase text-parch/60 mt-1">Foreign Yokes</div>
+    </div>
+    <div class="text-center md:border-l border-gold/15">
+      <div class="display text-3xl text-gold">CCC</div>
+      <div class="text-[10px] tracking-[0.3em] uppercase text-parch/60 mt-1">Gideon's Chosen</div>
+    </div>
+    <div class="text-center md:border-l border-gold/15">
+      <div class="display text-3xl text-gold">~330y</div>
+      <div class="text-[10px] tracking-[0.3em] uppercase text-parch/60 mt-1">Era Of Judges</div>
+    </div>
+  </div>
+</section>
+
+<!-- ROSTER -->
+<section id="roster" class="relative py-24">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-10">
+      <div class="display text-gold tracking-[0.5em] text-xs">— ROSTER —</div>
+      <h2 class="display text-5xl md:text-7xl text-parch mt-4 uppercase">Choose Thy Judge</h2>
+      <div class="ornate-line my-6 max-w-xs mx-auto"></div>
+      <p class="serif italic text-parch/70 text-xl">Twelve called. Six chronicled in detail. Six in but a verse.</p>
+    </div>
+
+    <!-- filter + sort bar -->
+    <div id="roster-filter" class="mb-10 flex flex-wrap items-center justify-center gap-2 text-[10px] tracking-[0.25em] uppercase">
+      <span class="text-parch/50 mr-1">Filter</span>
+      <button type="button" data-filter="all"    class="judges-filter-chip active px-3 py-1.5 rounded-sm">All 12</button>
+      <button type="button" data-filter="major"  class="judges-filter-chip px-3 py-1.5 rounded-sm">Major</button>
+      <button type="button" data-filter="minor"  class="judges-filter-chip px-3 py-1.5 rounded-sm">Minor</button>
+      <span class="text-parch/30 mx-2">·</span>
+      <span class="text-parch/50 mr-1">Sort</span>
+      <select id="roster-sort" class="judges-filter-chip px-3 py-1.5 rounded-sm" style="appearance:none;">
+        <option value="era">By Era (I → XII)</option>
+        <option value="years-desc">By Years Judged ↓</option>
+        <option value="years-asc">By Years Judged ↑</option>
+        <option value="name">By Name (A → Z)</option>
+      </select>
+      <span class="text-parch/30 mx-2">·</span>
+      <span id="judges-filter-count" class="text-gold/70">12 SHOWN</span>
+    </div>
+
+    <!-- 12 character cards -->
+    <div id="roster-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- 01 OTHNIEL -->
+      <a href="judge-othniel.html" class="block group">
+      <article class="card-tilt c-othniel relative gold-frame rounded-sm p-6 overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 accent-bar"></div>
+        <div class="flex items-start gap-4">
+          <div class="sigil c-othniel" data-glyph="א"></div>
+          <div class="flex-1">
+            <div class="text-[10px] tracking-[0.3em] uppercase text-parch/60">Class · Liberator</div>
+            <h3 class="display text-3xl text-gold mt-1">OTHNIEL</h3>
+            <div class="serif italic text-parch/70 text-lg">옷니엘 ben Kenaz</div>
+            <div class="hebrew text-gold2 text-xl mt-1">עָתְנִיאֵל</div>
+          </div>
+          <span class="display text-5xl text-gold/15 leading-none">01</span>
+        </div>
+        <div class="ornate-line my-4"></div>
+        <p class="serif text-parch/85 text-[15px] leading-relaxed">
+          첫 번째 사사. 갈렙의 조카이자 사위. 메소포타미아 왕 구산 리사다임의 8년 압제를 끊고
+          <span class="accent-text font-semibold">40년의 평화</span>를 가져옴.
+        </p>
+        <div class="mt-5 space-y-2">
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Faith</span><span>9</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:90%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Valor</span><span>7</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:70%"></div></div>
+          </div>
+        </div>
+        <div class="mt-5 flex justify-between items-center">
+          <span class="text-[10px] tracking-[0.3em] uppercase text-parch/50">Judges 3:7-11</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase accent-text">JUDAH</span>
+        </div>
+        <div class="mt-3 display text-[10px] tracking-[0.3em] text-gold2/60 group-hover:text-gold2 transition">► VIEW DETAIL</div>
+      </article>
+      </a>
+
+      <!-- 02 EHUD -->
+      <a href="judge-ehud.html" class="block group">
+      <article class="card-tilt c-ehud relative gold-frame rounded-sm p-6 overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 accent-bar"></div>
+        <div class="flex items-start gap-4">
+          <div class="sigil c-ehud" data-glyph="ב"></div>
+          <div class="flex-1">
+            <div class="text-[10px] tracking-[0.3em] uppercase text-parch/60">Class · Assassin</div>
+            <h3 class="display text-3xl text-gold mt-1">EHUD</h3>
+            <div class="serif italic text-parch/70 text-lg">에훗 · the Left-Handed</div>
+            <div class="hebrew text-gold2 text-xl mt-1">אֵהוּד</div>
+          </div>
+          <span class="display text-5xl text-gold/15 leading-none">02</span>
+        </div>
+        <div class="ornate-line my-4"></div>
+        <p class="serif text-parch/85 text-[15px] leading-relaxed">
+          오른쪽 허벅지에 숨긴 양날 단검. 모압 왕 에글론을 단독 처치. 비밀 메시지의 사도.
+          <span class="accent-text font-semibold">80년의 평화</span>.
+        </p>
+        <div class="mt-5 space-y-2">
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Stealth</span><span>10</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:100%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Cunning</span><span>9</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:90%"></div></div>
+          </div>
+        </div>
+        <div class="mt-5 flex justify-between items-center">
+          <span class="text-[10px] tracking-[0.3em] uppercase text-parch/50">Judges 3:12-30</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase accent-text">BENJAMIN</span>
+        </div>
+        <div class="mt-3 display text-[10px] tracking-[0.3em] text-gold2/60 group-hover:text-gold2 transition">► VIEW DETAIL</div>
+      </article>
+      </a>
+
+      <!-- 03 SHAMGAR -->
+      <a href="judge-shamgar.html" class="block group">
+      <article class="card-tilt c-shamgar relative gold-frame rounded-sm p-6 overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 accent-bar"></div>
+        <div class="flex items-start gap-4">
+          <div class="sigil c-shamgar" data-glyph="ג"></div>
+          <div class="flex-1">
+            <div class="text-[10px] tracking-[0.3em] uppercase text-parch/60">Class · Berserker</div>
+            <h3 class="display text-3xl text-gold mt-1">SHAMGAR</h3>
+            <div class="serif italic text-parch/70 text-lg">삼갈 ben Anath</div>
+            <div class="hebrew text-gold2 text-xl mt-1">שַׁמְגַּר</div>
+          </div>
+          <span class="display text-5xl text-gold/15 leading-none">03</span>
+        </div>
+        <div class="ornate-line my-4"></div>
+        <p class="serif text-parch/85 text-[15px] leading-relaxed">
+          소 모는 막대기 하나. 블레셋 사람 <span class="accent-text font-semibold">600명</span> 격파.
+          오직 한 절. 가장 짧은 기록, 가장 무거운 펀치.
+        </p>
+        <div class="mt-5 space-y-2">
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Strength</span><span>10</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:100%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Lore</span><span>3</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:30%"></div></div>
+          </div>
+        </div>
+        <div class="mt-5 flex justify-between items-center">
+          <span class="text-[10px] tracking-[0.3em] uppercase text-parch/50">Judges 3:31</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase accent-text">UNKNOWN</span>
+        </div>
+        <div class="mt-3 display text-[10px] tracking-[0.3em] text-gold2/60 group-hover:text-gold2 transition">► VIEW DETAIL</div>
+      </article>
+      </a>
+
+      <!-- 04 DEBORAH -->
+      <a href="judge-deborah.html" class="block group">
+      <article class="card-tilt c-deborah relative gold-frame rounded-sm p-6 overflow-hidden glow-gold">
+        <div class="absolute top-0 left-0 right-0 h-1 accent-bar"></div>
+        <div class="flex items-start gap-4">
+          <div class="sigil c-deborah" data-glyph="ד"></div>
+          <div class="flex-1">
+            <div class="text-[10px] tracking-[0.3em] uppercase text-parch/60">Class · Prophetess Bard</div>
+            <h3 class="display text-3xl text-gold mt-1">DEBORAH</h3>
+            <div class="serif italic text-parch/70 text-lg">드보라 · the Lapidoth's wife</div>
+            <div class="hebrew text-gold2 text-xl mt-1">דְּבוֹרָה</div>
+          </div>
+          <span class="display text-5xl text-gold/15 leading-none">04</span>
+        </div>
+        <div class="ornate-line my-4"></div>
+        <p class="serif text-parch/85 text-[15px] leading-relaxed">
+          종려나무 아래 재판하던 여선지자. 바락과 함께 시스라의 철병거를 무력화.
+          <span class="accent-text font-semibold">승리의 노래</span>를 짓다 (Judg. 5).
+        </p>
+        <div class="mt-5 space-y-2">
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Wisdom</span><span>10</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:100%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Voice</span><span>10</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:100%"></div></div>
+          </div>
+        </div>
+        <div class="mt-5 flex justify-between items-center">
+          <span class="text-[10px] tracking-[0.3em] uppercase text-parch/50">Judges 4-5</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase accent-text">EPHRAIM</span>
+        </div>
+        <div class="mt-3 display text-[10px] tracking-[0.3em] text-gold2/60 group-hover:text-gold2 transition">► VIEW DETAIL</div>
+      </article>
+      </a>
+
+      <!-- 05 GIDEON -->
+      <a href="judge-gideon.html" class="block group">
+      <article class="card-tilt c-gideon relative gold-frame rounded-sm p-6 overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 accent-bar"></div>
+        <div class="flex items-start gap-4">
+          <div class="sigil c-gideon" data-glyph="ה"></div>
+          <div class="flex-1">
+            <div class="text-[10px] tracking-[0.3em] uppercase text-parch/60">Class · Strategist</div>
+            <h3 class="display text-3xl text-gold mt-1">GIDEON</h3>
+            <div class="serif italic text-parch/70 text-lg">기드온 · Jerubbaal</div>
+            <div class="hebrew text-gold2 text-xl mt-1">גִּדְעוֹן</div>
+          </div>
+          <span class="display text-5xl text-gold/15 leading-none">05</span>
+        </div>
+        <div class="ornate-line my-4"></div>
+        <p class="serif text-parch/85 text-[15px] leading-relaxed">
+          포도주 틀에서 밀을 타작하던 겁쟁이. 양털 표적 두 번. <span class="accent-text font-semibold">300명의 횃불</span>로
+          미디안 13만 5천을 흩음.
+        </p>
+        <div class="mt-5 space-y-2">
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Tactics</span><span>10</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:100%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Doubt</span><span>8</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:80%"></div></div>
+          </div>
+        </div>
+        <div class="mt-5 flex justify-between items-center">
+          <span class="text-[10px] tracking-[0.3em] uppercase text-parch/50">Judges 6-8</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase accent-text">MANASSEH</span>
+        </div>
+        <div class="mt-3 display text-[10px] tracking-[0.3em] text-gold2/60 group-hover:text-gold2 transition">► VIEW DETAIL</div>
+      </article>
+      </a>
+
+      <!-- 06 TOLA -->
+      <a href="judge-tola.html" class="block group">
+      <article class="card-tilt c-tola relative gold-frame rounded-sm p-6 overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 accent-bar"></div>
+        <div class="flex items-start gap-4">
+          <div class="sigil c-tola" data-glyph="ו"></div>
+          <div class="flex-1">
+            <div class="text-[10px] tracking-[0.3em] uppercase text-parch/60">Class · Watchman</div>
+            <h3 class="display text-3xl text-gold mt-1">TOLA</h3>
+            <div class="serif italic text-parch/70 text-lg">돌라 ben Puah</div>
+            <div class="hebrew text-gold2 text-xl mt-1">תּוֹלָע</div>
+          </div>
+          <span class="display text-5xl text-gold/15 leading-none">06</span>
+        </div>
+        <div class="ornate-line my-4"></div>
+        <p class="serif text-parch/85 text-[15px] leading-relaxed">
+          사밀에 거주하며 <span class="accent-text font-semibold">23년</span>간 이스라엘을 다스림. 침묵 속의 안정. 죽어 사밀에 묻힘.
+        </p>
+        <div class="mt-5 space-y-2">
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Steady</span><span>9</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:90%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Renown</span><span>4</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:40%"></div></div>
+          </div>
+        </div>
+        <div class="mt-5 flex justify-between items-center">
+          <span class="text-[10px] tracking-[0.3em] uppercase text-parch/50">Judges 10:1-2</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase accent-text">ISSACHAR</span>
+        </div>
+        <div class="mt-3 display text-[10px] tracking-[0.3em] text-gold2/60 group-hover:text-gold2 transition">► VIEW DETAIL</div>
+      </article>
+      </a>
+
+      <!-- 07 JAIR -->
+      <a href="judge-jair.html" class="block group">
+      <article class="card-tilt c-jair relative gold-frame rounded-sm p-6 overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 accent-bar"></div>
+        <div class="flex items-start gap-4">
+          <div class="sigil c-jair" data-glyph="ז"></div>
+          <div class="flex-1">
+            <div class="text-[10px] tracking-[0.3em] uppercase text-parch/60">Class · Patriarch</div>
+            <h3 class="display text-3xl text-gold mt-1">JAIR</h3>
+            <div class="serif italic text-parch/70 text-lg">야일 the Gileadite</div>
+            <div class="hebrew text-gold2 text-xl mt-1">יָאִיר</div>
+          </div>
+          <span class="display text-5xl text-gold/15 leading-none">07</span>
+        </div>
+        <div class="ornate-line my-4"></div>
+        <p class="serif text-parch/85 text-[15px] leading-relaxed">
+          아들 <span class="accent-text font-semibold">30명, 어린 나귀 30, 성읍 30</span>(하봇 야일).
+          22년의 통치. 가문은 곧 권세.
+        </p>
+        <div class="mt-5 space-y-2">
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Lineage</span><span>10</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:100%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Combat</span><span>5</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:50%"></div></div>
+          </div>
+        </div>
+        <div class="mt-5 flex justify-between items-center">
+          <span class="text-[10px] tracking-[0.3em] uppercase text-parch/50">Judges 10:3-5</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase accent-text">GILEAD</span>
+        </div>
+        <div class="mt-3 display text-[10px] tracking-[0.3em] text-gold2/60 group-hover:text-gold2 transition">► VIEW DETAIL</div>
+      </article>
+      </a>
+
+      <!-- 08 JEPHTHAH -->
+      <a href="judge-jephthah.html" class="block group">
+      <article class="card-tilt c-jephthah relative gold-frame rounded-sm p-6 overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 accent-bar"></div>
+        <div class="flex items-start gap-4">
+          <div class="sigil c-jephthah" data-glyph="ח"></div>
+          <div class="flex-1">
+            <div class="text-[10px] tracking-[0.3em] uppercase text-parch/60">Class · Vow-Bound</div>
+            <h3 class="display text-3xl text-gold mt-1">JEPHTHAH</h3>
+            <div class="serif italic text-parch/70 text-lg">입다 · son of a harlot</div>
+            <div class="hebrew text-gold2 text-xl mt-1">יִפְתָּח</div>
+          </div>
+          <span class="display text-5xl text-gold/15 leading-none">08</span>
+        </div>
+        <div class="ornate-line my-4"></div>
+        <p class="serif text-parch/85 text-[15px] leading-relaxed">
+          쫓겨난 자에서 길르앗의 머리로. 암몬에게 큰 승리, 그러나
+          <span class="accent-text font-semibold">섣부른 서원</span>이 자기 딸을 삼킴.
+        </p>
+        <div class="mt-5 space-y-2">
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Resolve</span><span>10</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:100%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Patience</span><span>2</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:20%"></div></div>
+          </div>
+        </div>
+        <div class="mt-5 flex justify-between items-center">
+          <span class="text-[10px] tracking-[0.3em] uppercase text-parch/50">Judges 11-12</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase accent-text">GILEAD</span>
+        </div>
+        <div class="mt-3 display text-[10px] tracking-[0.3em] text-gold2/60 group-hover:text-gold2 transition">► VIEW DETAIL</div>
+      </article>
+      </a>
+
+      <!-- 09 IBZAN -->
+      <a href="judge-ibzan.html" class="block group">
+      <article class="card-tilt c-ibzan relative gold-frame rounded-sm p-6 overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 accent-bar"></div>
+        <div class="flex items-start gap-4">
+          <div class="sigil c-ibzan" data-glyph="ט"></div>
+          <div class="flex-1">
+            <div class="text-[10px] tracking-[0.3em] uppercase text-parch/60">Class · Diplomat</div>
+            <h3 class="display text-3xl text-gold mt-1">IBZAN</h3>
+            <div class="serif italic text-parch/70 text-lg">입산 of Bethlehem</div>
+            <div class="hebrew text-gold2 text-xl mt-1">אִבְצָן</div>
+          </div>
+          <span class="display text-5xl text-gold/15 leading-none">09</span>
+        </div>
+        <div class="ornate-line my-4"></div>
+        <p class="serif text-parch/85 text-[15px] leading-relaxed">
+          아들 30, 딸 30. <span class="accent-text font-semibold">정략 결혼으로 동맹</span>을 짠 7년의 통치.
+          베들레헴이 첫 무대.
+        </p>
+        <div class="mt-5 space-y-2">
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Charisma</span><span>8</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:80%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Reach</span><span>7</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:70%"></div></div>
+          </div>
+        </div>
+        <div class="mt-5 flex justify-between items-center">
+          <span class="text-[10px] tracking-[0.3em] uppercase text-parch/50">Judges 12:8-10</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase accent-text">BETHLEHEM</span>
+        </div>
+        <div class="mt-3 display text-[10px] tracking-[0.3em] text-gold2/60 group-hover:text-gold2 transition">► VIEW DETAIL</div>
+      </article>
+      </a>
+
+      <!-- 10 ELON -->
+      <a href="judge-elon.html" class="block group">
+      <article class="card-tilt c-elon relative gold-frame rounded-sm p-6 overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 accent-bar"></div>
+        <div class="flex items-start gap-4">
+          <div class="sigil c-elon" data-glyph="י"></div>
+          <div class="flex-1">
+            <div class="text-[10px] tracking-[0.3em] uppercase text-parch/60">Class · Sage</div>
+            <h3 class="display text-3xl text-gold mt-1">ELON</h3>
+            <div class="serif italic text-parch/70 text-lg">엘론 the Zebulonite</div>
+            <div class="hebrew text-gold2 text-xl mt-1">אֵילוֹן</div>
+          </div>
+          <span class="display text-5xl text-gold/15 leading-none">10</span>
+        </div>
+        <div class="ornate-line my-4"></div>
+        <p class="serif text-parch/85 text-[15px] leading-relaxed">
+          단 두 절의 기록. <span class="accent-text font-semibold">10년의 통치</span> 후 아얄론에 묻힘.
+          침묵으로 채운 자리.
+        </p>
+        <div class="mt-5 space-y-2">
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Quiet</span><span>10</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:100%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Records</span><span>1</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:10%"></div></div>
+          </div>
+        </div>
+        <div class="mt-5 flex justify-between items-center">
+          <span class="text-[10px] tracking-[0.3em] uppercase text-parch/50">Judges 12:11-12</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase accent-text">ZEBULUN</span>
+        </div>
+        <div class="mt-3 display text-[10px] tracking-[0.3em] text-gold2/60 group-hover:text-gold2 transition">► VIEW DETAIL</div>
+      </article>
+      </a>
+
+      <!-- 11 ABDON -->
+      <a href="judge-abdon.html" class="block group">
+      <article class="card-tilt c-abdon relative gold-frame rounded-sm p-6 overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 accent-bar"></div>
+        <div class="flex items-start gap-4">
+          <div class="sigil c-abdon" data-glyph="כ"></div>
+          <div class="flex-1">
+            <div class="text-[10px] tracking-[0.3em] uppercase text-parch/60">Class · Patriarch II</div>
+            <h3 class="display text-3xl text-gold mt-1">ABDON</h3>
+            <div class="serif italic text-parch/70 text-lg">압돈 ben Hillel</div>
+            <div class="hebrew text-gold2 text-xl mt-1">עַבְדּוֹן</div>
+          </div>
+          <span class="display text-5xl text-gold/15 leading-none">11</span>
+        </div>
+        <div class="ornate-line my-4"></div>
+        <p class="serif text-parch/85 text-[15px] leading-relaxed">
+          아들 40, 손자 30이 <span class="accent-text font-semibold">70마리 어린 나귀</span>를 탐.
+          8년의 통치. 가문의 영광이 곧 통치의 풍경.
+        </p>
+        <div class="mt-5 space-y-2">
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Wealth</span><span>9</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:90%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Battles</span><span>2</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:20%"></div></div>
+          </div>
+        </div>
+        <div class="mt-5 flex justify-between items-center">
+          <span class="text-[10px] tracking-[0.3em] uppercase text-parch/50">Judges 12:13-15</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase accent-text">EPHRAIM</span>
+        </div>
+        <div class="mt-3 display text-[10px] tracking-[0.3em] text-gold2/60 group-hover:text-gold2 transition">► VIEW DETAIL</div>
+      </article>
+      </a>
+
+      <!-- 12 SAMSON -->
+      <a href="judge-samson.html" class="block group">
+      <article class="card-tilt c-samson relative gold-frame rounded-sm p-6 overflow-hidden glow-gold">
+        <div class="absolute top-0 left-0 right-0 h-1 accent-bar"></div>
+        <div class="flex items-start gap-4">
+          <div class="sigil c-samson" data-glyph="ל"></div>
+          <div class="flex-1">
+            <div class="text-[10px] tracking-[0.3em] uppercase text-parch/60">Class · Beast / Nazirite</div>
+            <h3 class="display text-3xl text-gold mt-1">SAMSON</h3>
+            <div class="serif italic text-parch/70 text-lg">삼손 son of Manoah</div>
+            <div class="hebrew text-gold2 text-xl mt-1">שִׁמְשׁוֹן</div>
+          </div>
+          <span class="display text-5xl text-gold/15 leading-none">12</span>
+        </div>
+        <div class="ornate-line my-4"></div>
+        <p class="serif text-parch/85 text-[15px] leading-relaxed">
+          머리카락에 깃든 신성한 힘. 사자를 찢고, 나귀 턱뼈로 천 명을 침. 들릴라 앞에서 비밀이 새고,
+          <span class="accent-text font-semibold">마지막 기둥</span> 사이에서 더 큰 승리.
+        </p>
+        <div class="mt-5 space-y-2">
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Power</span><span>10</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:100%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[10px] tracking-[0.25em] uppercase text-parch/60"><span>Discipline</span><span>3</span></div>
+            <div class="stat-bar"><div class="stat-fill" style="width:30%"></div></div>
+          </div>
+        </div>
+        <div class="mt-5 flex justify-between items-center">
+          <span class="text-[10px] tracking-[0.3em] uppercase text-parch/50">Judges 13-16</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase accent-text">DAN · NAZIRITE</span>
+        </div>
+        <div class="mt-3 display text-[10px] tracking-[0.3em] text-gold2 group-hover:text-parch transition">► VIEW DETAIL</div>
+      </article>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- CYCLE — RUNE WHEEL -->
+<section id="cycle" class="relative py-24 border-y border-gold/15 bg-ink/40 backdrop-blur-sm">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="display text-gold tracking-[0.5em] text-xs">— CHRONICLE —</div>
+      <h2 class="display text-5xl md:text-7xl text-parch mt-4 uppercase">The Cursed Cycle</h2>
+      <div class="ornate-line my-6 max-w-xs mx-auto"></div>
+      <p class="serif italic text-parch/70 text-xl">Seven times this turning. Seven times the cry rises.</p>
+    </div>
+
+    <ol class="grid md:grid-cols-4 gap-px bg-gold/15">
+      <li class="bg-deep p-8 relative group">
+        <div class="absolute top-4 right-4 hebrew text-gold/30 text-3xl">א</div>
+        <div class="display text-gold tracking-[0.3em] text-xs">PHASE I</div>
+        <h3 class="display text-3xl text-parch mt-3 uppercase">Sin</h3>
+        <p class="serif text-parch/75 text-[15px] mt-3 leading-relaxed">
+          "이스라엘 자손이 또 여호와의 목전에 악을 행하매..."
+          이방신을 따라 약속을 잊다.
+        </p>
+      </li>
+      <li class="bg-deep p-8 relative group">
+        <div class="absolute top-4 right-4 hebrew text-gold/30 text-3xl">ב</div>
+        <div class="display text-gold tracking-[0.3em] text-xs">PHASE II</div>
+        <h3 class="display text-3xl text-parch mt-3 uppercase">Yoke</h3>
+        <p class="serif text-parch/75 text-[15px] mt-3 leading-relaxed">
+          대적의 손에 팔리다. 미디안, 모압, 블레셋, 가나안, 암몬, 아람.
+        </p>
+      </li>
+      <li class="bg-deep p-8 relative group">
+        <div class="absolute top-4 right-4 hebrew text-gold/30 text-3xl">ג</div>
+        <div class="display text-gold tracking-[0.3em] text-xs">PHASE III</div>
+        <h3 class="display text-3xl text-parch mt-3 uppercase">Cry</h3>
+        <p class="serif text-parch/75 text-[15px] mt-3 leading-relaxed">
+          "이스라엘 자손이 여호와께 부르짖으매..."
+          무릎이 먼저 꺾인다.
+        </p>
+      </li>
+      <li class="bg-deep p-8 relative group">
+        <div class="absolute top-4 right-4 hebrew text-gold/30 text-3xl">ד</div>
+        <div class="display text-gold tracking-[0.3em] text-xs">PHASE IV</div>
+        <h3 class="display text-3xl text-parch mt-3 uppercase">Saviour</h3>
+        <p class="serif text-parch/75 text-[15px] mt-3 leading-relaxed">
+          사사가 일어나 건진다. 그 땅이 잠시 평온하다. 그리고 다시 잊는다.
+        </p>
+      </li>
+    </ol>
+
+    <div class="text-center mt-10">
+      <p class="serif italic text-parch/65 text-base mb-4">
+        다섯 박자(죄 → 압제 → 부르짖음 → 구원 → <span class="text-gold2">평온</span>)가 여섯 번 — 갈수록 어두워진다.
+      </p>
+      <a href="judges-cycle.html" class="inline-block display tracking-[0.4em] text-[11px] uppercase text-gold2 hover:text-parch border border-gold/40 hover:border-gold/80 transition rounded-sm px-6 py-3">↻ FULL CYCLE WHEEL →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CHRONICLE / TIMELINE -->
+<section id="chronicles" class="relative py-24">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="display text-gold tracking-[0.5em] text-xs">— TIMELINE —</div>
+      <h2 class="display text-5xl md:text-7xl text-parch mt-4 uppercase">Six Yokes, Six Saviours</h2>
+      <div class="ornate-line my-6 max-w-xs mx-auto"></div>
+    </div>
+
+    <div class="relative">
+      <div class="absolute left-1/2 top-0 bottom-0 w-px bg-gold/30 hidden md:block"></div>
+      <div class="space-y-12">
+
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div class="md:text-right">
+            <div class="display text-gold/60 text-xs tracking-[0.4em]">YOKE I · 8 YEARS</div>
+            <h3 class="display text-2xl text-parch uppercase mt-1">Cushan-Rishathaim of Aram</h3>
+            <p class="serif italic text-parch/70 mt-2">Mesopotamian king casts a long shadow.</p>
+          </div>
+          <div>
+            <div class="display text-gold tracking-[0.4em] text-xs">SAVIOUR</div>
+            <div class="display text-3xl text-gold2 mt-1">OTHNIEL</div>
+            <p class="serif text-parch/70 mt-1">→ 40 years of peace</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div class="md:text-right md:order-1 md:col-start-2">
+            <div class="display text-gold/60 text-xs tracking-[0.4em]">YOKE II · 18 YEARS</div>
+            <h3 class="display text-2xl text-parch uppercase mt-1">Eglon of Moab</h3>
+            <p class="serif italic text-parch/70 mt-2">Tribute caravan, hidden blade.</p>
+          </div>
+          <div class="md:order-2 md:col-start-1 md:row-start-1 md:text-right">
+            <div class="display text-gold tracking-[0.4em] text-xs">SAVIOUR</div>
+            <div class="display text-3xl text-gold2 mt-1">EHUD</div>
+            <p class="serif text-parch/70 mt-1">→ 80 years of peace</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div class="md:text-right">
+            <div class="display text-gold/60 text-xs tracking-[0.4em]">YOKE III · 20 YEARS</div>
+            <h3 class="display text-2xl text-parch uppercase mt-1">Jabin & Sisera of Canaan</h3>
+            <p class="serif italic text-parch/70 mt-2">900 chariots of iron, drowned in Kishon.</p>
+          </div>
+          <div>
+            <div class="display text-gold tracking-[0.4em] text-xs">SAVIOUR</div>
+            <div class="display text-3xl text-gold2 mt-1">DEBORAH & BARAK</div>
+            <p class="serif text-parch/70 mt-1">→ 40 years of peace</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div class="md:text-right md:order-1 md:col-start-2">
+            <div class="display text-gold/60 text-xs tracking-[0.4em]">YOKE IV · 7 YEARS</div>
+            <h3 class="display text-2xl text-parch uppercase mt-1">Midian's Locust Swarm</h3>
+            <p class="serif italic text-parch/70 mt-2">Crops devoured before harvest.</p>
+          </div>
+          <div class="md:order-2 md:col-start-1 md:row-start-1 md:text-right">
+            <div class="display text-gold tracking-[0.4em] text-xs">SAVIOUR</div>
+            <div class="display text-3xl text-gold2 mt-1">GIDEON · 300</div>
+            <p class="serif text-parch/70 mt-1">→ 40 years of peace</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div class="md:text-right">
+            <div class="display text-gold/60 text-xs tracking-[0.4em]">YOKE V · 18 YEARS</div>
+            <h3 class="display text-2xl text-parch uppercase mt-1">Ammon Across the Jordan</h3>
+            <p class="serif italic text-parch/70 mt-2">Land long disputed, blood spilled in vow.</p>
+          </div>
+          <div>
+            <div class="display text-gold tracking-[0.4em] text-xs">SAVIOUR</div>
+            <div class="display text-3xl text-gold2 mt-1">JEPHTHAH</div>
+            <p class="serif text-parch/70 mt-1">→ 6 years</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div class="md:text-right md:order-1 md:col-start-2">
+            <div class="display text-gold/60 text-xs tracking-[0.4em]">YOKE VI · 40 YEARS</div>
+            <h3 class="display text-2xl text-parch uppercase mt-1">The Philistine Iron</h3>
+            <p class="serif italic text-parch/70 mt-2">No relief between rounds. The longest yoke.</p>
+          </div>
+          <div class="md:order-2 md:col-start-1 md:row-start-1 md:text-right">
+            <div class="display text-gold tracking-[0.4em] text-xs">SAVIOUR</div>
+            <div class="display text-3xl text-gold2 mt-1">SAMSON</div>
+            <p class="serif text-parch/70 mt-1">→ 20 years (partial deliverance)</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING SCRIPTURE -->
+<section class="relative py-32">
+  <div class="absolute inset-0 vignette"></div>
+  <div class="relative max-w-4xl mx-auto px-6 text-center">
+    <div class="hebrew text-5xl text-gold/30 mb-6">בַּיָּמִים הָהֵם אֵין מֶלֶךְ בְּיִשְׂרָאֵל</div>
+    <blockquote class="serif italic text-3xl md:text-4xl text-parch leading-relaxed">
+      "그 때에 이스라엘에 왕이 없으므로<br/>
+      <span class="text-gold">사람이 각각 자기 소견에 옳은 대로 행하였더라."</span>
+    </blockquote>
+    <div class="ornate-line my-8 max-w-xs mx-auto"></div>
+    <div class="display text-gold tracking-[0.4em] text-xs">JUDGES 21:25 — FINAL SCROLL</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="archive" class="relative border-t border-gold/20 bg-ink/80 backdrop-blur-sm">
+  <div class="max-w-7xl mx-auto px-6 py-14 grid md:grid-cols-3 gap-10">
+    <div>
+      <div class="display text-2xl text-gold tracking-[0.3em]">JUDGES OF ISRAEL</div>
+      <div class="hebrew text-gold2 text-2xl mt-2">סֵפֶר שׁוֹפְטִים</div>
+      <p class="serif text-parch/70 mt-4 text-[15px]">
+        12명의 사사를 RPG 캐릭터 셀렉트 화면처럼 다시 배열한 페이지. 디자인 레퍼런스: <span class="text-gold">Shadowverse</span> + <span class="text-gold">Strafe</span> (lazyweb).
+      </p>
+    </div>
+    <div>
+      <div class="display text-gold tracking-[0.3em] text-xs mb-4">SECTIONS</div>
+      <ul class="space-y-2 text-parch/80 serif">
+        <li><a href="#world" class="hover:text-gold">World</a></li>
+        <li><a href="#roster" class="hover:text-gold">Roster · 12 Judges</a></li>
+        <li><a href="#cycle" class="hover:text-gold">The Cursed Cycle</a></li>
+        <li><a href="#chronicles" class="hover:text-gold">Six Yokes Timeline</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="display text-gold tracking-[0.3em] text-xs mb-4">SCRIPTURE</div>
+      <ul class="space-y-2 text-parch/80 serif">
+        <li>Joshua 24 — handover of Canaan</li>
+        <li>Judges 1-21 — the era of saviours</li>
+        <li>Ruth 1 — "in the days of the judges"</li>
+        <li>1 Samuel 1-7 — the curtain falls</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-gold/15">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row justify-between text-[11px] tracking-[0.3em] uppercase text-parch/50">
+      <div>© NON-COMMERCIAL DEMO · CHARACTER SELECT</div>
+      <div>BUILT WITH <span class="text-gold">LAZYWEB MCP</span> · REF · SHADOWVERSE + STRAFE</div>
+    </div>
+  </div>
+</footer>
+
+<script src="judges-app.js"></script>
+</body>
+</html>

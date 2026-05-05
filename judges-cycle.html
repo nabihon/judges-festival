@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>THE CYCLE · 사사기의 순환</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700;900&family=Frank+Ruhl+Libre:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { ink:'#050810', deep:'#0a1628', mid:'#11203a', slate:'#1a2c4a',
+      gold:'#d4b06a', gold2:'#e8d5a0', parch:'#ece1c4', ember:'#c45a3a', blood:'#8b1c2b' },
+    fontFamily: { display:['Cinzel','"Noto Serif KR"','serif'], serif:['"Cormorant Garamond"','"Frank Ruhl Libre"','serif'], hebrew:['"Frank Ruhl Libre"','serif'], sans:['Inter','"Noto Serif KR"','sans-serif'] }
+  }}}
+</script>
+<style>
+  html,body { background:#050810; color:#ece1c4; font-family:Inter,'Noto Serif KR',sans-serif; min-height:100vh; }
+  .display { font-family:Cinzel,'Noto Serif KR',serif; letter-spacing:.05em; }
+  .serif { font-family:'Cormorant Garamond','Frank Ruhl Libre',serif; }
+  .hebrew { font-family:'Frank Ruhl Libre',serif; direction:rtl; }
+  .stars {
+    background-image:
+      radial-gradient(1px 1px at 22% 13%, rgba(232,213,160,.55), transparent 60%),
+      radial-gradient(1px 1px at 78% 22%, rgba(232,213,160,.4), transparent 60%),
+      radial-gradient(1.5px 1.5px at 12% 70%, rgba(255,255,255,.5), transparent 60%),
+      radial-gradient(1px 1px at 60% 80%, rgba(232,213,160,.5), transparent 60%),
+      radial-gradient(1px 1px at 90% 60%, rgba(255,255,255,.4), transparent 60%),
+      radial-gradient(700px 500px at 0% 60%, rgba(26,44,74,.6), transparent 70%),
+      linear-gradient(180deg,#0a1628 0%, #050810 100%);
+    background-attachment: fixed;
+  }
+  .ornate-line { height:1px; background: linear-gradient(90deg, transparent, #d4b06a 20%, #d4b06a 80%, transparent); }
+  .gold-frame {
+    background: linear-gradient(#0a1628,#0a1628) padding-box, linear-gradient(135deg, #d4b06a 0%, #6a4f25 50%, #d4b06a 100%) border-box;
+    border: 1px solid transparent;
+  }
+  .gold-frame.tight { background: linear-gradient(#11203a,#0a1628) padding-box, linear-gradient(135deg, #e8d5a0 0%, #d4b06a 50%, #e8d5a0 100%) border-box; }
+  .text-shadow-gold { text-shadow: 0 0 18px rgba(212,176,106,.45); }
+
+  /* ---- WHEEL ---- */
+  .wheel { display:block; max-width:560px; margin:0 auto; }
+  .phase-arc { transition: opacity .35s ease, filter .35s ease; cursor:pointer; }
+  .phase-arc:hover { filter: brightness(1.15) drop-shadow(0 0 14px currentColor); }
+  .phase-arc.dim { opacity: .35; }
+  .phase-label { font-family:Cinzel,'Noto Serif KR',serif; font-size:13px; letter-spacing:.3em; fill:#ece1c4; pointer-events:none; }
+  .phase-label-hebrew { font-family:'Frank Ruhl Libre',serif; font-size:18px; fill:#e8d5a0; pointer-events:none; }
+  .wheel-arrow { fill:none; stroke:rgba(232,213,160,.5); stroke-width:1; stroke-linecap:round; }
+  .wheel-arrow-tip { fill:rgba(232,213,160,.5); }
+  .wheel-center-glyph { font-family:'Frank Ruhl Libre',serif; font-size:54px; fill:#d4b06a; text-anchor:middle; dominant-baseline:central; pointer-events:none; }
+  .wheel-center-en { font-family:Cinzel,serif; font-size:11px; letter-spacing:.45em; fill:rgba(232,213,160,.6); text-anchor:middle; dominant-baseline:central; pointer-events:none; }
+
+  /* ---- CYCLE ROWS ---- */
+  .duration-bar { display:inline-block; height:5px; vertical-align:middle; border-radius:2px; }
+  .cycle-row { transition: background .25s ease; }
+  .cycle-row:hover { background: rgba(212,176,106,.04); }
+  .cycle-row.broken .peace-side { opacity:.35; }
+  .cycle-row.broken .peace-bar  { border-top:1px dashed rgba(212,176,106,.3); height:0; background:transparent; }
+
+  /* spiral fade — visual hint of decay across cycles */
+  .cycle-row[data-decay="0"] { opacity:1; }
+  .cycle-row[data-decay="1"] { opacity:.95; }
+  .cycle-row[data-decay="2"] { opacity:.92; }
+  .cycle-row[data-decay="3"] { opacity:.88; }
+  .cycle-row[data-decay="4"] { opacity:.84; }
+  .cycle-row[data-decay="5"] { opacity:.78; }
+</style>
+</head>
+<body class="stars">
+
+<!-- ===================== HEADER ===================== -->
+<header class="border-b border-gold/20 backdrop-blur-md bg-ink/70 sticky top-0 z-30">
+  <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
+    <a href="judges-roster.html" class="display tracking-[0.3em] text-xs text-parch/80 hover:text-gold2 transition">← BACK TO ROSTER</a>
+    <div class="display tracking-[0.4em] text-[11px] text-gold">JUDGES · CYCLE</div>
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">5 PHASES · 6 ITERATIONS</div>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 py-12 md:py-20">
+
+  <!-- ===================== TITLE ===================== -->
+  <section class="text-center mb-16 md:mb-24">
+    <div class="display tracking-[0.5em] text-[10px] text-gold">— THE PATTERN OF THE BOOK —</div>
+    <h1 class="display text-5xl md:text-8xl text-parch text-shadow-gold mt-4 uppercase leading-[0.95]">The Cycle</h1>
+    <div class="hebrew text-3xl md:text-4xl text-gold2 mt-3 tracking-wide">מַעְגָּל הַשּׁוֹפְטִים</div>
+    <div class="serif italic text-2xl md:text-3xl text-gold2 mt-3">사사기의 순환</div>
+    <div class="ornate-line my-7 max-w-md mx-auto"></div>
+    <p class="serif italic text-parch/80 text-lg md:text-2xl max-w-3xl mx-auto leading-relaxed">
+      사사기 한 권을 가로지르는 다섯 박자.<br/>
+      여섯 번 반복되며, 갈수록 어두워진다.
+    </p>
+  </section>
+
+  <!-- ===================== THE WHEEL ===================== -->
+  <section class="grid md:grid-cols-12 gap-8 md:gap-12 items-center mb-24 md:mb-32">
+
+    <!-- WHEEL SVG -->
+    <div class="md:col-span-7">
+      <svg id="wheel-svg" viewBox="0 0 500 500" class="wheel" xmlns="http://www.w3.org/2000/svg" aria-label="The 5-phase cycle of Judges"></svg>
+      <p class="text-center text-[11px] tracking-[0.3em] uppercase text-parch/45 mt-3">CLICK A PHASE — 한 박자를 클릭해 보세요</p>
+    </div>
+
+    <!-- SIDE PANEL -->
+    <aside class="md:col-span-5 gold-frame rounded-sm p-6 md:p-8">
+      <div id="phase-eyebrow" class="display tracking-[0.4em] text-[10px] text-gold/70">— CURRENT PHASE —</div>
+      <h3 id="phase-name" class="display text-4xl md:text-5xl text-parch uppercase mt-2">죄</h3>
+      <div id="phase-en" class="display tracking-[0.4em] text-xs text-gold/80 mt-1">SIN</div>
+      <p id="phase-hebrew" class="hebrew text-3xl text-gold2 mt-3"> </p>
+      <div class="ornate-line my-5 max-w-sm"></div>
+      <p id="phase-desc" class="serif text-parch/85 text-lg leading-relaxed">
+        이스라엘이 여호와의 목전에 악을 행하여 바알들과 아세라들을 섬겼다. 한 사사가 죽으면, 다음 세대는 다시 잊었다.
+      </p>
+      <p id="phase-verse" class="text-[11px] tracking-[0.3em] text-gold/70 uppercase mt-4">사사기 2:11; 3:7</p>
+      <div class="border-t border-gold/15 mt-6 pt-4 flex items-center justify-between text-[11px] tracking-[0.3em] uppercase text-parch/55">
+        <button id="phase-prev" class="hover:text-gold2 transition">← PREV</button>
+        <span id="phase-counter" class="text-gold/70">1 / 5</span>
+        <button id="phase-next" class="hover:text-gold2 transition">NEXT →</button>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ===================== SIX CYCLES ===================== -->
+  <section class="mb-24">
+    <div class="text-center mb-10">
+      <div class="display tracking-[0.5em] text-[10px] text-gold">— THE SIX ITERATIONS —</div>
+      <h2 class="display text-3xl md:text-5xl text-parch mt-3 uppercase">여섯 번의 반복</h2>
+      <div class="ornate-line my-5 max-w-xs mx-auto"></div>
+      <p class="serif italic text-parch/70 text-lg max-w-2xl mx-auto">
+        같은 박자가 여섯 번 — 압제의 길이는 길어지고, 평온의 길이는 짧아진다.<br/>
+        마지막 사이클에는 평온의 구절이 끊긴다.
+      </p>
+    </div>
+
+    <!-- legend -->
+    <div class="flex flex-wrap items-center justify-center gap-6 text-[11px] tracking-[0.25em] uppercase text-parch/65 mb-6">
+      <div class="flex items-center gap-2"><span class="duration-bar" style="background:#c45a3a; width:36px;"></span><span>OPPRESSION · 압제 연수</span></div>
+      <div class="flex items-center gap-2"><span class="duration-bar" style="background:#d4b06a; width:36px;"></span><span>REST · 평온 연수</span></div>
+      <div class="flex items-center gap-2"><span class="duration-bar" style="border-top:1px dashed rgba(212,176,106,.4); width:36px; height:0;"></span><span>BROKEN · 끊긴 평온</span></div>
+    </div>
+
+    <div id="cycle-rows" class="space-y-1"></div>
+
+    <p class="text-center text-[11px] tracking-[0.3em] uppercase text-parch/45 mt-8">YEARS BAR — 1 YEAR ≈ 5 PIXELS</p>
+  </section>
+
+  <!-- ===================== DOWNWARD SPIRAL ===================== -->
+  <section class="mb-20">
+    <div class="grid md:grid-cols-12 gap-8 items-start">
+      <div class="md:col-span-5 md:sticky md:top-24">
+        <div class="display tracking-[0.5em] text-[10px] text-gold">— THE DECAY —</div>
+        <h2 class="display text-3xl md:text-5xl text-parch mt-3 uppercase">하향 나선</h2>
+        <div class="hebrew text-2xl text-gold2 mt-2">סְפִּירָלָה יוֹרֶדֶת</div>
+        <div class="ornate-line my-5 max-w-xs"></div>
+      </div>
+      <div class="md:col-span-7 space-y-5 serif text-parch/85 text-lg leading-relaxed">
+        <p>
+          사사기의 천재성은 <span class="text-gold2">같은 패턴이 여섯 번 반복된다</span>는 데 있지 않다.
+          반복할수록 <em class="text-gold2">조금씩 무너진다</em>는 데 있다.
+        </p>
+        <p>
+          압제의 햇수는 <span class="text-ember">8 → 18 → 20 → 7 → 18 → 40</span>으로 결국 가장 길어졌다.
+          평온의 햇수는 <span class="text-gold2">40 → 80 → 40 → 40 → 6 → 0</span>으로 결국 사라졌다.
+        </p>
+        <p>
+          마지막 사이클에는 <span class="text-ember">"부르짖음"이 빠진다</span>.
+          이스라엘은 더 이상 부르짖지 않고, 삼손은 자기 짐승 같은 분노로 적을 친다.
+          그가 죽고 나서 책은 <span class="text-gold2">"이스라엘에 왕이 없으므로 사람마다 자기 소견에 옳은 대로 행하였더라"</span>로 끝난다 (21:25).
+        </p>
+        <p class="text-[15px] text-parch/70 italic border-l-2 border-gold/30 pl-5">
+          사사기는 한 권의 책 안에서, 한 민족이 같은 죄를 어떻게 여섯 번 반복하다가 결국 더 깊이 가라앉는지를 본문 그 자체로 증언한다.<br/>
+          — 박자는 같다. 그러나 매번 음정이 한 단씩 내려간다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STATS ===================== -->
+  <section class="mb-16">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+      <div class="gold-frame tight rounded-sm p-5 text-center">
+        <div class="display tracking-[0.3em] text-[10px] text-gold">OPPRESSION</div>
+        <div class="display text-4xl md:text-5xl text-ember mt-2">111</div>
+        <div class="text-[11px] tracking-[0.3em] uppercase text-parch/55 mt-1">총 압제 연수</div>
+      </div>
+      <div class="gold-frame tight rounded-sm p-5 text-center">
+        <div class="display tracking-[0.3em] text-[10px] text-gold">REST</div>
+        <div class="display text-4xl md:text-5xl text-gold2 mt-2">206</div>
+        <div class="text-[11px] tracking-[0.3em] uppercase text-parch/55 mt-1">총 평온 연수</div>
+      </div>
+      <div class="gold-frame tight rounded-sm p-5 text-center">
+        <div class="display tracking-[0.3em] text-[10px] text-gold">CYCLES</div>
+        <div class="display text-4xl md:text-5xl text-parch mt-2">6</div>
+        <div class="text-[11px] tracking-[0.3em] uppercase text-parch/55 mt-1">반복 횟수</div>
+      </div>
+      <div class="gold-frame tight rounded-sm p-5 text-center">
+        <div class="display tracking-[0.3em] text-[10px] text-gold">JUDGES</div>
+        <div class="display text-4xl md:text-5xl text-parch mt-2">12</div>
+        <div class="text-[11px] tracking-[0.3em] uppercase text-parch/55 mt-1">사사 — 메이저 6 · 마이너 6</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EPILOGUE BRIDGE ===================== -->
+  <section class="border-t border-blood/30 pt-12 mb-12 text-center max-w-3xl mx-auto">
+    <div class="display tracking-[0.5em] text-[10px] text-ember">— BUT THE BOOK DOES NOT END HERE —</div>
+    <h3 class="display text-3xl md:text-4xl text-parch mt-3 uppercase" style="text-shadow:0 0 18px rgba(139,28,43,.4);">왕이 없으므로</h3>
+    <div class="hebrew text-2xl text-gold2 mt-2">בְּאֵין מֶלֶךְ</div>
+    <p class="serif italic text-parch/80 text-lg mt-4 leading-relaxed">
+      사이클이 더 굴러갈 사사도 없을 때 — 책은 어떻게 끝나는가?<br/>
+      사사기 17–21장은 이 질문에 본문 그 자체로 답한다.
+    </p>
+    <a href="judges-epilogue.html" class="inline-block mt-6 display tracking-[0.4em] text-[11px] uppercase text-ember hover:text-parch border border-ember/50 hover:border-ember/90 transition rounded-sm px-6 py-3">→ THE EPILOGUE — 17–21</a>
+  </section>
+
+  <!-- ===================== CTA / NAV ===================== -->
+  <section class="border-t border-gold/15 pt-10 text-center">
+    <div class="display tracking-[0.5em] text-[10px] text-gold/70">— READ THE LIVES —</div>
+    <p class="serif italic text-parch/75 text-lg max-w-2xl mx-auto mt-3 mb-6">
+      사이클의 박자를 알았다면, 그 박자를 산 사람들 한 명씩 만나러 가세요.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <a href="judges-roster.html" class="btn display tracking-[0.3em] text-[11px] uppercase text-gold2 hover:text-parch border border-gold/40 hover:border-gold/80 transition rounded-sm px-4 py-2">12 사사 ROSTER →</a>
+      <a href="judges-timeline.html" class="display tracking-[0.3em] text-[11px] uppercase text-gold2/80 hover:text-parch border border-gold/30 hover:border-gold/70 transition rounded-sm px-4 py-2">TIMELINE →</a>
+      <a href="judges-battle.html" class="display tracking-[0.3em] text-[11px] uppercase text-ember/90 hover:text-parch border border-ember/40 hover:border-ember/80 transition rounded-sm px-4 py-2">⚔ BATTLE →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t border-gold/20 bg-ink/40 mt-12">
+  <div class="max-w-6xl mx-auto px-6 py-4 text-[10px] tracking-[0.3em] uppercase text-parch/40 flex justify-between">
+    <span>JUDGES · CYCLE — NON-COMMERCIAL</span>
+    <span>본문 기반 디자인</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  const $ = sel => document.querySelector(sel);
+
+  // ----------- DATA -----------
+  const PHASES = [
+    { id:'sin',         ko:'죄',        en:'SIN',         hebrew:'חֵטְא',
+      desc:'이스라엘이 여호와의 목전에 악을 행하여 바알들과 아세라들을 섬겼다. 한 사사가 죽으면, 다음 세대는 다시 잊었다.',
+      verse:'사사기 2:11 · 3:7 · 4:1 · 6:1 · 10:6 · 13:1', color:'#5a1018' },
+    { id:'oppression',  ko:'압제',      en:'OPPRESSION',  hebrew:'שִׁעְבּוּד',
+      desc:'여호와께서 진노하사 그들을 약탈자의 손에 파셨다. 압제는 짧게는 7년, 길게는 40년에 이르렀다.',
+      verse:'사사기 2:14 · 3:8 · 3:14 · 4:3 · 6:2 · 10:8 · 13:1', color:'#c45a3a' },
+    { id:'cry',         ko:'부르짖음',  en:'OUTCRY',       hebrew:'זְעָקָה',
+      desc:'이스라엘이 견디지 못하고 여호와께 부르짖었다. 그러나 여섯 번째 사이클에서는 — 부르짖음의 구절이 사라진다.',
+      verse:'사사기 2:18 · 3:9 · 3:15 · 4:3 · 6:7 · 10:10', color:'#3a4f78' },
+    { id:'deliverance', ko:'구원',      en:'DELIVERANCE', hebrew:'יְשׁוּעָה',
+      desc:'여호와께서 사사를 일으키사 그들이 압제자의 손에서 구원하셨다. 옷니엘에서 삼손까지 — 열두 명의 손에 책 한 권이 걸려 있다.',
+      verse:'사사기 2:16 · 2:18', color:'#d4b06a' },
+    { id:'peace',       ko:'평온',      en:'REST',        hebrew:'שָׁלוֹם',
+      desc:'그 사사가 사는 날 동안에 그 땅이 평온하였더라. 평온은 매번 다시 잊혀, 다음 죄로 굴러간다.',
+      verse:'사사기 3:11 · 3:30 · 5:31 · 8:28 · 12:7', color:'#c8b88a' },
+  ];
+
+  const CYCLES = [
+    { i:1, sinRef:'3:7',   oppressor:'쿠샨 리샤다임 (아람)',  oppYears:8,  judge:'옷니엘',           judgeRef:'3:9-11',  peaceYears:40, peaceRef:'3:11',  accent:'#3b6ea8' },
+    { i:2, sinRef:'3:12',  oppressor:'에글론 (모압)',         oppYears:18, judge:'에훗 · 삼갈',       judgeRef:'3:15-31', peaceYears:80, peaceRef:'3:30',  accent:'#7a3da8' },
+    { i:3, sinRef:'4:1',   oppressor:'야빈 / 시스라 (가나안)',oppYears:20, judge:'드보라 · 바락',     judgeRef:'4-5',     peaceYears:40, peaceRef:'5:31',  accent:'#d4b06a' },
+    { i:4, sinRef:'6:1',   oppressor:'미디안 · 아말렉',        oppYears:7,  judge:'기드온',           judgeRef:'6-8',     peaceYears:40, peaceRef:'8:28',  accent:'#c47a3a' },
+    { i:5, sinRef:'10:6',  oppressor:'암몬',                  oppYears:18, judge:'입다 · 돌라 · 야일', judgeRef:'10-12',  peaceYears:6,  peaceRef:'12:7',  accent:'#8b1c2b' },
+    { i:6, sinRef:'13:1',  oppressor:'블레셋',                oppYears:40, judge:'삼손 · 이브잔 · 엘론 · 압돈', judgeRef:'13-16', peaceYears:0,  peaceRef:'(없음 — 21:25)', accent:'#e0a040', broken:true },
+  ];
+
+  // ----------- WHEEL -----------
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const cx = 250, cy = 250, R = 200, r = 110;
+
+  function arcPath(a1, a2) {
+    const rad = d => (d * Math.PI) / 180;
+    const x1o = cx + R * Math.cos(rad(a1)), y1o = cy + R * Math.sin(rad(a1));
+    const x2o = cx + R * Math.cos(rad(a2)), y2o = cy + R * Math.sin(rad(a2));
+    const x1i = cx + r * Math.cos(rad(a1)), y1i = cy + r * Math.sin(rad(a1));
+    const x2i = cx + r * Math.cos(rad(a2)), y2i = cy + r * Math.sin(rad(a2));
+    const large = (a2 - a1) > 180 ? 1 : 0;
+    return `M ${x1o.toFixed(2)} ${y1o.toFixed(2)} A ${R} ${R} 0 ${large} 1 ${x2o.toFixed(2)} ${y2o.toFixed(2)} L ${x2i.toFixed(2)} ${y2i.toFixed(2)} A ${r} ${r} 0 ${large} 0 ${x1i.toFixed(2)} ${y1i.toFixed(2)} Z`;
+  }
+
+  function buildWheel() {
+    const svg = $('#wheel-svg');
+    if (!svg) return;
+    svg.innerHTML = '';
+
+    // outer ring (decorative)
+    const ringOuter = document.createElementNS(SVG_NS, 'circle');
+    ringOuter.setAttribute('cx', cx); ringOuter.setAttribute('cy', cy);
+    ringOuter.setAttribute('r', R + 10); ringOuter.setAttribute('fill', 'none');
+    ringOuter.setAttribute('stroke', 'rgba(212,176,106,.18)');
+    ringOuter.setAttribute('stroke-width', '1');
+    svg.appendChild(ringOuter);
+
+    PHASES.forEach((p, i) => {
+      const a1 = -90 + i * 72;
+      const a2 = a1 + 72;
+      const path = document.createElementNS(SVG_NS, 'path');
+      path.setAttribute('d', arcPath(a1, a2));
+      path.setAttribute('fill', p.color);
+      path.setAttribute('stroke', '#0a1628');
+      path.setAttribute('stroke-width', '2');
+      path.setAttribute('class', 'phase-arc');
+      path.dataset.phase = p.id;
+      path.style.color = p.color;  // for currentColor in :hover drop-shadow
+      path.addEventListener('click', () => selectPhase(i));
+      path.addEventListener('mouseenter', () => previewPhase(i, true));
+      path.addEventListener('mouseleave', () => previewPhase(i, false));
+      svg.appendChild(path);
+
+      // Korean label
+      const mid = (a1 + a2) / 2;
+      const lr = (R + r) / 2 + 6;
+      const lx = cx + lr * Math.cos(mid * Math.PI / 180);
+      const ly = cy + lr * Math.sin(mid * Math.PI / 180);
+      const tKo = document.createElementNS(SVG_NS, 'text');
+      tKo.setAttribute('x', lx.toFixed(2));
+      tKo.setAttribute('y', (ly - 6).toFixed(2));
+      tKo.setAttribute('text-anchor', 'middle');
+      tKo.setAttribute('class', 'phase-label');
+      tKo.style.fontFamily = '"Noto Serif KR", Cinzel, serif';
+      tKo.style.fontWeight = '700';
+      tKo.style.fontSize = '20px';
+      tKo.style.letterSpacing = '0.1em';
+      tKo.textContent = p.ko;
+      svg.appendChild(tKo);
+
+      // EN label
+      const tEn = document.createElementNS(SVG_NS, 'text');
+      tEn.setAttribute('x', lx.toFixed(2));
+      tEn.setAttribute('y', (ly + 14).toFixed(2));
+      tEn.setAttribute('text-anchor', 'middle');
+      tEn.setAttribute('class', 'phase-label');
+      tEn.style.fontSize = '9px';
+      tEn.style.opacity = '0.75';
+      tEn.textContent = p.en;
+      svg.appendChild(tEn);
+    });
+
+    // inner circle — center void with cycle glyph
+    const inner = document.createElementNS(SVG_NS, 'circle');
+    inner.setAttribute('cx', cx); inner.setAttribute('cy', cy);
+    inner.setAttribute('r', r - 4);
+    inner.setAttribute('fill', '#050810');
+    inner.setAttribute('stroke', 'rgba(212,176,106,.3)');
+    inner.setAttribute('stroke-width', '1');
+    svg.appendChild(inner);
+
+    // central glyph (Hebrew "circle/cycle")
+    const glyph = document.createElementNS(SVG_NS, 'text');
+    glyph.setAttribute('x', cx);
+    glyph.setAttribute('y', cy - 8);
+    glyph.setAttribute('class', 'wheel-center-glyph');
+    glyph.textContent = '↻';
+    svg.appendChild(glyph);
+
+    const enLabel = document.createElementNS(SVG_NS, 'text');
+    enLabel.setAttribute('x', cx);
+    enLabel.setAttribute('y', cy + 28);
+    enLabel.setAttribute('class', 'wheel-center-en');
+    enLabel.textContent = 'THE  CYCLE';
+    svg.appendChild(enLabel);
+
+    const heLabel = document.createElementNS(SVG_NS, 'text');
+    heLabel.setAttribute('x', cx);
+    heLabel.setAttribute('y', cy + 50);
+    heLabel.setAttribute('class', 'wheel-center-en');
+    heLabel.style.fontFamily = "'Frank Ruhl Libre', serif";
+    heLabel.style.fontSize = '13px';
+    heLabel.style.letterSpacing = '0';
+    heLabel.textContent = 'מַעְגָּל';
+    svg.appendChild(heLabel);
+  }
+
+  let activePhase = 0;
+
+  function selectPhase(idx) {
+    activePhase = ((idx % PHASES.length) + PHASES.length) % PHASES.length;
+    const p = PHASES[activePhase];
+    $('#phase-name').textContent   = p.ko;
+    $('#phase-en').textContent     = p.en;
+    $('#phase-hebrew').textContent = p.hebrew;
+    $('#phase-desc').textContent   = p.desc;
+    $('#phase-verse').textContent  = p.verse;
+    $('#phase-counter').textContent = (activePhase + 1) + ' / ' + PHASES.length;
+
+    // dim other arcs
+    document.querySelectorAll('.phase-arc').forEach((arc, i) => {
+      arc.classList.toggle('dim', i !== activePhase);
+    });
+  }
+
+  function previewPhase(idx, on) {
+    if (!on) {
+      // restore active dim state
+      document.querySelectorAll('.phase-arc').forEach((arc, i) => {
+        arc.classList.toggle('dim', i !== activePhase);
+      });
+      return;
+    }
+    document.querySelectorAll('.phase-arc').forEach((arc, i) => {
+      arc.classList.toggle('dim', i !== idx);
+    });
+  }
+
+  // ----------- CYCLE ROWS -----------
+  function toRoman(n) { return ['','I','II','III','IV','V','VI'][n] || String(n); }
+  const PX_PER_YEAR = 5;
+
+  function buildCycles() {
+    const root = $('#cycle-rows');
+    if (!root) return;
+    root.innerHTML = '';
+    CYCLES.forEach((c, idx) => {
+      const row = document.createElement('div');
+      row.className = 'cycle-row grid grid-cols-12 gap-3 items-center py-4 border-b border-gold/10 px-3' + (c.broken ? ' broken' : '');
+      row.dataset.decay = String(idx);
+      row.innerHTML = `
+        <div class="col-span-1 text-center">
+          <div class="display text-3xl md:text-4xl" style="color:${c.accent};">${toRoman(c.i)}</div>
+        </div>
+
+        <div class="col-span-11 md:col-span-5">
+          <div class="display tracking-[0.3em] text-[9px] text-parch/55">SIN — 사사기 ${c.sinRef}</div>
+          <div class="display text-base md:text-lg text-parch mt-0.5 uppercase tracking-wider" style="color:${c.accent};">${c.oppressor}</div>
+          <div class="flex items-center gap-2 mt-1.5">
+            <span class="duration-bar" style="background:#c45a3a; width:${c.oppYears * PX_PER_YEAR}px;"></span>
+            <span class="text-[12px] text-parch/75 display tracking-[0.2em]">${c.oppYears}년 압제</span>
+          </div>
+        </div>
+
+        <div class="col-span-12 md:col-span-2 text-center my-3 md:my-0">
+          <div class="display tracking-[0.3em] text-[9px] text-gold2">DELIVERER</div>
+          <div class="display text-base md:text-lg text-parch mt-0.5 uppercase">${c.judge.split(' · ')[0]}</div>
+          <div class="serif italic text-gold2/70 text-[12px] mt-0.5">${c.judge}</div>
+          <div class="text-[10px] tracking-[0.2em] text-parch/45 uppercase mt-1">사사기 ${c.judgeRef}</div>
+        </div>
+
+        <div class="col-span-12 md:col-span-4 peace-side">
+          <div class="display tracking-[0.3em] text-[9px] text-parch/55 md:text-right">REST — 사사기 ${c.peaceRef}</div>
+          <div class="flex items-center gap-2 mt-1.5 md:justify-end">
+            <span class="text-[12px] text-parch/75 display tracking-[0.2em] order-2 md:order-1">${c.broken ? '평온 없음 — 끊긴 사이클' : c.peaceYears + '년 평온'}</span>
+            ${c.broken
+              ? `<span class="order-1 md:order-2" style="display:inline-block; width:90px; border-top:1px dashed rgba(212,176,106,.45); vertical-align:middle;"></span>`
+              : `<span class="duration-bar order-1 md:order-2" style="background:#d4b06a; width:${c.peaceYears * PX_PER_YEAR}px;"></span>`}
+          </div>
+        </div>
+      `;
+      root.appendChild(row);
+    });
+  }
+
+  // ----------- KEYBOARD -----------
+  document.addEventListener('keydown', e => {
+    const t = e.target;
+    if (t && t.matches && t.matches('input, textarea, select, [contenteditable="true"]')) return;
+    if (e.key === 'ArrowLeft')  { selectPhase(activePhase - 1); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { selectPhase(activePhase + 1); e.preventDefault(); }
+    else if (e.key === 'Escape') { window.location.href = 'judges-roster.html'; }
+  });
+
+  // ----------- BOOT -----------
+  buildWheel();
+  buildCycles();
+  selectPhase(0);
+  $('#phase-prev').addEventListener('click', () => selectPhase(activePhase - 1));
+  $('#phase-next').addEventListener('click', () => selectPhase(activePhase + 1));
+})();
+</script>
+</body>
+</html>

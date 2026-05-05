@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JAIR · יָאִיר — Judge 7 · Fragment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700;900&family=Frank+Ruhl+Libre:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { colors: { ink:'#050810', deep:'#0a1628', mid:'#11203a', gold:'#d4b06a', gold2:'#e8d5a0', parch:'#ece1c4', heroclr:'#5d8a4d' }, fontFamily: { display:['Cinzel','"Noto Serif KR"','serif'], serif:['"Cormorant Garamond"','serif'], hebrew:['"Frank Ruhl Libre"','serif'] }}}}
+</script>
+<style>
+  html,body { background:#050810; color:#ece1c4; font-family:Inter,'Noto Serif KR',sans-serif; }
+  html { scroll-behavior:smooth; }
+  .display { font-family:Cinzel,'Noto Serif KR',serif; letter-spacing:.05em; }
+  .serif { font-family:'Cormorant Garamond','Frank Ruhl Libre',serif; }
+  .hebrew { font-family:'Frank Ruhl Libre',serif; direction:rtl; }
+  .scene-mini { position:relative; min-height:60vh;
+    background: radial-gradient(ellipse 800px 400px at 50% 30%, rgba(93,138,77,.35), transparent 70%), linear-gradient(180deg,#050810 0%,#0a1628 100%);
+    overflow:hidden;
+  }
+  .stars{ position:absolute; inset:0; background-image: radial-gradient(1px 1px at 12% 13%, rgba(232,213,160,.7), transparent 60%), radial-gradient(1px 1px at 78% 22%, rgba(232,213,160,.5), transparent 60%); }
+  .ornate-line { height:1px; background: linear-gradient(90deg, transparent, #d4b06a 20%, #d4b06a 80%, transparent); }
+  .gold-frame { background: linear-gradient(#0a1628,#0a1628) padding-box, linear-gradient(135deg,#d4b06a 0%,#6a4f25 50%,#d4b06a 100%) border-box; border:1px solid transparent; }
+  .text-shadow-gold { text-shadow: 0 0 18px rgba(212,176,106,.45); }
+  .vignette { background: radial-gradient(ellipse at center, transparent 50%, rgba(5,8,16,.95) 100%); }
+  .sigil-mid { width:120px; height:120px; background: radial-gradient(circle at center, rgba(93,138,77,.5), transparent 70%); position:relative; border-radius:50%; filter: drop-shadow(0 0 40px rgba(93,138,77,.4)); }
+  .sigil-mid::before { content:'יָ'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Frank Ruhl Libre',serif; font-size:80px; color:#ece1c4; text-shadow: 0 0 30px rgba(93,138,77,.8); }
+  .parchment { background: radial-gradient(ellipse at top left, rgba(212,176,106,.05), transparent 60%), linear-gradient(135deg, #11203a 0%, #0a1628 100%); position:relative; }
+  .parchment::before { content:""; position:absolute; inset:14px; border:1px solid rgba(212,176,106,.15); pointer-events:none; }
+  .parchment::after { content:""; position:absolute; inset:0; background-image: radial-gradient(rgba(212,176,106,.05) 1px, transparent 1px); background-size: 4px 4px; pointer-events:none; mix-blend-mode: overlay; }
+  .scroll-edge { background: linear-gradient(180deg, #d4b06a, #6a4f25, #d4b06a); height:8px; border-radius:4px; }
+  .kbd-hint{ position:fixed; bottom:16px; right:16px; z-index:60; display:flex; gap:6px; align-items:center; padding:8px 12px; background:rgba(5,8,16,.85); backdrop-filter:blur(10px); border:1px solid rgba(212,176,106,.3); border-radius:4px; font-family:Cinzel,serif; font-size:10px; letter-spacing:.15em; color:rgba(232,213,160,.7); }
+  kbd { display:inline-block; padding:2px 7px; background:rgba(212,176,106,.12); border:1px solid rgba(212,176,106,.35); border-radius:3px; font-family:monospace; font-size:11px; color:#e8d5a0; }
+  #shortcut-help{ position:fixed; inset:0; z-index:80; background:rgba(5,8,16,.92); backdrop-filter:blur(16px); display:flex; align-items:center; justify-content:center; }
+  #shortcut-help.hidden{ display:none; }
+  @media (max-width: 767px) { .kbd-hint { display:none; } }
+</style>
+</head>
+<body>
+<header class="fixed top-0 inset-x-0 z-50 border-b border-gold/20 backdrop-blur-md bg-ink/70">
+  <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+    <a href="judges-roster.html" class="display tracking-[0.3em] text-xs text-parch/80 hover:text-gold2">← BACK TO ROSTER</a>
+    <div class="hidden md:flex items-center gap-2 text-[11px] tracking-[0.3em] uppercase text-parch/50">
+      <a href="judges-roster.html" class="hover:text-gold">ROSTER</a><span>/</span><span class="text-gold/60">MINOR</span><span>/</span><span class="text-gold2">JAIR</span>
+    </div>
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">07 / 12</div>
+  </div>
+</header>
+<section class="scene-mini pt-20">
+  <div class="stars"></div>
+  <div class="absolute inset-0 vignette pointer-events-none"></div>
+  <div class="relative max-w-5xl mx-auto px-6 pt-16 pb-12 text-center">
+    <div class="display text-gold/60 tracking-[0.5em] text-[11px]">— MINOR JUDGE · THIRTY OF EVERYTHING —</div>
+    <div class="mt-8 flex justify-center"><div class="sigil-mid"></div></div>
+    <h1 class="display text-6xl md:text-8xl text-parch text-shadow-gold leading-[0.85] uppercase mt-6">JAIR</h1>
+    <div class="hebrew text-4xl md:text-5xl text-gold mt-4 tracking-wider">יָאִיר</div>
+    <div class="ornate-line my-6 max-w-md mx-auto"></div>
+    <p class="serif italic text-xl md:text-2xl text-parch/85 max-w-2xl mx-auto leading-snug">"아들 삼십 명, 어린 나귀 삼십, 성읍 삼십."</p>
+    <p class="text-[11px] tracking-[0.4em] text-gold/70 mt-3">JUDGES 10:4</p>
+    <div class="mt-10 flex flex-wrap justify-center gap-3">
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">CLASS · PATRIARCH</span>
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">REGION · GILEAD</span>
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">JUDGES 10:3-5</span>
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">JUDGED · 22 YEARS</span>
+    </div>
+  </div>
+</section>
+<section class="border-y border-gold/15 bg-deep/40 py-20">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center mb-10">
+      <div class="display text-gold tracking-[0.5em] text-xs">— THE FRAGMENT —</div>
+      <h2 class="display text-3xl md:text-5xl text-parch mt-2 uppercase">본문 그 자체</h2>
+    </div>
+    <div class="scroll-edge"></div>
+    <div class="parchment p-10 md:p-14">
+      <div class="hebrew text-xl text-gold/80 mb-6 leading-loose">
+        וַיָּקָם אַחֲרָיו יָאִיר הַגִּלְעָדִי<br/>
+        וַיִּשְׁפֹּט אֶת־יִשְׂרָאֵל עֶשְׂרִים וּשְׁתַּיִם שָׁנָה
+      </div>
+      <div class="ornate-line my-6"></div>
+      <p class="serif text-xl md:text-2xl text-parch leading-relaxed">
+        "그 후에 길르앗 사람 <span class="text-gold2">야일</span>이 일어나서 이십이 년 동안 이스라엘의 사사가 되니라.<br/>
+        그에게 아들 삼십 명이 있어 어린 나귀 삼십을 탔고 성읍 삼십을 가졌는데, 그 성읍들은 길르앗 땅에 있고 오늘까지 <span class="text-gold2">하봇 야일(Havvoth-Jair)</span>이라 부르더라.<br/>
+        야일이 죽으매 가몬에 장사되었더라."
+      </p>
+      <p class="text-[11px] tracking-[0.3em] uppercase text-gold/70 mt-6 text-right">— JUDGES 10:3-5</p>
+    </div>
+    <div class="scroll-edge"></div>
+  </div>
+</section>
+<section class="py-20">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="display text-gold tracking-[0.5em] text-xs">— SCRIBE'S NOTE —</div>
+    <h2 class="display text-3xl md:text-5xl text-parch mt-2 uppercase">반복되는 삼십</h2>
+    <div class="ornate-line my-6 max-w-xs"></div>
+    <div class="serif text-parch/90 text-lg leading-relaxed space-y-5">
+      <p>본문은 그를 <span class="text-gold2">길르앗 사람</span>으로 소개한다 — 요단강 동편, 므낫세 반 지파의 땅. 22년의 통치 기록은 짧지만, 한 가지 디테일이 분명하다 — <span class="text-gold2">"30, 30, 30"</span>의 운율.</p>
+      <p>30 아들. 30 마리의 어린 나귀(아얄, אַיָּר). 30 성읍. 그 성읍들은 길르앗 땅에서 <span class="text-gold2">하봇 야일</span>이라 불렸다. "야일의 마을들"이라는 뜻. 같은 이름이 민수기 32:41에도 나오는데(므낫세의 야일이 정복한 마을들), 본문은 그 이름이 같은 시기까지 보존된다고 적는다.</p>
+      <p>본문은 그를 압제와 전쟁의 사사로 그리지 않는다. 오히려 <span class="text-gold2">가문의 평화</span>로 그린다. 30 아들 모두가 어린 나귀를 탔다 — 이는 "지도자"의 상징이었다 (참조: Judg 5:10 의 노래). 즉 그의 22년은 한 가문이 길르앗을 통치한 시기였다.</p>
+      <p>때로는 사사의 일이 칼이 아니라, 다음 세대의 안장(saddle)을 세워주는 일이었음을 본문은 짧게 인정한다.</p>
+    </div>
+  </div>
+</section>
+<section class="border-y border-gold/15 bg-ink py-12">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6">
+    <div class="text-center"><div class="display text-4xl text-gold">3v</div><div class="text-[10px] tracking-[0.3em] uppercase text-parch/60 mt-2">Verses In Judges</div></div>
+    <div class="text-center md:border-l border-gold/15"><div class="display text-4xl text-gold">22y</div><div class="text-[10px] tracking-[0.3em] uppercase text-parch/60 mt-2">Years Judged</div></div>
+    <div class="text-center md:border-l border-gold/15"><div class="display text-4xl text-gold">30³</div><div class="text-[10px] tracking-[0.3em] uppercase text-parch/60 mt-2">Sons · Asses · Cities</div></div>
+    <div class="text-center md:border-l border-gold/15"><div class="display text-4xl text-gold">VII</div><div class="text-[10px] tracking-[0.3em] uppercase text-parch/60 mt-2">Of The Twelve</div></div>
+  </div>
+</section>
+<section class="border-b border-gold/15 bg-ink">
+  <div class="max-w-7xl mx-auto px-6 py-10 grid md:grid-cols-2 gap-px bg-gold/20">
+    <a href="judge-tola.html" class="bg-deep p-8 hover:bg-mid transition group">
+      <div class="display tracking-[0.3em] text-[11px] text-gold/70">← PREVIOUS</div>
+      <div class="display text-3xl text-parch mt-2 group-hover:text-gold2">TOLA</div>
+      <div class="serif italic text-parch/60 mt-1">돌라 · Judge VI</div>
+    </a>
+    <a href="judge-jephthah.html" class="bg-deep p-8 hover:bg-mid transition group md:text-right">
+      <div class="display tracking-[0.3em] text-[11px] text-gold/70">NEXT →</div>
+      <div class="display text-3xl text-parch mt-2 group-hover:text-gold2">JEPHTHAH</div>
+      <div class="serif italic text-parch/60 mt-1">입다 · Judge VIII</div>
+    </a>
+  </div>
+</section>
+<footer class="bg-ink/80 backdrop-blur-sm">
+  <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-4">
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">© NON-COMMERCIAL · MINOR FRAGMENT — JUDGE VII · JAIR</div>
+    <div class="hebrew text-2xl text-gold/60">יָאִיר · הַגִּלְעָדִי</div>
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">BUILT WITH <span class="text-gold">LAZYWEB MCP</span></div>
+  </div>
+</footer>
+<script src="judges-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EPILOGUE · 왕이 없으므로 — Judges 17-21</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700;900&family=Frank+Ruhl+Libre:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { ink:'#050810', deep:'#0a1628', mid:'#11203a', slate:'#1a2c4a',
+      gold:'#d4b06a', gold2:'#e8d5a0', parch:'#ece1c4', ember:'#c45a3a', blood:'#8b1c2b', dark:'#1a0a14' },
+    fontFamily: { display:['Cinzel','"Noto Serif KR"','serif'], serif:['"Cormorant Garamond"','"Frank Ruhl Libre"','serif'], hebrew:['"Frank Ruhl Libre"','serif'], sans:['Inter','"Noto Serif KR"','sans-serif'] }
+  }}}
+</script>
+<style>
+  html,body { background:#050810; color:#ece1c4; font-family:Inter,'Noto Serif KR',sans-serif; min-height:100vh; }
+  .display { font-family:Cinzel,'Noto Serif KR',serif; letter-spacing:.05em; }
+  .serif { font-family:'Cormorant Garamond','Frank Ruhl Libre',serif; }
+  .hebrew { font-family:'Frank Ruhl Libre',serif; direction:rtl; }
+
+  /* dark variant of the starfield — heavier blood-red nebula, sparser stars */
+  .dark-stars {
+    background-image:
+      radial-gradient(1px 1px at 22% 13%, rgba(232,213,160,.35), transparent 60%),
+      radial-gradient(1px 1px at 78% 22%, rgba(232,213,160,.25), transparent 60%),
+      radial-gradient(1.5px 1.5px at 12% 70%, rgba(255,255,255,.3), transparent 60%),
+      radial-gradient(800px 600px at 100% 30%, rgba(139,28,43,.18), transparent 70%),
+      radial-gradient(700px 500px at 0% 70%, rgba(26,10,20,.7), transparent 70%),
+      linear-gradient(180deg,#0a0612 0%, #050810 60%, #0a0612 100%);
+    background-attachment: fixed;
+  }
+  .grain::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image: radial-gradient(rgba(196,90,58,.04) 1px, transparent 1px);
+    background-size: 3px 3px; mix-blend-mode: overlay;
+  }
+
+  .ornate-line { height:1px; background: linear-gradient(90deg, transparent, #d4b06a 20%, #d4b06a 80%, transparent); }
+  .blood-line  { height:1px; background: linear-gradient(90deg, transparent, #8b1c2b 30%, #c45a3a 50%, #8b1c2b 70%, transparent); }
+  .gold-frame {
+    background: linear-gradient(#0a0612,#0a0612) padding-box, linear-gradient(135deg, #d4b06a 0%, #6a4f25 50%, #d4b06a 100%) border-box;
+    border: 1px solid transparent;
+  }
+  .blood-frame {
+    background: linear-gradient(#0a0612,#0a0612) padding-box, linear-gradient(135deg, #8b1c2b 0%, #c45a3a 50%, #8b1c2b 100%) border-box;
+    border: 1px solid transparent;
+  }
+  .text-shadow-blood { text-shadow: 0 0 18px rgba(139,28,43,.5), 0 0 60px rgba(196,90,58,.25); }
+
+  /* drop-cap */
+  .drop::first-letter { font-family:Cinzel,serif; float:left; font-size:5rem; line-height:.85; padding-right:.5rem; padding-top:.3rem; color:#c45a3a; }
+
+  /* twelve bars — recalls Judges 19:29 (the body cut into twelve) */
+  .twelve {
+    display:flex; gap:3px; height:54px; align-items:stretch; opacity:.8;
+  }
+  .twelve > span {
+    flex:1; background: linear-gradient(180deg, rgba(139,28,43,.65), rgba(196,90,58,.4) 60%, rgba(139,28,43,.7));
+    border-top:1px solid rgba(212,176,106,.25); border-bottom:1px solid rgba(212,176,106,.25);
+  }
+  .twelve > span:nth-child(odd) { transform: skewX(-1deg); }
+
+  /* "no king" refrain */
+  .refrain-card { transition: all .25s ease; cursor:pointer; }
+  .refrain-card:hover { background: rgba(139,28,43,.08); transform: translateY(-2px); box-shadow: 0 12px 30px -10px rgba(139,28,43,.4); }
+  .refrain-card.open { background: rgba(139,28,43,.12); }
+
+  /* chapter card */
+  .ch-num {
+    font-family:Cinzel,serif; font-weight:900;
+    font-size:9rem; line-height:.8;
+    color:rgba(196,90,58,.12);
+    user-select:none;
+  }
+
+  /* throne SVG hover */
+  .throne-svg { fill:none; stroke:rgba(212,176,106,.25); stroke-width:1; }
+
+  .verse { position:relative; padding-left:2.5rem; }
+  .verse::before {
+    content:attr(data-v); position:absolute; left:0; top:.25rem;
+    font-family:Cinzel,serif; font-size:.7rem; color:#c45a3a; letter-spacing:.2em;
+  }
+</style>
+</head>
+<body class="dark-stars">
+
+<!-- ===================== HEADER ===================== -->
+<header class="border-b border-blood/30 backdrop-blur-md bg-ink/70 sticky top-0 z-30">
+  <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
+    <a href="judges-cycle.html" class="display tracking-[0.3em] text-xs text-parch/80 hover:text-ember transition">← BACK TO CYCLE</a>
+    <div class="display tracking-[0.4em] text-[11px] text-ember">JUDGES · EPILOGUE</div>
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">17 — 21</div>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 py-12 md:py-20 relative grain">
+
+  <!-- ===================== TITLE ===================== -->
+  <section class="text-center mb-20">
+    <div class="display tracking-[0.5em] text-[10px] text-ember">— AFTER THE JUDGES —</div>
+    <h1 class="display text-5xl md:text-8xl text-parch text-shadow-blood mt-5 uppercase leading-[0.95]">In Those Days</h1>
+    <div class="hebrew text-3xl md:text-4xl text-gold2 mt-4 tracking-wide">בַּיָּמִים הָהֵם · בְּאֵין מֶלֶךְ</div>
+    <div class="serif italic text-2xl md:text-3xl text-gold2/90 mt-3">왕이 없으므로</div>
+
+    <!-- empty throne motif -->
+    <div class="mx-auto mt-8 mb-2 max-w-[280px]">
+      <svg viewBox="0 0 280 90" xmlns="http://www.w3.org/2000/svg" class="w-full">
+        <g class="throne-svg">
+          <path d="M40 80 L40 30 L100 30 L100 25 L180 25 L180 30 L240 30 L240 80 Z" />
+          <path d="M40 30 L100 30 M180 30 L240 30" />
+          <path d="M70 80 L70 88 M210 80 L210 88" />
+          <path d="M100 25 L100 12 L180 12 L180 25" />
+          <path d="M115 12 L115 5 L165 5 L165 12" />
+        </g>
+        <text x="140" y="60" text-anchor="middle" font-family="Cinzel,serif" font-size="11" fill="rgba(212,176,106,0.4)" letter-spacing="0.3em">VACANT</text>
+      </svg>
+    </div>
+
+    <div class="ornate-line my-8 max-w-md mx-auto"></div>
+
+    <p class="serif italic text-parch/85 text-xl md:text-3xl max-w-3xl mx-auto leading-relaxed">
+      "그 때에 이스라엘에 왕이 없으므로<br/>
+      <span class="text-ember">사람마다 자기 소견에 옳은 대로</span> 행하였더라."
+    </p>
+    <p class="display tracking-[0.4em] text-[11px] text-gold/70 uppercase mt-5">— 사사기 21:25 · 책의 마지막 절 —</p>
+  </section>
+
+  <!-- ===================== REFRAIN BAND ===================== -->
+  <section class="mb-24">
+    <div class="text-center mb-8">
+      <div class="display tracking-[0.5em] text-[10px] text-gold/70">— THE FOURFOLD REFRAIN —</div>
+      <h2 class="display text-2xl md:text-4xl text-parch mt-3 uppercase">왕이 없으므로 — 네 번 울리는 후렴</h2>
+      <p class="serif italic text-parch/65 text-base md:text-lg mt-3 max-w-2xl mx-auto">
+        에필로그 다섯 장에 걸쳐 같은 문장이 네 번 — 17:6 · 18:1 · 19:1 · 21:25.<br/>
+        시작과 끝이 정확히 같은 절로 닫힌다. 사사기는 그렇게 막을 내린다.
+      </p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3" id="refrain-row">
+      <div class="refrain-card blood-frame rounded-sm p-5">
+        <div class="display tracking-[0.4em] text-[10px] text-gold2">17:6</div>
+        <div class="hebrew text-xl text-gold2/90 mt-2">בְּאֵין מֶלֶךְ</div>
+        <p class="serif text-parch/85 text-[14px] mt-3 leading-snug">
+          "그 때에 이스라엘에 왕이 없으므로 사람마다 자기 소견에 옳은 대로 행하였더라."
+        </p>
+        <p class="text-[11px] text-parch/50 italic mt-3">미가의 신상이 세워진 직후 — <span class="text-gold2/80">첫 번째</span></p>
+      </div>
+      <div class="refrain-card blood-frame rounded-sm p-5">
+        <div class="display tracking-[0.4em] text-[10px] text-gold2">18:1</div>
+        <div class="hebrew text-xl text-gold2/90 mt-2">בַּיָּמִים הָהֵם</div>
+        <p class="serif text-parch/85 text-[14px] mt-3 leading-snug">
+          "그 때에 이스라엘에 왕이 없었고 단 지파는 그들이 거주할 기업의 땅을 구하는 중이었으니…"
+        </p>
+        <p class="text-[11px] text-parch/50 italic mt-3">단 지파가 약탈로 기업을 얻기 직전 — <span class="text-gold2/80">두 번째</span></p>
+      </div>
+      <div class="refrain-card blood-frame rounded-sm p-5">
+        <div class="display tracking-[0.4em] text-[10px] text-gold2">19:1</div>
+        <div class="hebrew text-xl text-gold2/90 mt-2">בַּיָּמִים הָהֵם</div>
+        <p class="serif text-parch/85 text-[14px] mt-3 leading-snug">
+          "이스라엘에 왕이 없을 그 때에 에브라임 산지 구석에 거류하는 어떤 레위 사람이 있어…"
+        </p>
+        <p class="text-[11px] text-parch/50 italic mt-3">기브아의 밤이 시작되기 직전 — <span class="text-gold2/80">세 번째</span></p>
+      </div>
+      <div class="refrain-card blood-frame rounded-sm p-5">
+        <div class="display tracking-[0.4em] text-[10px] text-ember">21:25</div>
+        <div class="hebrew text-xl text-ember/90 mt-2">בְּאֵין מֶלֶךְ</div>
+        <p class="serif text-parch/85 text-[14px] mt-3 leading-snug">
+          "그 때에 이스라엘에 왕이 없으므로 사람마다 자기 소견에 옳은 대로 행하였더라."
+        </p>
+        <p class="text-[11px] text-ember/70 italic mt-3">책 전체의 닫는 말 — <span class="text-ember">마지막 · 17:6과 정확히 같은 문장</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PART I — RELIGIOUS COLLAPSE ===================== -->
+  <section class="mb-24">
+    <div class="text-center mb-12">
+      <div class="display tracking-[0.5em] text-[10px] text-ember">— PART ONE —</div>
+      <h2 class="display text-4xl md:text-6xl text-parch text-shadow-blood mt-3 uppercase">종교의 무너짐</h2>
+      <div class="hebrew text-2xl text-gold2/80 mt-2">קְרִיסַת הַדָּת</div>
+      <div class="blood-line my-6 max-w-md mx-auto"></div>
+      <p class="serif italic text-parch/70 text-lg max-w-2xl mx-auto">
+        하나님의 제단은 비고, 사람들이 자기 손으로 신을 빚는다.<br/>
+        레위인은 떠돌다가 가장 부르는 자에게 팔린다.
+      </p>
+    </div>
+
+    <!-- CH 17 -->
+    <article class="relative mb-20 gold-frame rounded-sm p-8 md:p-12 overflow-hidden">
+      <div class="ch-num absolute -top-6 -right-2 select-none">17</div>
+      <div class="display tracking-[0.5em] text-[10px] text-gold">CHAPTER XVII · 사사기 17</div>
+      <h3 class="display text-3xl md:text-5xl text-parch mt-3 uppercase">미가의 신상</h3>
+      <div class="hebrew text-2xl text-gold2 mt-2">פֶּסֶל מִיכָה</div>
+      <div class="ornate-line my-5 max-w-xs"></div>
+
+      <div class="grid md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-7 serif text-parch/90 text-lg leading-relaxed space-y-5">
+          <p class="drop">에브라임 산지에 미가라 하는 사람이 있었다. 어머니에게 은 일천일백을 훔쳤다가 다시 돌려드리니, 어머니가 "내 아들이 여호와께 복 받으리라" 축복하고는 그 은 중 이백으로 <span class="text-gold2">은 신상</span>을 만들어 주었다. 미가는 그것을 자기 집 신당에 모시고, 에봇과 드라빔을 만들어 자기 아들 중 하나를 제사장으로 세웠다.</p>
+          <p>때마침 베들레헴 출신의 한 레위 청년이 거할 곳을 찾아 떠돌다 미가의 집에 닿았다. 미가는 그를 보고 말한다 — <em class="text-gold2">"내가 매년 은 열 세겔과 의복 한 벌과 음식을 너에게 줄 터이니 나를 위하여 제사장이 되라."</em></p>
+          <p>그리고 미가가 만족하여 말한다 — "이제 레위인이 내 제사장이 되었으니 여호와께서 내게 복 주실 줄을 아노라." (17:13)</p>
+        </div>
+
+        <aside class="md:col-span-5 blood-frame rounded-sm p-6">
+          <div class="display tracking-[0.3em] text-[11px] text-ember mb-3">— THE COLLAPSE —</div>
+          <ul class="space-y-3 text-parch/85 text-sm serif">
+            <li class="verse" data-v="I.">사적인 신당 — 성막은 잊혔다</li>
+            <li class="verse" data-v="II.">은 신상 — 출 20:4의 직접적 위반</li>
+            <li class="verse" data-v="III.">자기 아들 제사장 — 레위지파 전유 직무가 무너진다</li>
+            <li class="verse" data-v="IV.">레위인 고용 — 거룩의 직무가 시장의 거래로</li>
+          </ul>
+          <p class="text-[12px] text-parch/65 mt-5 italic border-l-2 border-ember/40 pl-4">
+            "왕"의 부재는 단지 정치 공백이 아니라 — 예배의 중심이 사라진 영적 공백이다.
+          </p>
+        </aside>
+      </div>
+    </article>
+
+    <!-- CH 18 -->
+    <article class="relative mb-12 gold-frame rounded-sm p-8 md:p-12 overflow-hidden">
+      <div class="ch-num absolute -top-6 -right-2 select-none">18</div>
+      <div class="display tracking-[0.5em] text-[10px] text-gold">CHAPTER XVIII · 사사기 18</div>
+      <h3 class="display text-3xl md:text-5xl text-parch mt-3 uppercase">단 지파의 약탈</h3>
+      <div class="hebrew text-2xl text-gold2 mt-2">גְּזֵלַת דָּן</div>
+      <div class="ornate-line my-5 max-w-xs"></div>
+
+      <div class="grid md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-7 serif text-parch/90 text-lg leading-relaxed space-y-5">
+          <p class="drop">단 지파는 자기 기업을 얻지 못하여 새 땅을 찾고 있었다. 정탐꾼 다섯이 길에 미가의 집에 들렀다가 그 신상과 레위 제사장을 알아본다. 그들이 보고를 가져오자, 단 지파에서 무장한 <span class="text-gold2">육백 명</span>이 라이스라는 평화로운 마을을 향해 행진한다.</p>
+          <p>도중에 미가의 집에 들어가, 정탐꾼이 알았던 그대로 — <span class="text-ember">신상과 에봇과 드라빔과 부어 만든 우상을 강탈</span>한다. 레위 청년에게 묻는다 — "한 집 제사장이 되겠느냐, 아니면 한 지파의 제사장이 되겠느냐?" 청년은 <em class="text-gold2">"기쁘게"</em> 그 신상을 안고 따라간다.</p>
+          <p>미가가 추격하지만 단 지파가 윽박지르니 그가 빈 손으로 돌아간다. 단 지파는 라이스를 <span class="text-ember">칼로 쳐서 멸하고 불로 태운 후</span>, 그 자리에 새 성을 세워 자기 조상의 이름 단(Dan)이라 부른다 — 그리고 <em class="text-ember">미가의 신상을 그곳에 둔다.</em></p>
+          <p class="text-base italic text-parch/70 border-l-2 border-ember/40 pl-5 mt-6">
+            "단 자손이 자기들을 위하여 그 새긴 신상을 세웠고… 하나님의 집이 실로에 있을 동안에 미가가 만든 새긴 신상이 단 자손에게 있었더라." (18:30-31)
+          </p>
+        </div>
+
+        <aside class="md:col-span-5 blood-frame rounded-sm p-6">
+          <div class="display tracking-[0.3em] text-[11px] text-ember mb-3">— THE WANDERING TRIBE —</div>
+          <ul class="space-y-3 text-parch/85 text-sm serif">
+            <li class="verse" data-v="I.">기업 미수 — 처음부터 가나안 정복에 실패한 흔적</li>
+            <li class="verse" data-v="II.">평화 마을 학살 — 정탐꾼 보고: "그 백성은 평안하고 의심 없었다"</li>
+            <li class="verse" data-v="III.">우상의 이주 — 미가 → 단 지파 → 한 지파 전체의 거짓 예배</li>
+            <li class="verse" data-v="IV.">"하나님의 집이 실로에 있을 동안에" — 진짜 성막 곁에서 거짓 신상이 굴러간다</li>
+          </ul>
+        </aside>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ===================== INTERLUDE — TWELVE BARS ===================== -->
+  <section class="mb-24">
+    <div class="max-w-3xl mx-auto px-2">
+      <div class="twelve mb-6"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="text-center serif italic text-parch/65 text-base md:text-lg leading-snug">
+        그리고 더 깊은 곳으로 — <span class="text-ember">한 여인의 시체가 열두 조각으로 잘려</span><br/>
+        열두 지파에게 보내진다. 이스라엘 전체가 받지 않을 수 없는 부름.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== PART II — MORAL COLLAPSE ===================== -->
+  <section class="mb-24">
+    <div class="text-center mb-12">
+      <div class="display tracking-[0.5em] text-[10px] text-ember">— PART TWO —</div>
+      <h2 class="display text-4xl md:text-6xl text-parch text-shadow-blood mt-3 uppercase">도덕의 무너짐</h2>
+      <div class="hebrew text-2xl text-gold2/80 mt-2">קְרִיסַת הַמּוּסָר</div>
+      <div class="blood-line my-6 max-w-md mx-auto"></div>
+      <p class="serif italic text-parch/70 text-lg max-w-2xl mx-auto">
+        제단이 비자, 도시가 비고, 도시가 비자, 사람이 비었다.<br/>
+        한 여인의 죽음에서 한 지파의 멸절까지 — 사흘 밤의 무너짐.
+      </p>
+    </div>
+
+    <!-- CH 19 -->
+    <article class="relative mb-20 gold-frame rounded-sm p-8 md:p-12 overflow-hidden" style="background:linear-gradient(#0a0612,#0a0612) padding-box, linear-gradient(135deg,#8b1c2b 0%,#6a4f25 50%,#8b1c2b 100%) border-box;">
+      <div class="ch-num absolute -top-6 -right-2 select-none" style="color:rgba(139,28,43,.18);">19</div>
+      <div class="display tracking-[0.5em] text-[10px] text-ember">CHAPTER XIX · 사사기 19</div>
+      <h3 class="display text-3xl md:text-5xl text-parch mt-3 uppercase">기브아의 밤</h3>
+      <div class="hebrew text-2xl text-gold2 mt-2">לֵיל גִּבְעָה</div>
+      <div class="blood-line my-5 max-w-xs"></div>
+
+      <div class="grid md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-7 serif text-parch/90 text-lg leading-relaxed space-y-5">
+          <p class="drop">한 레위인이 첩을 데리러 베들레헴 처가에 왔다가, 늦게야 길을 떠났다. 해가 기울자 기브아 — 베냐민 지파의 성읍 — 에 묵기로 한다. 광장에 앉아 있어도 아무도 영접하지 않는데, 한 늙은 사람이 들에서 일하다 돌아오며 그를 데려간다.</p>
+          <p>밤이 깊어 즐겁게 마시는데, 그 성읍의 <span class="text-ember">불량배들</span>이 집을 둘러싸고 문을 두드리며 외친다 — "그 사람을 끌어내라, 우리가 그를 알리라." 늙은이가 그들에게 자기 처녀 딸과 레위인의 첩을 대신 내어 줄 터이니 그 사람만은 건드리지 말라 한다. 그러나 사람들이 듣지 않자, <span class="text-ember">레위인이 자기 첩을 잡아 그들에게 끌어내준다.</span></p>
+          <p>그들이 밤새도록 그 여자를 욕보이다가 새벽에 놓아주니, 여자는 주인이 묵은 집의 문 앞에 손을 얹은 채 쓰러져 있었다. 아침에 레위인이 나와 — "일어나라, 가자" 한다. 대답이 없다.</p>
+          <p>그가 시체를 나귀에 싣고 자기 집으로 가서, <span class="text-ember">칼로 그 첩의 시체를 열두 조각으로 잘라 이스라엘 사방에 두루 보낸다.</span> 그것을 받아 본 사람마다 외쳤다 — </p>
+          <p class="text-xl italic text-ember serif border-l-2 border-ember/60 pl-5 mt-6">
+            "이스라엘 자손이 애굽 땅에서 올라온 날부터 오늘까지 이런 일은 일어나지도 아니하였고 보이지도 아니하였도다. 깊이 생각하고 의논한 후에 말하라." (19:30)
+          </p>
+        </div>
+
+        <aside class="md:col-span-5 blood-frame rounded-sm p-6">
+          <div class="display tracking-[0.3em] text-[11px] text-ember mb-3">— ECHOES OF SODOM —</div>
+          <p class="text-[14px] text-parch/85 serif leading-relaxed mb-4">
+            본문은 의도적으로 창세기 19장(소돔)을 거울처럼 비춘다. 단지 — 이번에는 <span class="text-gold2">이방의 도시가 아닌 이스라엘의 성읍에서</span>, 천사가 아닌 한 사람이 표적이며, 구원받지 못한다.
+          </p>
+          <ul class="space-y-2 text-[13px] text-parch/75 serif">
+            <li>• 손님이 광장에 앉음 (창 19:1 · 삿 19:15)</li>
+            <li>• 한 노인이 영접 (19:2 · 19:16)</li>
+            <li>• 동네 남자들이 둘러쌈 (19:4 · 19:22)</li>
+            <li>• "그 사람을 우리에게 끌어내라" (19:5 · 19:22)</li>
+            <li>• 딸을 대신 내어 주려 함 (19:8 · 19:24)</li>
+          </ul>
+          <p class="text-[12px] text-ember/80 italic mt-5 border-l-2 border-ember/50 pl-4">
+            소돔의 죄가 — 이스라엘의 한 성읍 안에 들어와 있다.
+          </p>
+        </aside>
+      </div>
+    </article>
+
+    <!-- CH 20 -->
+    <article class="relative mb-20 gold-frame rounded-sm p-8 md:p-12 overflow-hidden" style="background:linear-gradient(#0a0612,#0a0612) padding-box, linear-gradient(135deg,#8b1c2b 0%,#6a4f25 50%,#8b1c2b 100%) border-box;">
+      <div class="ch-num absolute -top-6 -right-2 select-none" style="color:rgba(139,28,43,.18);">20</div>
+      <div class="display tracking-[0.5em] text-[10px] text-ember">CHAPTER XX · 사사기 20</div>
+      <h3 class="display text-3xl md:text-5xl text-parch mt-3 uppercase">열두 지파의 내전</h3>
+      <div class="hebrew text-2xl text-gold2 mt-2">מִלְחֶמֶת אַחִים</div>
+      <div class="blood-line my-5 max-w-xs"></div>
+
+      <div class="grid md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-7 serif text-parch/90 text-lg leading-relaxed space-y-5">
+          <p class="drop">시체 조각을 받은 이스라엘이 미스바에 모인다. 사십만의 칼 든 보병. 그들이 베냐민 지파에게 사람들을 내어 달라 요구하지만, 베냐민은 거절하고 — <span class="text-ember">자기 형제들과 싸우러 나선다.</span></p>
+          <p>전쟁은 사흘 동안 이어진다. 첫째 날 베냐민 700명의 정예 물맷돌꾼들이 이스라엘 22,000명을 친다. 둘째 날에도 이스라엘 18,000명이 죽는다. 사람들이 벧엘에 올라가 통곡하고 금식하고 여호와께 묻는다. 셋째 날에야 — <span class="text-gold2">매복 작전으로</span> 베냐민이 무너진다.</p>
+          <p>그 날 베냐민 지파에서 <span class="text-ember">25,100명이 죽고</span>, 도성과 모든 마을이 불태워진다. 살아남은 자는 광야 림몬 바위로 도망간 <span class="text-ember">600명뿐</span>이었다.</p>
+        </div>
+
+        <aside class="md:col-span-5 blood-frame rounded-sm p-6">
+          <div class="display tracking-[0.3em] text-[11px] text-ember mb-3">— THE COST —</div>
+          <ul class="space-y-3 text-[14px] text-parch/85 serif">
+            <li><span class="display text-ember tracking-[0.3em] text-[10px]">DAY I</span><br/>이스라엘 22,000 사망</li>
+            <li><span class="display text-ember tracking-[0.3em] text-[10px]">DAY II</span><br/>이스라엘 18,000 사망</li>
+            <li><span class="display text-gold2 tracking-[0.3em] text-[10px]">DAY III</span><br/>베냐민 25,100 사망<br/><span class="text-parch/55">— 한 지파가 거의 전멸한다.</span></li>
+            <li class="border-t border-blood/30 pt-3 mt-3"><span class="display text-gold2 tracking-[0.3em] text-[10px]">SURVIVORS</span><br/><span class="text-3xl display text-parch">600</span><br/><span class="text-[12px] text-parch/55">림몬 바위로 피한 자들</span></li>
+          </ul>
+        </aside>
+      </div>
+    </article>
+
+    <!-- CH 21 -->
+    <article class="relative mb-12 gold-frame rounded-sm p-8 md:p-12 overflow-hidden" style="background:linear-gradient(#0a0612,#0a0612) padding-box, linear-gradient(135deg,#8b1c2b 0%,#6a4f25 50%,#8b1c2b 100%) border-box;">
+      <div class="ch-num absolute -top-6 -right-2 select-none" style="color:rgba(139,28,43,.18);">21</div>
+      <div class="display tracking-[0.5em] text-[10px] text-ember">CHAPTER XXI · 사사기 21</div>
+      <h3 class="display text-3xl md:text-5xl text-parch mt-3 uppercase">도둑맞은 신부들</h3>
+      <div class="hebrew text-2xl text-gold2 mt-2">בְּזוּזֵי הַכַּלּוֹת</div>
+      <div class="blood-line my-5 max-w-xs"></div>
+
+      <div class="grid md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-7 serif text-parch/90 text-lg leading-relaxed space-y-5">
+          <p class="drop">분노가 가라앉자, 이스라엘은 깨달았다. 한 지파가 사라지려 한다. 그러나 미스바에서 <em class="text-ember">"누구든지 자기 딸을 베냐민 사람에게 아내로 주지 않겠다"</em> 맹세한 터였다 — 600명에게는 아내가 없다.</p>
+          <p>그래서 — 누가 미스바 회집에 오지 않았는지 묻고, <span class="text-ember">야베스 길르앗</span>이 빠진 것을 알고 군대 12,000을 보내 그 성을 친다. 남자와 비처녀 모두 죽이고, 처녀 400명을 데려다가 베냐민에게 준다. 그래도 200명이 모자란다.</p>
+          <p>그래서 — 베냐민에게 말한다. <em class="text-gold2">"실로에서 매년 열리는 여호와의 절기 때, 처녀들이 춤출 때 너희가 포도원에서 매복해 있다가 각자 처녀 하나씩을 빼앗아 가라."</em> 그렇게 200명이 더 채워진다.</p>
+          <p class="text-base italic text-parch/70 border-l-2 border-ember/40 pl-5 mt-6">
+            본문은 이 모든 일을 비판도 정당화도 없이 — 그저 <em>일어난 일</em>로 기록한다. 그리고 이어지는 마지막 절은 사사기 전체를 닫는다.
+          </p>
+        </div>
+
+        <aside class="md:col-span-5 blood-frame rounded-sm p-6">
+          <div class="display tracking-[0.3em] text-[11px] text-ember mb-3">— THE INVENTORY —</div>
+          <ul class="space-y-3 text-[14px] text-parch/85 serif">
+            <li><span class="display text-gold2 tracking-[0.3em] text-[10px]">YOAB-JABESH 야베스 길르앗</span><br/>처녀 400명 — 한 성을 칼로 친 대가</li>
+            <li><span class="display text-gold2 tracking-[0.3em] text-[10px]">SHILOH 실로</span><br/>처녀 200명 — 절기에서 납치</li>
+            <li class="border-t border-blood/30 pt-3 mt-3 text-parch/55 italic text-[13px]">
+              "신부"라는 이름은 있되, 그것을 받은 자도 준 자도, 신부 자신도 — <span class="text-ember">아무도 동의하지 않은 결혼</span>이었다.
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== FINAL VERSE ===================== -->
+  <section class="text-center mb-20">
+    <div class="display tracking-[0.5em] text-[10px] text-gold/70">— THE LAST VERSE —</div>
+    <div class="hebrew text-3xl text-gold2/80 mt-4">
+      בַּיָּמִים הָהֵם אֵין מֶלֶךְ בְּיִשְׂרָאֵל אִישׁ הַיָּשָׁר בְּעֵינָיו יַעֲשֶׂה
+    </div>
+    <div class="ornate-line my-8 max-w-md mx-auto"></div>
+    <p class="serif italic text-3xl md:text-5xl text-parch leading-tight max-w-4xl mx-auto" style="text-shadow:0 0 28px rgba(196,90,58,.35);">
+      "그 때에 이스라엘에 왕이 없으므로<br/>
+      <span class="text-ember">사람마다 자기 소견에 옳은 대로 행하였더라.</span>"
+    </p>
+    <p class="display tracking-[0.4em] text-[11px] text-gold uppercase mt-8">사사기 21:25 · END</p>
+  </section>
+
+  <!-- ===================== CLOSING REFLECTION ===================== -->
+  <section class="mb-20 max-w-3xl mx-auto">
+    <div class="gold-frame rounded-sm p-8 md:p-10">
+      <div class="display tracking-[0.5em] text-[10px] text-gold/70 text-center">— A NOTE ON ENDINGS —</div>
+      <h3 class="display text-2xl md:text-3xl text-parch text-center mt-3 uppercase">책의 끝, 그러나 이야기의 끝은 아니다</h3>
+      <div class="ornate-line my-5 max-w-xs mx-auto"></div>
+      <div class="serif text-parch/85 text-lg leading-relaxed space-y-4">
+        <p>
+          사사기는 12명의 영웅으로 시작해, 영웅이 사라진 자리에서 끝난다. 사이클은 부서졌다 — 이번에는 <span class="text-ember">부르짖음도 없다</span>.
+        </p>
+        <p>
+          그러나 본문이 네 번 반복하는 후렴 <em class="text-gold2">"왕이 없으므로"</em>는, 단순한 정치적 한탄이 아니라 — 이미 다음 책을 가리키고 있다.
+        </p>
+        <p class="text-[15px] text-parch/70 border-l-2 border-gold/30 pl-5 italic">
+          사사기 다음은 룻기 — 베들레헴의 한 가난한 이방인 여인이 한 의로운 친족-구속자를 만나, 보아스 → 오벳 → 이새 → 다윗으로 이어진다. <span class="text-gold2">왕은 다윗에게서 시작될 것이다.</span> 그러나 그것은 다른 책의 이야기다.
+        </p>
+        <p class="text-[15px] text-parch/70">
+          이 책은 — 빈 왕좌 앞에 멈춘다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NAV ===================== -->
+  <section class="border-t border-blood/30 pt-10 text-center">
+    <div class="display tracking-[0.5em] text-[10px] text-gold/70">— RETURN —</div>
+    <p class="serif italic text-parch/75 text-lg max-w-2xl mx-auto mt-3 mb-6">
+      어두움 끝에서 다시 페스티벌로 돌아가시려면.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <a href="judges-cycle.html"   class="display tracking-[0.3em] text-[11px] uppercase text-gold2 hover:text-parch border border-gold/40 hover:border-gold/80 transition rounded-sm px-4 py-2">↻ THE CYCLE</a>
+      <a href="judges-roster.html"  class="display tracking-[0.3em] text-[11px] uppercase text-gold2 hover:text-parch border border-gold/40 hover:border-gold/80 transition rounded-sm px-4 py-2">12 사사 ROSTER</a>
+      <a href="judges-timeline.html" class="display tracking-[0.3em] text-[11px] uppercase text-gold2/80 hover:text-parch border border-gold/30 hover:border-gold/70 transition rounded-sm px-4 py-2">TIMELINE</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t border-blood/30 bg-ink/40 mt-12">
+  <div class="max-w-6xl mx-auto px-6 py-4 text-[10px] tracking-[0.3em] uppercase text-parch/40 flex justify-between">
+    <span>JUDGES · EPILOGUE — NON-COMMERCIAL</span>
+    <span>본문 기반 디자인 · Judges 17-21</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // light interaction — toggle refrain card emphasis on click
+  document.querySelectorAll('.refrain-card').forEach(card => {
+    card.addEventListener('click', () => card.classList.toggle('open'));
+  });
+  // Esc returns to cycle
+  document.addEventListener('keydown', e => {
+    const t = e.target;
+    if (t && t.matches && t.matches('input, textarea, select, [contenteditable="true"]')) return;
+    if (e.key === 'Escape') window.location.href = 'judges-cycle.html';
+  });
+})();
+</script>
+</body>
+</html>

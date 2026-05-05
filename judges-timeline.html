@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JUDGES TIMELINE — 330 Years · 12 Saviours · 6 Cycles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700;900&family=Frank+Ruhl+Libre:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { ink:'#050810', deep:'#0a1628', mid:'#11203a', slate:'#1a2c4a',
+      gold:'#d4b06a', gold2:'#e8d5a0', parch:'#ece1c4', ember:'#c45a3a', blood:'#8b1c2b' },
+    fontFamily: { display:['Cinzel','"Noto Serif KR"','serif'], serif:['"Cormorant Garamond"','"Frank Ruhl Libre"','serif'], hebrew:['"Frank Ruhl Libre"','serif'] }
+  }}}
+</script>
+<style>
+  html,body { background:#050810; color:#ece1c4; font-family:Inter,'Noto Serif KR',sans-serif; }
+  html { scroll-behavior:smooth; }
+  .display { font-family:Cinzel,'Noto Serif KR',serif; letter-spacing:.05em; }
+  .serif { font-family:'Cormorant Garamond','Frank Ruhl Libre',serif; }
+  .hebrew { font-family:'Frank Ruhl Libre',serif; direction:rtl; }
+  .scene-mini { position:relative; min-height:60vh;
+    background: radial-gradient(ellipse 1200px 600px at 50% 30%, rgba(212,176,106,.3), transparent 70%), radial-gradient(ellipse 800px 400px at 20% 70%, rgba(139,28,43,.25), transparent 70%), linear-gradient(180deg,#050810 0%,#0a1628 100%);
+    overflow:hidden;
+  }
+  .stars{ position:absolute; inset:0; background-image: radial-gradient(1px 1px at 12% 13%, rgba(232,213,160,.7), transparent 60%), radial-gradient(1px 1px at 78% 22%, rgba(232,213,160,.5), transparent 60%), radial-gradient(1.5px 1.5px at 42% 70%, rgba(255,255,255,.6), transparent 60%); }
+  .ornate-line { height:1px; background: linear-gradient(90deg, transparent, #d4b06a 20%, #d4b06a 80%, transparent); }
+  .gold-frame { background: linear-gradient(#0a1628,#0a1628) padding-box, linear-gradient(135deg,#d4b06a 0%,#6a4f25 50%,#d4b06a 100%) border-box; border:1px solid transparent; }
+  .text-shadow-gold { text-shadow: 0 0 18px rgba(212,176,106,.45); }
+  .vignette { background: radial-gradient(ellipse at center, transparent 50%, rgba(5,8,16,.95) 100%); }
+  .spine { position:absolute; top:0; bottom:0; left:50%; width:2px;
+    background: linear-gradient(180deg, transparent 0%, #d4b06a 5%, #d4b06a 95%, transparent 100%);
+    transform: translateX(-50%);
+  }
+  .spine-mobile { position:absolute; top:0; bottom:0; left:1.25rem; width:2px;
+    background: linear-gradient(180deg, transparent 0%, #d4b06a 5%, #d4b06a 95%, transparent 100%);
+  }
+  .node { position:absolute; left:50%; transform:translate(-50%,-50%); width:14px; height:14px; border-radius:50%; background:#d4b06a; box-shadow: 0 0 0 4px rgba(212,176,106,.2), 0 0 20px rgba(212,176,106,.6); }
+  .node-yoke { background:#8b1c2b; box-shadow: 0 0 0 4px rgba(139,28,43,.2), 0 0 20px rgba(139,28,43,.6); }
+  .node-mobile { left:1.25rem; }
+  .yoke-card{ border-left:3px solid #8b1c2b; background:linear-gradient(90deg, rgba(139,28,43,.10), transparent 70%); }
+  .peace-card{ border-left:3px solid #d4b06a; background:linear-gradient(90deg, rgba(212,176,106,.08), transparent 70%); }
+  .interlude-card{ border-left:3px dashed #6a6f7a; background:linear-gradient(90deg, rgba(106,111,122,.06), transparent 70%); }
+  .yoke-card.right{ border-left:none; border-right:3px solid #8b1c2b; background:linear-gradient(-90deg, rgba(139,28,43,.10), transparent 70%); }
+  .peace-card.right{ border-left:none; border-right:3px solid #d4b06a; background:linear-gradient(-90deg, rgba(212,176,106,.08), transparent 70%); }
+  .interlude-card.right{ border-left:none; border-right:3px dashed #6a6f7a; background:linear-gradient(-90deg, rgba(106,111,122,.06), transparent 70%); }
+  .duration-bar { display:inline-block; height:6px; background: linear-gradient(90deg, #d4b06a, #e8d5a0); border-radius:2px; vertical-align:middle; }
+  .duration-bar.yoke { background: linear-gradient(90deg, #8b1c2b, #c45a3a); }
+  .cycle-pill { display:inline-block; padding:2px 10px; border:1px solid rgba(212,176,106,.4); border-radius:9999px; font-family:Cinzel,serif; font-size:10px; letter-spacing:.25em; color:#d4b06a; }
+  .kbd-hint{ position:fixed; bottom:16px; right:16px; z-index:60; display:flex; gap:6px; align-items:center; padding:8px 12px; background:rgba(5,8,16,.85); backdrop-filter:blur(10px); border:1px solid rgba(212,176,106,.3); border-radius:4px; font-family:Cinzel,serif; font-size:10px; letter-spacing:.15em; color:rgba(232,213,160,.7); }
+  kbd { display:inline-block; padding:2px 7px; background:rgba(212,176,106,.12); border:1px solid rgba(212,176,106,.35); border-radius:3px; font-family:monospace; font-size:11px; color:#e8d5a0; }
+  @media (max-width: 767px) { .kbd-hint { display:none; } .spine { display:none; } }
+  @media (min-width: 768px) { .spine-mobile { display:none; } .node-mobile { display:none; } }
+  /* hover */
+  .judge-link { transition: color .2s ease, transform .2s ease; }
+  .judge-link:hover { color:#e8d5a0; transform: translateX(2px); }
+  /* cycle wheel */
+  .cycle-wheel { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:1px; background:rgba(212,176,106,.15); }
+  .cycle-step { background:#0a1628; padding:1.5rem; position:relative; }
+</style>
+</head>
+<body>
+
+<header class="fixed top-0 inset-x-0 z-50 border-b border-gold/20 backdrop-blur-md bg-ink/70">
+  <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+    <a href="judges-roster.html" class="display tracking-[0.3em] text-xs text-parch/80 hover:text-gold2 transition">← BACK TO ROSTER</a>
+    <div class="hidden md:flex items-center gap-2 text-[11px] tracking-[0.3em] uppercase text-parch/50">
+      <a href="judges-roster.html" class="hover:text-gold">ROSTER</a><span>/</span><span class="text-gold2">TIMELINE</span>
+    </div>
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">~330 YEARS</div>
+  </div>
+</header>
+
+<section class="scene-mini pt-20">
+  <div class="stars"></div>
+  <div class="absolute inset-0 vignette pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto px-6 pt-16 pb-12 text-center">
+    <div class="display text-gold/60 tracking-[0.5em] text-[11px]">— ERA OF JUDGES — JOSHUA TO SAMUEL —</div>
+    <h1 class="display text-6xl md:text-8xl text-parch text-shadow-gold leading-[0.85] uppercase mt-6">TIMELINE</h1>
+    <div class="hebrew text-4xl md:text-5xl text-gold mt-4 tracking-wider">קַו זְמַן הַשּׁוֹפְטִים</div>
+    <div class="ornate-line my-6 max-w-md mx-auto"></div>
+    <p class="serif italic text-xl md:text-2xl text-parch/85 max-w-2xl mx-auto leading-snug">"이스라엘 자손이 또 여호와의 목전에 악을 행하매…"</p>
+    <p class="text-[11px] tracking-[0.4em] text-gold/70 mt-3">A REFRAIN, SEVEN TIMES OVER</p>
+  </div>
+</section>
+
+<!-- TOTAL STATS BAR -->
+<section class="border-y border-gold/15 bg-deep/60">
+  <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-2 md:grid-cols-5 gap-6">
+    <div class="text-center"><div class="display text-4xl md:text-5xl text-gold">~330y</div><div class="text-[10px] tracking-[0.3em] uppercase text-parch/60 mt-2">Era Total</div></div>
+    <div class="text-center md:border-l border-gold/15"><div class="display text-4xl md:text-5xl text-gold2">240y</div><div class="text-[10px] tracking-[0.3em] uppercase text-parch/60 mt-2">Years Of Peace</div></div>
+    <div class="text-center md:border-l border-gold/15"><div class="display text-4xl md:text-5xl text-blood">111y</div><div class="text-[10px] tracking-[0.3em] uppercase text-parch/60 mt-2">Under Yokes</div></div>
+    <div class="text-center md:border-l border-gold/15"><div class="display text-4xl md:text-5xl text-gold">12</div><div class="text-[10px] tracking-[0.3em] uppercase text-parch/60 mt-2">Saviours</div></div>
+    <div class="text-center md:border-l border-gold/15"><div class="display text-4xl md:text-5xl text-gold">6</div><div class="text-[10px] tracking-[0.3em] uppercase text-parch/60 mt-2">Yokes Broken</div></div>
+  </div>
+</section>
+
+<!-- LEGEND -->
+<section class="bg-ink py-8 border-b border-gold/15">
+  <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-center items-center gap-8 text-[11px] tracking-[0.25em] uppercase">
+    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-blood"></span><span class="text-parch/70">Yoke / Oppression</span></div>
+    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-gold"></span><span class="text-parch/70">Judge / Peace</span></div>
+    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full" style="background:#6a6f7a"></span><span class="text-parch/70">Interlude / Usurpation</span></div>
+    <div class="flex items-center gap-2"><span class="duration-bar" style="width:40px"></span><span class="text-parch/70">≈ Years (visual scale)</span></div>
+  </div>
+</section>
+
+<!-- MAIN TIMELINE -->
+<section class="relative py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-6 relative">
+    <div class="text-center mb-16">
+      <div class="display text-gold tracking-[0.5em] text-xs">— THE CYCLES —</div>
+      <h2 class="display text-4xl md:text-6xl text-parch mt-2 uppercase">Chronicle Of Yokes & Saviours</h2>
+      <div class="ornate-line my-6 max-w-xs mx-auto"></div>
+      <p class="serif italic text-parch/70">From the death of Joshua to the rise of Samuel.</p>
+    </div>
+
+    <!-- spine for desktop -->
+    <div class="spine"></div>
+    <div class="spine-mobile"></div>
+
+    <ol class="space-y-6 md:space-y-12 relative">
+
+      <!-- CYCLE I -->
+      <li class="grid md:grid-cols-2 gap-8 items-start">
+        <div class="md:text-right md:pr-12 relative">
+          <div class="cycle-pill">CYCLE I</div>
+          <div class="node hidden md:block" style="top:.75rem;"></div>
+          <div class="node node-yoke node-mobile" style="top:.5rem;"></div>
+          <div class="yoke-card md:right p-5 mt-3 ml-10 md:ml-0">
+            <div class="display text-blood tracking-[0.3em] text-xs">YOKE I · 8 YEARS</div>
+            <h3 class="display text-2xl text-parch mt-1 uppercase">Cushan-Rishathaim of Aram</h3>
+            <p class="serif italic text-parch/70 mt-2">메소포타미아의 왕. 사사기 첫 번째 압제.</p>
+            <div class="duration-bar yoke mt-3" style="width:8%"></div>
+            <p class="text-[10px] tracking-[0.3em] uppercase text-parch/50 mt-2">JUDGES 3:8</p>
+          </div>
+        </div>
+        <div class="md:pl-12 relative">
+          <div class="node hidden md:block" style="top:.75rem;"></div>
+          <div class="node node-mobile" style="top:.5rem;"></div>
+          <div class="peace-card p-5 mt-3 ml-10 md:ml-0">
+            <div class="display text-gold tracking-[0.3em] text-xs">SAVIOUR · 40 YEARS</div>
+            <h3 class="display text-2xl text-parch mt-1 uppercase"><a href="judge-othniel.html" class="judge-link">OTHNIEL</a></h3>
+            <p class="serif italic text-parch/70 mt-2">옷니엘 · 갈렙의 조카. 첫 사사. "여호와의 영이 임함."</p>
+            <div class="duration-bar mt-3" style="width:40%"></div>
+            <p class="text-[10px] tracking-[0.3em] uppercase text-parch/50 mt-2">JUDGES 3:9-11</p>
+          </div>
+        </div>
+      </li>
+
+      <!-- CYCLE II -->
+      <li class="grid md:grid-cols-2 gap-8 items-start">
+        <div class="md:text-right md:pr-12 relative">
+          <div class="cycle-pill">CYCLE II</div>
+          <div class="node node-yoke hidden md:block" style="top:.75rem;"></div>
+          <div class="node node-yoke node-mobile" style="top:.5rem;"></div>
+          <div class="yoke-card md:right p-5 mt-3 ml-10 md:ml-0">
+            <div class="display text-blood tracking-[0.3em] text-xs">YOKE II · 18 YEARS</div>
+            <h3 class="display text-2xl text-parch mt-1 uppercase">Eglon of Moab</h3>
+            <p class="serif italic text-parch/70 mt-2">암몬+아말렉과 연합. 종려나무 성(여리고)을 점령.</p>
+            <div class="duration-bar yoke mt-3" style="width:18%"></div>
+            <p class="text-[10px] tracking-[0.3em] uppercase text-parch/50 mt-2">JUDGES 3:12-14</p>
+          </div>
+        </div>
+        <div class="md:pl-12 relative">
+          <div class="node hidden md:block" style="top:.75rem;"></div>
+          <div class="node node-mobile" style="top:.5rem;"></div>
+          <div class="peace-card p-5 mt-3 ml-10 md:ml-0">
+            <div class="display text-gold tracking-[0.3em] text-xs">SAVIOUR · 80 YEARS · LONGEST PEACE</div>
+            <h3 class="display text-2xl text-parch mt-1 uppercase"><a href="judge-ehud.html" class="judge-link">EHUD</a></h3>
+            <p class="serif italic text-parch/70 mt-2">에훗 · 왼손잡이 베냐민. 단검 한 합. 두 세대의 평화.</p>
+            <div class="duration-bar mt-3" style="width:80%"></div>
+            <p class="text-[10px] tracking-[0.3em] uppercase text-parch/50 mt-2">JUDGES 3:15-30</p>
+          </div>
+        </div>
+      </li>
+
+      <!-- SHAMGAR insert -->
+      <li class="grid md:grid-cols-2 gap-8 items-start">
+        <div class="md:text-right md:pr-12"></div>
+        <div class="md:pl-12 relative">
+          <div class="node hidden md:block" style="top:.75rem; width:8px; height:8px;"></div>
+          <div class="node node-mobile" style="top:.5rem; width:8px; height:8px;"></div>
+          <div class="peace-card p-5 mt-3 ml-10 md:ml-0" style="border-left-style:dashed;">
+            <div class="display text-gold/70 tracking-[0.3em] text-xs">INTERSPERSED · "AFTER EHUD"</div>
+            <h3 class="display text-xl text-parch mt-1 uppercase"><a href="judge-shamgar.html" class="judge-link">SHAMGAR</a></h3>
+            <p class="serif italic text-parch/60 mt-2 text-sm">삼갈 · 소 막대기로 블레셋 600. 단 한 절.</p>
+            <p class="text-[10px] tracking-[0.3em] uppercase text-parch/50 mt-2">JUDGES 3:31</p>
+          </div>
+        </div>
+      </li>
+
+      <!-- CYCLE III -->
+      <li class="grid md:grid-cols-2 gap-8 items-start">
+        <div class="md:text-right md:pr-12 relative">
+          <div class="cycle-pill">CYCLE III</div>
+          <div class="node node-yoke hidden md:block" style="top:.75rem;"></div>
+          <div class="node node-yoke node-mobile" style="top:.5rem;"></div>
+          <div class="yoke-card md:right p-5 mt-3 ml-10 md:ml-0">
+            <div class="display text-blood tracking-[0.3em] text-xs">YOKE III · 20 YEARS</div>
+            <h3 class="display text-2xl text-parch mt-1 uppercase">Jabin & Sisera of Canaan</h3>
+            <p class="serif italic text-parch/70 mt-2">하솔의 왕 야빈 + 군대 장관 시스라. 철 병거 900대.</p>
+            <div class="duration-bar yoke mt-3" style="width:20%"></div>
+            <p class="text-[10px] tracking-[0.3em] uppercase text-parch/50 mt-2">JUDGES 4:1-3</p>
+          </div>
+        </div>
+        <div class="md:pl-12 relative">
+          <div class="node hidden md:block" style="top:.75rem;"></div>
+          <div class="node node-mobile" style="top:.5rem;"></div>
+          <div class="peace-card p-5 mt-3 ml-10 md:ml-0">
+            <div class="display text-gold tracking-[0.3em] text-xs">SAVIOUR · 40 YEARS</div>
+            <h3 class="display text-2xl text-parch mt-1 uppercase"><a href="judge-deborah.html" class="judge-link">DEBORAH</a> & BARAK</h3>
+            <p class="serif italic text-parch/70 mt-2">드보라 + 바락. 다볼산 + 기손강. 야엘의 손에 마무리. 승리의 노래.</p>
+            <div class="duration-bar mt-3" style="width:40%"></div>
+            <p class="text-[10px] tracking-[0.3em] uppercase text-parch/50 mt-2">JUDGES 4-5</p>
+          </div>
+        </div>
+      </li>
+
+      <!-- CYCLE IV -->
+      <li class="grid md:grid-cols-2 gap-8 items-start">
+        <div class="md:text-right md:pr-12 relative">
+          <div class="cycle-pill">CYCLE IV</div>
+          <div class="node node-yoke hidden md:block" style="top:.75rem;"></div>
+          <div class="node node-yoke node-mobile" style="top:.5rem;"></div>
+          <div class="yoke-card md:right p-5 mt-3 ml-10 md:ml-0">
+            <div class="display text-blood tracking-[0.3em] text-xs">YOKE IV · 7 YEARS</div>
+            <h3 class="display text-2xl text-parch mt-1 uppercase">Midian's Locust Swarm</h3>
+            <p class="serif italic text-parch/70 mt-2">아말렉, 동방 사람들과 연합. 추수 직전 곡물 약탈.</p>
+            <div class="duration-bar yoke mt-3" style="width:7%"></div>
+            <p class="text-[10px] tracking-[0.3em] uppercase text-parch/50 mt-2">JUDGES 6:1-6</p>
+          </div>
+        </div>
+        <div class="md:pl-12 relative">
+          <div class="node hidden md:block" style="top:.75rem;"></div>
+          <div class="node node-mobile" style="top:.5rem;"></div>
+          <div class="peace-card p-5 mt-3 ml-10 md:ml-0">
+            <div class="display text-gold tracking-[0.3em] text-xs">SAVIOUR · 40 YEARS</div>
+            <h3 class="display text-2xl text-parch mt-1 uppercase"><a href="judge-gideon.html" class="judge-link">GIDEON</a></h3>
+            <p class="serif italic text-parch/70 mt-2">기드온 · 300의 횃불. 미디안 13만 5천을 흩음. 왕관은 거절, 에봇이 올무.</p>
+            <div class="duration-bar mt-3" style="width:40%"></div>
+            <p class="text-[10px] tracking-[0.3em] uppercase text-parch/50 mt-2">JUDGES 6-8</p>
+          </div>
+        </div>
+      </li>
+
+      <!-- ABIMELECH INTERLUDE -->
+      <li class="grid md:grid-cols-2 gap-8 items-start">
+        <div class="md:text-right md:pr-12 relative">
+          <div class="cycle-pill" style="border-color:rgba(106,111,122,.5); color:#8a90a0;">INTERLUDE</div>
+          <div class="node hidden md:block" style="top:.75rem; background:#6a6f7a; box-shadow:0 0 0 4px rgba(106,111,122,.2)"></div>
+          <div class="node node-mobile" style="top:.5rem; background:#6a6f7a; box-shadow:0 0 0 4px rgba(106,111,122,.2)"></div>
+          <div class="interlude-card md:right p-5 mt-3 ml-10 md:ml-0">
+            <div class="display tracking-[0.3em] text-xs" style="color:#8a90a0">USURPER · 3 YEARS · NOT A JUDGE</div>
+            <h3 class="display text-2xl text-parch mt-1 uppercase">Abimelech of Shechem</h3>
+            <p class="serif italic text-parch/70 mt-2">기드온의 첩의 아들. 형제 70명을 한 바위에서 죽이고 자칭 왕. 여인이 던진 맷돌에 머리가 깨어 끝남.</p>
+            <p class="text-[10px] tracking-[0.3em] uppercase text-parch/50 mt-2">JUDGES 9</p>
+          </div>
+        </div>
+        <div class="md:pl-12"></div>
+      </li>
+
+      <!-- TOLA / JAIR -->
+      <li class="grid md:grid-cols-2 gap-8 items-start">
+        <div class="md:text-right md:pr-12"></div>
+        <div class="md:pl-12 relative">
+          <div class="node hidden md:block" style="top:.75rem;"></div>
+          <div class="node node-mobile" style="top:.5rem;"></div>
+          <div class="peace-card p-5 mt-3 ml-10 md:ml-0">
+            <div class="display text-gold tracking-[0.3em] text-xs">MINOR · 23 YEARS · STABILITY</div>
+            <h3 class="display text-2xl text-parch mt-1 uppercase"><a href="judge-tola.html" class="judge-link">TOLA</a></h3>
+            <p class="serif italic text-parch/70 mt-2">돌라 · 잇사갈. 사밀에 거주. 아비멜렉 후의 첫 안정.</p>
+            <div class="duration-bar mt-3" style="width:23%"></div>
+            <p class="text-[10px] tracking-[0.3em] uppercase text-parch/50 mt-2">JUDGES 10:1-2</p>
+          </div>
+        </div>
+      </li>
+      <li class="grid md:grid-cols-2 gap-8 items-start">
+        <div class="md:text-right md:pr-12"></div>
+        <div class="md:pl-12 relative">
+          <div class="node hidden md:block" style="top:.75rem;"></div>
+          <div class="node node-mobile" style="top:.5rem;"></div>
+          <div class="peace-card p-5 mt-3 ml-10 md:ml-0">
+            <div class="display text-gold tracking-[0.3em] text-xs">MINOR · 22 YEARS · DYNASTY</div>
+            <h3 class="display text-2xl text-parch mt-1 uppercase"><a href="judge-jair.html" class="judge-link">JAIR</a></h3>
+            <p class="serif italic text-parch/70 mt-2">야일 · 길르앗. 30 아들 · 30 나귀 · 30 성읍 (하봇 야일).</p>
+            <div class="duration-bar mt-3" style="width:22%"></div>
+            <p class="text-[10px] tracking-[0.3em] uppercase text-parch/50 mt-2">JUDGES 10:3-5</p>
+          </div>
+        </div>
+      </li>
+
+      <!-- CYCLE V -->
+      <li class="grid md:grid-cols-2 gap-8 items-start">
+        <div class="md:text-right md:pr-12 relative">
+          <div class="cycle-pill">CYCLE V</div>
+          <div class="node node-yoke hidden md:block" style="top:.75rem;"></div>
+          <div class="node node-yoke node-mobile" style="top:.5rem;"></div>
+          <div class="yoke-card md:right p-5 mt-3 ml-10 md:ml-0">
+            <div class="display text-blood tracking-[0.3em] text-xs">YOKE V · 18 YEARS</div>
+            <h3 class="display text-2xl text-parch mt-1 uppercase">Ammon Across the Jordan</h3>
+            <p class="serif italic text-parch/70 mt-2">길르앗과 요단강 동쪽이 짓밟힘. 본문은 두 세대의 황폐를 두 절로 요약.</p>
+            <div class="duration-bar yoke mt-3" style="width:18%"></div>
+            <p class="text-[10px] tracking-[0.3em] uppercase text-parch/50 mt-2">JUDGES 10:6-9</p>
+          </div>
+        </div>
+        <div class="md:pl-12 relative">
+          <div class="node hidden md:block" style="top:.75rem;"></div>
+          <div class="node node-mobile" style="top:.5rem;"></div>
+          <div class="peace-card p-5 mt-3 ml-10 md:ml-0">
+            <div class="display text-gold tracking-[0.3em] text-xs">SAVIOUR · 6 YEARS</div>
+            <h3 class="display text-2xl text-parch mt-1 uppercase"><a href="judge-jephthah.html" class="judge-link">JEPHTHAH</a></h3>
+            <p class="serif italic text-parch/70 mt-2">입다 · 쫓겨난 자가 부름받음. 암몬에 큰 승리, 그러나 서원의 비극.</p>
+            <div class="duration-bar mt-3" style="width:6%"></div>
+            <p class="text-[10px] tracking-[0.3em] uppercase text-parch/50 mt-2">JUDGES 11-12</p>
+          </div>
+        </div>
+      </li>
+
+      <!-- IBZAN/ELON/ABDON -->
+      <li class="grid md:grid-cols-2 gap-8 items-start">
+        <div class="md:text-right md:pr-12"></div>
+        <div class="md:pl-12 relative">
+          <div class="node hidden md:block" style="top:.75rem;"></div>
+          <div class="node node-mobile" style="top:.5rem;"></div>
+          <div class="peace-card p-5 mt-3 ml-10 md:ml-0">
+            <div class="display text-gold tracking-[0.3em] text-xs">MINOR · 7 YEARS · DIPLOMACY</div>
+            <h3 class="display text-2xl text-parch mt-1 uppercase"><a href="judge-ibzan.html" class="judge-link">IBZAN</a></h3>
+            <p class="serif italic text-parch/70 mt-2">입산 · 베들레헴. 60건의 정략 결혼.</p>
+            <div class="duration-bar mt-3" style="width:7%"></div>
+            <p class="text-[10px] tracking-[0.3em] uppercase text-parch/50 mt-2">JUDGES 12:8-10</p>
+          </div>
+        </div>
+      </li>
+      <li class="grid md:grid-cols-2 gap-8 items-start">
+        <div class="md:text-right md:pr-12"></div>
+        <div class="md:pl-12 relative">
+          <div class="node hidden md:block" style="top:.75rem;"></div>
+          <div class="node node-mobile" style="top:.5rem;"></div>
+          <div class="peace-card p-5 mt-3 ml-10 md:ml-0">
+            <div class="display text-gold tracking-[0.3em] text-xs">MINOR · 10 YEARS · QUIET</div>
+            <h3 class="display text-2xl text-parch mt-1 uppercase"><a href="judge-elon.html" class="judge-link">ELON</a></h3>
+            <p class="serif italic text-parch/70 mt-2">엘론 · 스불론. 두 절의 평온.</p>
+            <div class="duration-bar mt-3" style="width:10%"></div>
+            <p class="text-[10px] tracking-[0.3em] uppercase text-parch/50 mt-2">JUDGES 12:11-12</p>
+          </div>
+        </div>
+      </li>
+      <li class="grid md:grid-cols-2 gap-8 items-start">
+        <div class="md:text-right md:pr-12"></div>
+        <div class="md:pl-12 relative">
+          <div class="node hidden md:block" style="top:.75rem;"></div>
+          <div class="node node-mobile" style="top:.5rem;"></div>
+          <div class="peace-card p-5 mt-3 ml-10 md:ml-0">
+            <div class="display text-gold tracking-[0.3em] text-xs">MINOR · 8 YEARS · BEFORE STORM</div>
+            <h3 class="display text-2xl text-parch mt-1 uppercase"><a href="judge-abdon.html" class="judge-link">ABDON</a></h3>
+            <p class="serif italic text-parch/70 mt-2">압돈 · 비라돈. 70 마리 어린 나귀를 탄 가문.</p>
+            <div class="duration-bar mt-3" style="width:8%"></div>
+            <p class="text-[10px] tracking-[0.3em] uppercase text-parch/50 mt-2">JUDGES 12:13-15</p>
+          </div>
+        </div>
+      </li>
+
+      <!-- CYCLE VI -->
+      <li class="grid md:grid-cols-2 gap-8 items-start">
+        <div class="md:text-right md:pr-12 relative">
+          <div class="cycle-pill">CYCLE VI · FINALE</div>
+          <div class="node node-yoke hidden md:block" style="top:.75rem;"></div>
+          <div class="node node-yoke node-mobile" style="top:.5rem;"></div>
+          <div class="yoke-card md:right p-5 mt-3 ml-10 md:ml-0">
+            <div class="display text-blood tracking-[0.3em] text-xs">YOKE VI · 40 YEARS · LONGEST</div>
+            <h3 class="display text-2xl text-parch mt-1 uppercase">The Philistine Iron</h3>
+            <p class="serif italic text-parch/70 mt-2">사사기에서 가장 긴 압제. 본문은 "구원해 달라" 부르짖음의 기록조차 남기지 않는다.</p>
+            <div class="duration-bar yoke mt-3" style="width:100%"></div>
+            <p class="text-[10px] tracking-[0.3em] uppercase text-parch/50 mt-2">JUDGES 13:1</p>
+          </div>
+        </div>
+        <div class="md:pl-12 relative">
+          <div class="node hidden md:block" style="top:.75rem;"></div>
+          <div class="node node-mobile" style="top:.5rem;"></div>
+          <div class="peace-card p-5 mt-3 ml-10 md:ml-0">
+            <div class="display text-gold tracking-[0.3em] text-xs">SAVIOUR · 20 YEARS · PARTIAL</div>
+            <h3 class="display text-2xl text-parch mt-1 uppercase"><a href="judge-samson.html" class="judge-link">SAMSON</a></h3>
+            <p class="serif italic text-parch/70 mt-2">삼손 · 마지막 사사. 압제와 겹친 20년의 부분 구원. 죽음으로 더 큰 승리.</p>
+            <div class="duration-bar mt-3" style="width:20%"></div>
+            <p class="text-[10px] tracking-[0.3em] uppercase text-parch/50 mt-2">JUDGES 13-16</p>
+          </div>
+        </div>
+      </li>
+
+      <!-- CLOSING -->
+      <li class="grid md:grid-cols-2 gap-8 items-start">
+        <div class="md:text-right md:pr-12 relative">
+          <div class="cycle-pill" style="border-color:rgba(106,111,122,.5); color:#8a90a0;">EPILOGUE</div>
+          <div class="node hidden md:block" style="top:.75rem; background:#6a6f7a;"></div>
+          <div class="node node-mobile" style="top:.5rem; background:#6a6f7a;"></div>
+          <div class="interlude-card md:right p-5 mt-3 ml-10 md:ml-0">
+            <div class="display tracking-[0.3em] text-xs" style="color:#8a90a0">JUDGES 17-21 · NO KING</div>
+            <h3 class="display text-2xl text-parch mt-1 uppercase">The Spiral Down</h3>
+            <p class="serif italic text-parch/70 mt-2">미가의 신상 · 단 지파의 이주 · 베냐민의 만행. 사사 명단이 끝난 후, 본문은 무질서의 다섯 장으로 책을 마친다.</p>
+            <p class="text-[10px] tracking-[0.3em] uppercase text-parch/50 mt-2">JUDGES 17-21</p>
+          </div>
+        </div>
+        <div class="md:pl-12"></div>
+      </li>
+
+    </ol>
+  </div>
+</section>
+
+<!-- CYCLE WHEEL -->
+<section class="border-t border-gold/15 bg-deep/40 py-20">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <div class="display text-gold tracking-[0.5em] text-xs">— THE PATTERN —</div>
+      <h2 class="display text-4xl md:text-5xl text-parch mt-2 uppercase">The Four-Beat Cycle</h2>
+      <div class="ornate-line my-6 max-w-xs mx-auto"></div>
+      <p class="serif italic text-parch/70">Same rhythm. Six times over.</p>
+    </div>
+    <div class="cycle-wheel">
+      <div class="cycle-step">
+        <div class="display text-5xl text-blood">I</div>
+        <h3 class="display text-xl text-parch uppercase mt-2">SIN</h3>
+        <p class="serif text-parch/70 text-sm mt-2">"이스라엘 자손이 또 여호와의 목전에 악을 행하매…"</p>
+        <div class="hebrew text-2xl text-blood/40 absolute top-3 right-4">א</div>
+      </div>
+      <div class="cycle-step">
+        <div class="display text-5xl text-blood">II</div>
+        <h3 class="display text-xl text-parch uppercase mt-2">YOKE</h3>
+        <p class="serif text-parch/70 text-sm mt-2">대적의 손에 팔리고, 압제의 시기가 시작된다.</p>
+        <div class="hebrew text-2xl text-blood/40 absolute top-3 right-4">ב</div>
+      </div>
+      <div class="cycle-step">
+        <div class="display text-5xl text-gold">III</div>
+        <h3 class="display text-xl text-parch uppercase mt-2">CRY</h3>
+        <p class="serif text-parch/70 text-sm mt-2">"이스라엘 자손이 여호와께 부르짖으매…"</p>
+        <div class="hebrew text-2xl text-gold/40 absolute top-3 right-4">ג</div>
+      </div>
+      <div class="cycle-step">
+        <div class="display text-5xl text-gold">IV</div>
+        <h3 class="display text-xl text-parch uppercase mt-2">SAVIOUR</h3>
+        <p class="serif text-parch/70 text-sm mt-2">사사를 일으켜 건지심. 그리고 그 땅이 평온함.</p>
+        <div class="hebrew text-2xl text-gold/40 absolute top-3 right-4">ד</div>
+      </div>
+    </div>
+    <p class="text-center mt-8 text-parch/60 serif italic">→ 평온이 길어지면, 다시 잊는다 — 그리고 처음으로 돌아간다.</p>
+  </div>
+</section>
+
+<!-- CLOSING SCRIPTURE -->
+<section class="relative py-32">
+  <div class="absolute inset-0 vignette"></div>
+  <div class="relative max-w-4xl mx-auto px-6 text-center">
+    <div class="hebrew text-4xl md:text-5xl text-gold/30 mb-6">בַּיָּמִים הָהֵם אֵין מֶלֶךְ בְּיִשְׂרָאֵל</div>
+    <blockquote class="serif italic text-2xl md:text-3xl text-parch leading-relaxed">
+      "그 때에 이스라엘에 왕이 없으므로<br/>
+      <span class="text-gold">사람이 각각 자기 소견에 옳은 대로 행하였더라."</span>
+    </blockquote>
+    <div class="ornate-line my-8 max-w-xs mx-auto"></div>
+    <div class="display text-gold tracking-[0.4em] text-xs">JUDGES 21:25 — FINAL VERSE</div>
+  </div>
+</section>
+
+<footer class="border-t border-gold/20 bg-ink/80 backdrop-blur-sm">
+  <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-4">
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">© NON-COMMERCIAL · TIMELINE — 12 SAVIOURS · 6 CYCLES</div>
+    <a href="judges-roster.html" class="display text-gold tracking-[0.3em] text-xs hover:text-gold2">← BACK TO ROSTER</a>
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">BUILT WITH <span class="text-gold">LAZYWEB MCP</span></div>
+  </div>
+</footer>
+
+<div class="kbd-hint"><kbd>Esc</kbd><span style="opacity:.5">·</span><span>ROSTER</span></div>
+<script>
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' || e.key === 'ArrowLeft') window.location.href='judges-roster.html';
+  if (e.key === 'g' || e.key === 'G') window.scrollTo({top:0, behavior:'smooth'});
+});
+</script>
+</body>
+</html>

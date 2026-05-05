@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JUDGES FESTIVAL — 사사기 인물 소개</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink:    '#0F2A47',
+          ink2:   '#13335A',
+          accent: '#E63E5C',
+          accent2:'#F25C77',
+          paper:  '#FFFFFF',
+          mist:   '#F4F1EC',
+          line:   '#E5E0D8',
+        },
+        fontFamily: {
+          display: ['"Archivo Black"', 'Inter', 'sans-serif'],
+          sans: ['Inter', '"Noto Sans KR"', 'sans-serif'],
+          kr: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html, body { background: #fff; color: #0F2A47; }
+  body { font-family: 'Inter','Noto Sans KR',sans-serif; }
+  .display { font-family: 'Archivo Black','Noto Sans KR',sans-serif; letter-spacing: -0.02em; }
+  .pill { border-radius: 9999px; }
+  .marquee { animation: scroll 40s linear infinite; }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .grain::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(15,42,71,.06) 1px, transparent 1px);
+    background-size: 4px 4px; mix-blend-mode: multiply;
+  }
+  .underline-wave {
+    background-image: linear-gradient(transparent 60%, #E63E5C 60%, #E63E5C 78%, transparent 78%);
+  }
+  .card-hover { transition: transform .25s ease, box-shadow .25s ease; }
+  .card-hover:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -20px rgba(15,42,71,.35); }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+</style>
+</head>
+<body class="font-sans">
+
+<!-- TOP BAR / TICKER -->
+<div class="bg-ink text-white text-xs tracking-[0.25em] uppercase">
+  <div class="overflow-hidden whitespace-nowrap">
+    <div class="marquee inline-flex gap-12 py-2 pl-4">
+      <span>JUDGES FESTIVAL · BC 1380 ~ BC 1050</span>
+      <span>· 5 EXHIBITS · ROSTER · TIMELINE · CYCLE · BATTLE · EPILOGUE</span>
+      <span>· 12 JUDGES · 6 ENEMIES · 6 CYCLES OF DELIVERANCE</span>
+      <span>· "그 때에 이스라엘에 왕이 없으므로"</span>
+      <span>· NOW SHOWING — ⚔ BATTLE · ↻ CYCLE · END · EPILOGUE</span>
+      <span>· JUDGES FESTIVAL · BC 1380 ~ BC 1050</span>
+      <span>· 5 EXHIBITS · ROSTER · TIMELINE · CYCLE · BATTLE · EPILOGUE</span>
+      <span>· 12 JUDGES · 6 ENEMIES · 6 CYCLES OF DELIVERANCE</span>
+      <span>· "그 때에 이스라엘에 왕이 없으므로"</span>
+      <span>· NOW SHOWING — ⚔ BATTLE · ↻ CYCLE · END · EPILOGUE</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<header class="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b border-line">
+  <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2">
+      <span class="display text-2xl text-ink">J<span class="text-accent">·</span>F</span>
+      <span class="hidden sm:inline text-xs tracking-[0.3em] text-ink/60">JUDGES FESTIVAL</span>
+    </a>
+    <ul class="hidden md:flex gap-7 text-sm font-semibold text-ink/70">
+      <li><a class="hover:text-accent" href="#exhibits">전시관</a></li>
+      <li><a class="hover:text-accent" href="#judges">사사들</a></li>
+      <li><a class="hover:text-accent" href="#cycle">사이클</a></li>
+      <li><a class="hover:text-accent" href="#program">프로그램</a></li>
+      <li><a class="hover:text-accent" href="judges-battle.html">⚔ Battle</a></li>
+      <li><a class="hover:text-accent" href="#faq">FAQ</a></li>
+    </ul>
+    <a href="judges-roster.html" class="pill bg-accent text-white text-sm font-bold px-5 py-2.5 hover:bg-ink transition">START NOW →</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="top" class="relative grain overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 pt-20 pb-24">
+    <div class="flex items-center gap-2 text-xs font-bold tracking-[0.3em] uppercase text-ink/60 mb-8">
+      <span class="w-8 h-px bg-ink/40"></span> Book of Judges · 사사기 페스티벌
+    </div>
+    <h1 class="display leading-[0.85] text-ink uppercase">
+      <span class="block text-[14vw] md:text-[8.5rem]">JUDGES</span>
+      <span class="block text-[12vw] md:text-[7rem]">
+        <span class="underline-wave">FESTIVAL</span>
+      </span>
+    </h1>
+    <div class="mt-10 grid md:grid-cols-2 gap-10 items-end">
+      <p class="text-lg md:text-xl leading-relaxed text-ink/80 font-medium max-w-xl">
+        여호수아 이후, 왕정 이전. 약 330년 동안 이스라엘을 흔든
+        12명의 사사들이 한자리에 모인다.<br/>
+        <span class="font-bold text-ink">타락 → 압제 → 부르짖음 → 구원</span> — 반복되는 사이클의 한가운데서.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 md:justify-end flex-wrap">
+        <a href="judges-roster.html" class="pill bg-accent text-white font-extrabold tracking-[0.18em] uppercase px-8 py-5 text-center hover:bg-ink transition">12 사사 만나기 →</a>
+        <a href="judges-battle.html" class="pill bg-ink text-white font-extrabold tracking-[0.18em] uppercase px-8 py-5 text-center hover:bg-accent transition">⚔ BATTLE</a>
+        <a href="#exhibits" class="pill border-2 border-ink text-ink font-extrabold tracking-[0.18em] uppercase px-8 py-5 text-center hover:bg-ink hover:text-white transition">관람 동선</a>
+      </div>
+    </div>
+
+    <!-- carousel dots -->
+    <div class="mt-14 flex items-center gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+      <span class="w-2.5 h-2.5 rounded-full bg-ink/15"></span>
+      <span class="w-2.5 h-2.5 rounded-full bg-ink/15"></span>
+      <span class="w-2.5 h-2.5 rounded-full bg-ink/15"></span>
+      <span class="w-2.5 h-2.5 rounded-full bg-ink/15"></span>
+      <span class="ml-3 text-[11px] tracking-[0.3em] uppercase text-ink/50">01 / 05</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats" class="bg-ink text-white">
+  <div class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-2 md:grid-cols-5 gap-8">
+    <div>
+      <div class="display text-5xl md:text-6xl text-accent2">12</div>
+      <div class="mt-2 text-xs tracking-[0.25em] uppercase text-white/70">사사 (Judges)</div>
+    </div>
+    <div>
+      <div class="display text-5xl md:text-6xl text-accent2">7</div>
+      <div class="mt-2 text-xs tracking-[0.25em] uppercase text-white/70">구원의 사이클</div>
+    </div>
+    <div>
+      <div class="display text-5xl md:text-6xl text-accent2">6</div>
+      <div class="mt-2 text-xs tracking-[0.25em] uppercase text-white/70">압제 민족</div>
+    </div>
+    <div>
+      <div class="display text-5xl md:text-6xl text-accent2">300</div>
+      <div class="mt-2 text-xs tracking-[0.25em] uppercase text-white/70">기드온의 용사</div>
+    </div>
+    <div>
+      <div class="display text-5xl md:text-6xl text-accent2">~330y</div>
+      <div class="mt-2 text-xs tracking-[0.25em] uppercase text-white/70">사사 시대</div>
+    </div>
+  </div>
+</section>
+
+<!-- NOW SHOWING — FEATURED EXHIBITS / connectors to the rest of the site -->
+<section id="exhibits" class="bg-paper relative">
+  <div class="max-w-7xl mx-auto px-6 py-20">
+    <div class="text-center mb-12">
+      <div class="text-xs tracking-[0.3em] uppercase text-accent font-bold mb-3">NOW SHOWING · 5 EXHIBITS</div>
+      <h2 class="display text-5xl md:text-7xl text-ink uppercase leading-[0.9]">관람 동선.</h2>
+      <p class="text-ink/70 mt-5 text-lg max-w-2xl mx-auto">
+        12명의 사사 · 6번의 사이클 · 한 권의 게임 — 그리고 본문이 멈춘 자리까지.<br/>
+        다섯 개의 전시관을 차례로 둘러보세요.
+      </p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-px bg-line border border-line">
+
+      <a href="judges-roster.html" class="card-hover bg-paper p-7 group block">
+        <div class="display text-5xl text-ink/15">01</div>
+        <div class="mt-2 text-[10px] tracking-[0.3em] uppercase font-bold text-accent">CHARACTER SELECT</div>
+        <h3 class="display text-2xl mt-1 uppercase">Roster</h3>
+        <p class="text-sm text-ink/70 mt-3 leading-relaxed">12명 사사 캐릭터 셀렉트. 필터·정렬·점프.</p>
+        <div class="mt-5 text-accent font-bold text-xs tracking-[0.25em] uppercase group-hover:underline">12 사사 →</div>
+      </a>
+
+      <a href="judges-timeline.html" class="card-hover bg-paper p-7 group block">
+        <div class="display text-5xl text-ink/15">02</div>
+        <div class="mt-2 text-[10px] tracking-[0.3em] uppercase font-bold text-accent">CHRONOLOGY</div>
+        <h3 class="display text-2xl mt-1 uppercase">Timeline</h3>
+        <p class="text-sm text-ink/70 mt-3 leading-relaxed">시간 순으로 풀어낸 사사 시대 한 줄.</p>
+        <div class="mt-5 text-accent font-bold text-xs tracking-[0.25em] uppercase group-hover:underline">연대기 →</div>
+      </a>
+
+      <a href="judges-cycle.html" class="card-hover bg-paper p-7 group block">
+        <div class="display text-5xl text-ink/15">03</div>
+        <div class="mt-2 text-[10px] tracking-[0.3em] uppercase font-bold text-accent">PATTERN</div>
+        <h3 class="display text-2xl mt-1 uppercase">Cycle</h3>
+        <p class="text-sm text-ink/70 mt-3 leading-relaxed">5박자 인터랙티브 휠. 여섯 번의 반복.</p>
+        <div class="mt-5 text-accent font-bold text-xs tracking-[0.25em] uppercase group-hover:underline">↻ 사이클 →</div>
+      </a>
+
+      <a href="judges-battle.html" class="card-hover bg-accent text-white p-7 group block">
+        <div class="display text-5xl text-white/20">04</div>
+        <div class="mt-2 text-[10px] tracking-[0.3em] uppercase font-bold text-white">RPG GAME</div>
+        <h3 class="display text-2xl mt-1 uppercase">Battle</h3>
+        <p class="text-sm text-white/85 mt-3 leading-relaxed">6 멍에 × 12 사사. 턴제 카드 RPG.</p>
+        <div class="mt-5 text-white font-extrabold text-xs tracking-[0.25em] uppercase group-hover:underline">⚔ 입장 →</div>
+      </a>
+
+      <a href="judges-epilogue.html" class="card-hover bg-ink text-white p-7 group block">
+        <div class="display text-5xl text-white/15">05</div>
+        <div class="mt-2 text-[10px] tracking-[0.3em] uppercase font-bold text-accent2">DARK ENDING</div>
+        <h3 class="display text-2xl mt-1 uppercase">Epilogue</h3>
+        <p class="text-sm text-white/75 mt-3 leading-relaxed">왕이 없으므로 — 17~21장. 책의 다크 클로징.</p>
+        <div class="mt-5 text-accent2 font-bold text-xs tracking-[0.25em] uppercase group-hover:underline">→ 책의 끝</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- JUDGES GRID -->
+<section id="judges" class="relative">
+  <div class="max-w-7xl mx-auto px-6 py-24">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+      <div>
+        <div class="text-xs tracking-[0.3em] uppercase text-accent font-bold mb-3">FEATURED · 12 JUDGES</div>
+        <h2 class="display text-5xl md:text-7xl leading-[0.9] text-ink uppercase">사사들의<br/>라인업.</h2>
+      </div>
+      <p class="max-w-md text-ink/70">
+        대사사 6명, 소사사 6명. 부르심의 방식도, 무기도, 결말도 모두 다르다.
+        카드를 눌러 각 인물의 세부 프로필을 확인하라.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-line border border-line">
+      <!-- 01 OTHNIEL -->
+      <article class="card-hover bg-paper p-8">
+        <div class="flex items-start justify-between">
+          <span class="display text-7xl text-ink/10 leading-none">01</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase font-bold text-accent">대사사</span>
+        </div>
+        <h3 class="display text-3xl mt-4 uppercase">Othniel</h3>
+        <p class="text-sm text-ink/60 font-bold tracking-wide mt-1">옷니엘 · 갈렙의 조카</p>
+        <p class="mt-5 text-ink/80 leading-relaxed text-[15px]">
+          첫 사사. 메소포타미아 왕 구산 리사다임으로부터 8년 압제 후 이스라엘을 건짐.
+          땅에 40년의 평화.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="pill border border-ink/15 px-3 py-1 text-xs">사사기 3:7-11</span>
+          <span class="pill bg-mist px-3 py-1 text-xs">유다 지파</span>
+        </div>
+      </article>
+
+      <!-- 02 EHUD -->
+      <article class="card-hover bg-paper p-8">
+        <div class="flex items-start justify-between">
+          <span class="display text-7xl text-ink/10 leading-none">02</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase font-bold text-accent">대사사</span>
+        </div>
+        <h3 class="display text-3xl mt-4 uppercase">Ehud</h3>
+        <p class="text-sm text-ink/60 font-bold tracking-wide mt-1">에훗 · 왼손잡이</p>
+        <p class="mt-5 text-ink/80 leading-relaxed text-[15px]">
+          모압 왕 에글론을 자기 오른쪽 허벅지에 감춘 단검으로 처치.
+          루즈한 80년의 평화를 가져옴.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="pill border border-ink/15 px-3 py-1 text-xs">사사기 3:12-30</span>
+          <span class="pill bg-mist px-3 py-1 text-xs">베냐민 지파</span>
+        </div>
+      </article>
+
+      <!-- 03 SHAMGAR -->
+      <article class="card-hover bg-paper p-8">
+        <div class="flex items-start justify-between">
+          <span class="display text-7xl text-ink/10 leading-none">03</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase font-bold text-ink/40">소사사</span>
+        </div>
+        <h3 class="display text-3xl mt-4 uppercase">Shamgar</h3>
+        <p class="text-sm text-ink/60 font-bold tracking-wide mt-1">삼갈 · 아낫의 아들</p>
+        <p class="mt-5 text-ink/80 leading-relaxed text-[15px]">
+          소를 모는 막대기 하나로 블레셋 사람 600명을 격파.
+          짧지만 강렬한 한 절(節).
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="pill border border-ink/15 px-3 py-1 text-xs">사사기 3:31</span>
+          <span class="pill bg-mist px-3 py-1 text-xs">단 한 구절</span>
+        </div>
+      </article>
+
+      <!-- 04 DEBORAH -->
+      <article class="card-hover bg-paper p-8 md:col-span-2 lg:col-span-1">
+        <div class="flex items-start justify-between">
+          <span class="display text-7xl text-ink/10 leading-none">04</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase font-bold text-accent">대사사</span>
+        </div>
+        <h3 class="display text-3xl mt-4 uppercase">Deborah</h3>
+        <p class="text-sm text-ink/60 font-bold tracking-wide mt-1">드보라 · 여선지자, 랍비돗의 아내</p>
+        <p class="mt-5 text-ink/80 leading-relaxed text-[15px]">
+          바락과 함께 시스라의 철병거 군대를 격파.
+          승리의 노래(드보라의 노래)를 남김.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="pill border border-ink/15 px-3 py-1 text-xs">사사기 4-5장</span>
+          <span class="pill bg-mist px-3 py-1 text-xs">에브라임 산지</span>
+          <span class="pill bg-accent/10 text-accent px-3 py-1 text-xs font-bold">SONG</span>
+        </div>
+      </article>
+
+      <!-- 05 GIDEON -->
+      <article class="card-hover bg-ink text-white p-8">
+        <div class="flex items-start justify-between">
+          <span class="display text-7xl text-white/10 leading-none">05</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase font-bold text-accent2">대사사</span>
+        </div>
+        <h3 class="display text-3xl mt-4 uppercase">Gideon</h3>
+        <p class="text-sm text-white/60 font-bold tracking-wide mt-1">기드온 · 여룹바알, 요아스의 아들</p>
+        <p class="mt-5 text-white/80 leading-relaxed text-[15px]">
+          포도주 틀에서 밀을 타작하던 겁쟁이.
+          300명으로 미디안 13만 5천을 흩음.
+          양털 표적 두 번.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="pill border border-white/30 px-3 py-1 text-xs">사사기 6-8장</span>
+          <span class="pill bg-white/10 px-3 py-1 text-xs">므낫세 지파</span>
+          <span class="pill bg-accent text-white px-3 py-1 text-xs font-bold">300</span>
+        </div>
+      </article>
+
+      <!-- 06 TOLA -->
+      <article class="card-hover bg-paper p-8">
+        <div class="flex items-start justify-between">
+          <span class="display text-7xl text-ink/10 leading-none">06</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase font-bold text-ink/40">소사사</span>
+        </div>
+        <h3 class="display text-3xl mt-4 uppercase">Tola</h3>
+        <p class="text-sm text-ink/60 font-bold tracking-wide mt-1">돌라 · 부아의 아들</p>
+        <p class="mt-5 text-ink/80 leading-relaxed text-[15px]">
+          23년간 이스라엘을 다스림. 사밀에 거하다가 거기 장사됨. 기록은 짧으나 안정의 시기.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="pill border border-ink/15 px-3 py-1 text-xs">사사기 10:1-2</span>
+          <span class="pill bg-mist px-3 py-1 text-xs">잇사갈 지파</span>
+        </div>
+      </article>
+
+      <!-- 07 JAIR -->
+      <article class="card-hover bg-paper p-8">
+        <div class="flex items-start justify-between">
+          <span class="display text-7xl text-ink/10 leading-none">07</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase font-bold text-ink/40">소사사</span>
+        </div>
+        <h3 class="display text-3xl mt-4 uppercase">Jair</h3>
+        <p class="text-sm text-ink/60 font-bold tracking-wide mt-1">야일 · 길르앗 사람</p>
+        <p class="mt-5 text-ink/80 leading-relaxed text-[15px]">
+          아들 30명이 어린 나귀 30을 타고 30 성읍(하봇야일)을 다스림. 22년간 이스라엘의 사사.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="pill border border-ink/15 px-3 py-1 text-xs">사사기 10:3-5</span>
+          <span class="pill bg-mist px-3 py-1 text-xs">길르앗</span>
+        </div>
+      </article>
+
+      <!-- 08 JEPHTHAH -->
+      <article class="card-hover bg-paper p-8">
+        <div class="flex items-start justify-between">
+          <span class="display text-7xl text-ink/10 leading-none">08</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase font-bold text-accent">대사사</span>
+        </div>
+        <h3 class="display text-3xl mt-4 uppercase">Jephthah</h3>
+        <p class="text-sm text-ink/60 font-bold tracking-wide mt-1">입다 · 기생의 아들, 큰 용사</p>
+        <p class="mt-5 text-ink/80 leading-relaxed text-[15px]">
+          쫓겨난 자에서 지도자로. 암몬을 이기지만, 섣부른 서원의 비극이 따라옴.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="pill border border-ink/15 px-3 py-1 text-xs">사사기 11-12장</span>
+          <span class="pill bg-mist px-3 py-1 text-xs">길르앗</span>
+        </div>
+      </article>
+
+      <!-- 09 IBZAN -->
+      <article class="card-hover bg-paper p-8">
+        <div class="flex items-start justify-between">
+          <span class="display text-7xl text-ink/10 leading-none">09</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase font-bold text-ink/40">소사사</span>
+        </div>
+        <h3 class="display text-3xl mt-4 uppercase">Ibzan</h3>
+        <p class="text-sm text-ink/60 font-bold tracking-wide mt-1">입산 · 베들레헴 사람</p>
+        <p class="mt-5 text-ink/80 leading-relaxed text-[15px]">
+          아들 30, 딸 30. 외부와 혼인을 통해 30명의 며느리를 들임. 7년간 사사됨.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="pill border border-ink/15 px-3 py-1 text-xs">사사기 12:8-10</span>
+          <span class="pill bg-mist px-3 py-1 text-xs">베들레헴</span>
+        </div>
+      </article>
+
+      <!-- 10 ELON -->
+      <article class="card-hover bg-paper p-8">
+        <div class="flex items-start justify-between">
+          <span class="display text-7xl text-ink/10 leading-none">10</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase font-bold text-ink/40">소사사</span>
+        </div>
+        <h3 class="display text-3xl mt-4 uppercase">Elon</h3>
+        <p class="text-sm text-ink/60 font-bold tracking-wide mt-1">엘론 · 스불론 사람</p>
+        <p class="mt-5 text-ink/80 leading-relaxed text-[15px]">
+          10년간 사사로 이스라엘을 다스리고 아얄론에 장사됨. 기록은 단 두 절.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="pill border border-ink/15 px-3 py-1 text-xs">사사기 12:11-12</span>
+          <span class="pill bg-mist px-3 py-1 text-xs">스불론</span>
+        </div>
+      </article>
+
+      <!-- 11 ABDON -->
+      <article class="card-hover bg-paper p-8">
+        <div class="flex items-start justify-between">
+          <span class="display text-7xl text-ink/10 leading-none">11</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase font-bold text-ink/40">소사사</span>
+        </div>
+        <h3 class="display text-3xl mt-4 uppercase">Abdon</h3>
+        <p class="text-sm text-ink/60 font-bold tracking-wide mt-1">압돈 · 힐렐의 아들</p>
+        <p class="mt-5 text-ink/80 leading-relaxed text-[15px]">
+          아들 40, 손자 30이 70마리 어린 나귀를 탐. 8년간 이스라엘의 사사.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="pill border border-ink/15 px-3 py-1 text-xs">사사기 12:13-15</span>
+          <span class="pill bg-mist px-3 py-1 text-xs">에브라임</span>
+        </div>
+      </article>
+
+      <!-- 12 SAMSON -->
+      <article class="card-hover bg-accent text-white p-8">
+        <div class="flex items-start justify-between">
+          <span class="display text-7xl text-white/15 leading-none">12</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase font-bold text-white">대사사</span>
+        </div>
+        <h3 class="display text-3xl mt-4 uppercase">Samson</h3>
+        <p class="text-sm text-white/80 font-bold tracking-wide mt-1">삼손 · 나실인, 마노아의 아들</p>
+        <p class="mt-5 text-white/90 leading-relaxed text-[15px]">
+          머리카락에 깃든 힘, 사자를 찢고 1,000명을 나귀 턱뼈로 침.
+          들릴라에게 비밀이 새는 순간 추락.
+          마지막에 더 큰 승리.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="pill border border-white/40 px-3 py-1 text-xs">사사기 13-16장</span>
+          <span class="pill bg-white/15 px-3 py-1 text-xs">단 지파</span>
+          <span class="pill bg-white text-accent px-3 py-1 text-xs font-bold">FINALE</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CYCLE -->
+<section id="cycle" class="bg-mist">
+  <div class="max-w-7xl mx-auto px-6 py-24">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="text-xs tracking-[0.3em] uppercase text-accent font-bold mb-3">THE PATTERN</div>
+      <h2 class="display text-5xl md:text-7xl text-ink uppercase leading-[0.9]">
+        반복되는<br/><span class="underline-wave">네 박자.</span>
+      </h2>
+      <p class="mt-6 text-ink/70 text-lg">
+        사사기는 같은 리듬으로 일곱 번 반복된다.
+        세대가 바뀌면 잊고, 잊으면 다시 무너진다.
+      </p>
+    </div>
+    <ol class="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
+      <li class="bg-paper border border-line p-6">
+        <div class="display text-6xl text-accent">01</div>
+        <h3 class="display text-2xl uppercase mt-2">Sin</h3>
+        <p class="text-sm text-ink/70 mt-2">"이스라엘 자손이 또 여호와의 목전에 악을 행하매"</p>
+      </li>
+      <li class="bg-paper border border-line p-6">
+        <div class="display text-6xl text-accent">02</div>
+        <h3 class="display text-2xl uppercase mt-2">Servitude</h3>
+        <p class="text-sm text-ink/70 mt-2">대적의 손에 팔리고, 압제의 시기가 시작된다.</p>
+      </li>
+      <li class="bg-paper border border-line p-6">
+        <div class="display text-6xl text-accent">03</div>
+        <h3 class="display text-2xl uppercase mt-2">Supplication</h3>
+        <p class="text-sm text-ink/70 mt-2">"이스라엘 자손이 여호와께 부르짖으매"</p>
+      </li>
+      <li class="bg-paper border border-line p-6">
+        <div class="display text-6xl text-accent">04</div>
+        <h3 class="display text-2xl uppercase mt-2">Salvation</h3>
+        <p class="text-sm text-ink/70 mt-2">사사를 일으켜 건지심. 그리고 그 땅이 평온함.</p>
+      </li>
+    </ol>
+    <div class="text-center mt-12">
+      <p class="text-ink/65 mb-4 text-sm">다섯 박자(죄 → 압제 → 부르짖음 → 구원 → <span class="font-bold text-ink">평온</span>)가 여섯 번 — 인터랙티브 휠로 확인.</p>
+      <a href="judges-cycle.html" class="pill bg-ink text-white font-extrabold tracking-[0.18em] uppercase px-8 py-4 hover:bg-accent transition">↻ FULL CYCLE WHEEL →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM / SCHEDULE -->
+<section id="program" class="bg-paper">
+  <div class="max-w-7xl mx-auto px-6 py-24">
+    <div class="grid md:grid-cols-3 gap-12">
+      <div class="md:col-span-1">
+        <div class="text-xs tracking-[0.3em] uppercase text-accent font-bold mb-3">PROGRAM</div>
+        <h2 class="display text-5xl md:text-6xl text-ink uppercase leading-[0.9]">페스티벌<br/>스케줄.</h2>
+        <p class="mt-6 text-ink/70">사사기 21장을 5개의 트랙으로 나눠 한 번에 통독한다.</p>
+      </div>
+      <div class="md:col-span-2 divide-y divide-line border-t border-b border-line">
+        <div class="grid grid-cols-12 py-5 items-baseline">
+          <div class="col-span-2 display text-2xl text-accent">D1</div>
+          <div class="col-span-7">
+            <div class="font-bold text-ink">서막 — 가나안 정착의 실패</div>
+            <div class="text-sm text-ink/60">사사기 1-2장 · 점령 못한 땅, 새 세대의 망각</div>
+          </div>
+          <div class="col-span-3 text-right text-xs tracking-[0.25em] uppercase text-ink/50">TRACK 01</div>
+        </div>
+        <div class="grid grid-cols-12 py-5 items-baseline">
+          <div class="col-span-2 display text-2xl text-accent">D2</div>
+          <div class="col-span-7">
+            <div class="font-bold text-ink">초기 사사 — 옷니엘 · 에훗 · 삼갈</div>
+            <div class="text-sm text-ink/60">사사기 3장 · 짧고 굵은 세 인물</div>
+          </div>
+          <div class="col-span-3 text-right text-xs tracking-[0.25em] uppercase text-ink/50">TRACK 02</div>
+        </div>
+        <div class="grid grid-cols-12 py-5 items-baseline">
+          <div class="col-span-2 display text-2xl text-accent">D3</div>
+          <div class="col-span-7">
+            <div class="font-bold text-ink">드보라 & 기드온 — 노래와 횃불</div>
+            <div class="text-sm text-ink/60">사사기 4-8장 · 군가 · 양털 · 300용사</div>
+          </div>
+          <div class="col-span-3 text-right text-xs tracking-[0.25em] uppercase text-ink/50">TRACK 03</div>
+        </div>
+        <div class="grid grid-cols-12 py-5 items-baseline">
+          <div class="col-span-2 display text-2xl text-accent">D4</div>
+          <div class="col-span-7">
+            <div class="font-bold text-ink">아비멜렉의 그림자 & 입다의 서원</div>
+            <div class="text-sm text-ink/60">사사기 9-12장 · 왕이 되려 한 자, 말의 무게</div>
+          </div>
+          <div class="col-span-3 text-right text-xs tracking-[0.25em] uppercase text-ink/50">TRACK 04</div>
+        </div>
+        <div class="grid grid-cols-12 py-5 items-baseline">
+          <div class="col-span-2 display text-2xl text-accent">D5</div>
+          <div class="col-span-7">
+            <div class="font-bold text-ink">삼손과 에필로그 — 마지막 비명</div>
+            <div class="text-sm text-ink/60">사사기 13-21장 · 영웅의 추락, 그리고 무질서</div>
+          </div>
+          <div class="col-span-3 text-right text-xs tracking-[0.25em] uppercase text-ink/50">TRACK 05</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="bg-ink text-white">
+  <div class="max-w-5xl mx-auto px-6 py-24 text-center">
+    <div class="text-xs tracking-[0.3em] uppercase text-accent2 font-bold mb-6">REPEATED LINE · 4×</div>
+    <blockquote class="display text-3xl md:text-5xl leading-[1.1] uppercase">
+      "그 때에 이스라엘에 왕이 없으므로<br/>
+      <span class="text-accent2">사람이 각각 자기 소견에 옳은 대로 행하였더라.</span>"
+    </blockquote>
+    <div class="mt-6 text-sm tracking-[0.25em] uppercase text-white/60">— 사사기 21:25 · 책의 마지막 절</div>
+    <a href="judges-epilogue.html" class="inline-block mt-8 pill border-2 border-accent2 text-accent2 font-extrabold tracking-[0.18em] uppercase px-7 py-3 hover:bg-accent2 hover:text-ink transition">→ THE EPILOGUE 17–21</a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="bg-paper">
+  <div class="max-w-4xl mx-auto px-6 py-24">
+    <div class="text-xs tracking-[0.3em] uppercase text-accent font-bold mb-3">FAQ</div>
+    <h2 class="display text-5xl md:text-6xl text-ink uppercase leading-[0.9] mb-10">자주 묻는 질문.</h2>
+
+    <div class="border-t border-line">
+      <details class="group border-b border-line py-6">
+        <summary class="flex items-center justify-between">
+          <span class="font-bold text-ink text-lg">사사(Judge)란 정확히 무엇인가?</span>
+          <span class="display text-2xl text-accent transition group-open:rotate-45">+</span>
+        </summary>
+        <p class="mt-4 text-ink/70 leading-relaxed">
+          단순한 재판관이 아니라, 위기 때 하나님이 일으키신 군사·종교적 지도자.
+          왕이 없던 시기, 압제로부터 백성을 건진 사람들이다.
+        </p>
+      </details>
+      <details class="group border-b border-line py-6">
+        <summary class="flex items-center justify-between">
+          <span class="font-bold text-ink text-lg">왜 12명인가?</span>
+          <span class="display text-2xl text-accent transition group-open:rotate-45">+</span>
+        </summary>
+        <p class="mt-4 text-ink/70 leading-relaxed">
+          이스라엘 12지파를 상징하는 숫자. 본문에는 옷니엘부터 삼손까지 12명이 등장하며,
+          각각 대사사 6 · 소사사 6으로 구분된다.
+        </p>
+      </details>
+      <details class="group border-b border-line py-6">
+        <summary class="flex items-center justify-between">
+          <span class="font-bold text-ink text-lg">대사사와 소사사의 차이는?</span>
+          <span class="display text-2xl text-accent transition group-open:rotate-45">+</span>
+        </summary>
+        <p class="mt-4 text-ink/70 leading-relaxed">
+          기록의 분량과 행적의 자세함으로 구분. 대사사(옷니엘 · 에훗 · 드보라 · 기드온 · 입다 · 삼손)는
+          상세한 내러티브, 소사사(삼갈 · 돌라 · 야일 · 입산 · 엘론 · 압돈)는 짧은 요약 형태.
+        </p>
+      </details>
+      <details class="group border-b border-line py-6">
+        <summary class="flex items-center justify-between">
+          <span class="font-bold text-ink text-lg">사사기의 기간은?</span>
+          <span class="display text-2xl text-accent transition group-open:rotate-45">+</span>
+        </summary>
+        <p class="mt-4 text-ink/70 leading-relaxed">
+          여호수아의 죽음 이후부터 사무엘 시대 직전까지. 보수적 연대로 약 BC 1380~1050,
+          대략 330년에 걸친 기간으로 추정된다.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="relative">
+  <div class="max-w-7xl mx-auto px-6 py-24 text-center">
+    <h2 class="display text-5xl md:text-7xl text-ink uppercase leading-[0.9]">
+      지금<br/><span class="underline-wave">통독을 시작하라.</span>
+    </h2>
+    <p class="mt-6 text-ink/70 max-w-xl mx-auto">
+      12명의 사사, 7번의 사이클, 단 한 권의 책. 5일이면 끝낼 수 있다.
+    </p>
+    <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center flex-wrap">
+      <a href="judges-roster.html" class="pill bg-accent text-white font-extrabold tracking-[0.18em] uppercase px-10 py-5 hover:bg-ink transition">12 사사 ROSTER →</a>
+      <a href="judges-battle.html" class="pill bg-ink text-white font-extrabold tracking-[0.18em] uppercase px-10 py-5 hover:bg-accent transition">⚔ BATTLE</a>
+      <a href="#program" class="pill border-2 border-ink text-ink font-extrabold tracking-[0.18em] uppercase px-10 py-5 hover:bg-ink hover:text-white transition">스케줄 보기</a>
+    </div>
+    <p class="mt-10 text-xs text-ink/50 tracking-[0.2em] uppercase">
+      ROSTER · TIMELINE · CYCLE · BATTLE · EPILOGUE — 5 EXHIBITS
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-ink text-white">
+  <div class="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-4 gap-10">
+    <div class="md:col-span-2">
+      <div class="display text-4xl uppercase">JUDGES <span class="text-accent2">·</span> FESTIVAL</div>
+      <p class="text-white/60 mt-4 max-w-md">
+        사사기 21장을 페스티벌 형식으로 다시 만난다. 디자인 레퍼런스: GDC-festival 모바일 온보딩 (Lazyweb).
+      </p>
+    </div>
+    <div>
+      <div class="text-xs tracking-[0.3em] uppercase text-white/50 mb-3">EXHIBITS</div>
+      <ul class="space-y-2 text-white/80 text-sm">
+        <li><a href="judges-roster.html" class="hover:text-accent2">→ Roster · 12 사사</a></li>
+        <li><a href="judges-timeline.html" class="hover:text-accent2">→ Timeline</a></li>
+        <li><a href="judges-cycle.html" class="hover:text-accent2">→ Cycle</a></li>
+        <li><a href="judges-battle.html" class="hover:text-accent2">→ ⚔ Battle</a></li>
+        <li><a href="judges-epilogue.html" class="hover:text-accent2">→ Epilogue</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="text-xs tracking-[0.3em] uppercase text-white/50 mb-3">SECTIONS · REFERENCES</div>
+      <ul class="space-y-2 text-white/80 text-sm">
+        <li><a href="#exhibits" class="hover:text-accent2">전시관 (Exhibits)</a></li>
+        <li><a href="#judges" class="hover:text-accent2">사사 라인업</a></li>
+        <li><a href="#cycle" class="hover:text-accent2">반복의 사이클</a></li>
+        <li><a href="#program" class="hover:text-accent2">프로그램</a></li>
+        <li class="pt-3 border-t border-white/10 mt-3 text-white/50">사사기 1–21장 · 여호수아 24 · 사무엘상 1–7</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col sm:flex-row justify-between text-xs text-white/50 tracking-[0.2em] uppercase">
+      <div>© JUDGES FESTIVAL · NON-COMMERCIAL DEMO</div>
+      <div>BUILT WITH <span class="text-accent2">LAZYWEB MCP</span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Make the 12 judge cards in #judges clickable to their dedicated pages.
+  const NAMES = ['othniel','ehud','shamgar','deborah','gideon','tola','jair','jephthah','ibzan','elon','abdon','samson'];
+  const cards = document.querySelectorAll('#judges article.card-hover');
+  cards.forEach((card, i) => {
+    const name = NAMES[i];
+    if (!name) return;
+    card.style.cursor = 'pointer';
+    card.setAttribute('role', 'link');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', '판관 ' + name + ' 상세 페이지로 이동');
+    const go = () => { window.location.href = 'judge-' + name + '.html'; };
+    card.addEventListener('click', go);
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { go(); e.preventDefault(); } });
+
+    // visible affordance — append "→ 상세 페이지" link at bottom of each card if not present
+    if (!card.querySelector('.judge-go')) {
+      const link = document.createElement('div');
+      link.className = 'judge-go mt-5 inline-flex items-center gap-1 font-extrabold text-xs tracking-[0.25em] uppercase';
+      link.style.color = card.classList.contains('bg-accent') ? '#fff' : (card.classList.contains('bg-ink') ? '#F25C77' : '#E63E5C');
+      link.textContent = '상세 페이지 →';
+      card.appendChild(link);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

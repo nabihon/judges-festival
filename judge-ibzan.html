@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IBZAN · אִבְצָן — Judge 9 · Fragment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700;900&family=Frank+Ruhl+Libre:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { colors: { ink:'#050810', deep:'#0a1628', mid:'#11203a', gold:'#d4b06a', gold2:'#e8d5a0', parch:'#ece1c4', heroclr:'#3a8a8a' }, fontFamily: { display:['Cinzel','"Noto Serif KR"','serif'], serif:['"Cormorant Garamond"','serif'], hebrew:['"Frank Ruhl Libre"','serif'] }}}}
+</script>
+<style>
+  html,body { background:#050810; color:#ece1c4; font-family:Inter,'Noto Serif KR',sans-serif; }
+  html { scroll-behavior:smooth; }
+  .display { font-family:Cinzel,'Noto Serif KR',serif; letter-spacing:.05em; }
+  .serif { font-family:'Cormorant Garamond','Frank Ruhl Libre',serif; }
+  .hebrew { font-family:'Frank Ruhl Libre',serif; direction:rtl; }
+  .scene-mini { position:relative; min-height:60vh;
+    background: radial-gradient(ellipse 800px 400px at 50% 30%, rgba(58,138,138,.35), transparent 70%), linear-gradient(180deg,#050810 0%,#0a1628 100%);
+    overflow:hidden;
+  }
+  .stars{ position:absolute; inset:0; background-image: radial-gradient(1px 1px at 12% 13%, rgba(232,213,160,.7), transparent 60%), radial-gradient(1px 1px at 78% 22%, rgba(232,213,160,.5), transparent 60%); }
+  .ornate-line { height:1px; background: linear-gradient(90deg, transparent, #d4b06a 20%, #d4b06a 80%, transparent); }
+  .gold-frame { background: linear-gradient(#0a1628,#0a1628) padding-box, linear-gradient(135deg,#d4b06a 0%,#6a4f25 50%,#d4b06a 100%) border-box; border:1px solid transparent; }
+  .text-shadow-gold { text-shadow: 0 0 18px rgba(212,176,106,.45); }
+  .vignette { background: radial-gradient(ellipse at center, transparent 50%, rgba(5,8,16,.95) 100%); }
+  .sigil-mid { width:120px; height:120px; background: radial-gradient(circle at center, rgba(58,138,138,.5), transparent 70%); position:relative; border-radius:50%; filter: drop-shadow(0 0 40px rgba(58,138,138,.4)); }
+  .sigil-mid::before { content:'אִ'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Frank Ruhl Libre',serif; font-size:80px; color:#ece1c4; text-shadow: 0 0 30px rgba(58,138,138,.8); }
+  .parchment { background: radial-gradient(ellipse at top left, rgba(212,176,106,.05), transparent 60%), linear-gradient(135deg, #11203a 0%, #0a1628 100%); position:relative; }
+  .parchment::before { content:""; position:absolute; inset:14px; border:1px solid rgba(212,176,106,.15); pointer-events:none; }
+  .parchment::after { content:""; position:absolute; inset:0; background-image: radial-gradient(rgba(212,176,106,.05) 1px, transparent 1px); background-size: 4px 4px; pointer-events:none; mix-blend-mode: overlay; }
+  .scroll-edge { background: linear-gradient(180deg, #d4b06a, #6a4f25, #d4b06a); height:8px; border-radius:4px; }
+  .kbd-hint{ position:fixed; bottom:16px; right:16px; z-index:60; display:flex; gap:6px; align-items:center; padding:8px 12px; background:rgba(5,8,16,.85); backdrop-filter:blur(10px); border:1px solid rgba(212,176,106,.3); border-radius:4px; font-family:Cinzel,serif; font-size:10px; letter-spacing:.15em; color:rgba(232,213,160,.7); }
+  kbd { display:inline-block; padding:2px 7px; background:rgba(212,176,106,.12); border:1px solid rgba(212,176,106,.35); border-radius:3px; font-family:monospace; font-size:11px; color:#e8d5a0; }
+  #shortcut-help{ position:fixed; inset:0; z-index:80; background:rgba(5,8,16,.92); backdrop-filter:blur(16px); display:flex; align-items:center; justify-content:center; }
+  #shortcut-help.hidden{ display:none; }
+  @media (max-width: 767px) { .kbd-hint { display:none; } }
+</style>
+</head>
+<body>
+<header class="fixed top-0 inset-x-0 z-50 border-b border-gold/20 backdrop-blur-md bg-ink/70">
+  <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+    <a href="judges-roster.html" class="display tracking-[0.3em] text-xs text-parch/80 hover:text-gold2">← BACK TO ROSTER</a>
+    <div class="hidden md:flex items-center gap-2 text-[11px] tracking-[0.3em] uppercase text-parch/50">
+      <a href="judges-roster.html" class="hover:text-gold">ROSTER</a><span>/</span><span class="text-gold/60">MINOR</span><span>/</span><span class="text-gold2">IBZAN</span>
+    </div>
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">09 / 12</div>
+  </div>
+</header>
+<section class="scene-mini pt-20">
+  <div class="stars"></div>
+  <div class="absolute inset-0 vignette pointer-events-none"></div>
+  <div class="relative max-w-5xl mx-auto px-6 pt-16 pb-12 text-center">
+    <div class="display text-gold/60 tracking-[0.5em] text-[11px]">— MINOR JUDGE · OF BETHLEHEM —</div>
+    <div class="mt-8 flex justify-center"><div class="sigil-mid"></div></div>
+    <h1 class="display text-6xl md:text-8xl text-parch text-shadow-gold leading-[0.85] uppercase mt-6">IBZAN</h1>
+    <div class="hebrew text-4xl md:text-5xl text-gold mt-4 tracking-wider">אִבְצָן</div>
+    <div class="ornate-line my-6 max-w-md mx-auto"></div>
+    <p class="serif italic text-xl md:text-2xl text-parch/85 max-w-2xl mx-auto leading-snug">"아들 삼십 명, 딸 삼십 명. 며느리 삼십 명을 데려왔더라."</p>
+    <p class="text-[11px] tracking-[0.4em] text-gold/70 mt-3">JUDGES 12:9</p>
+    <div class="mt-10 flex flex-wrap justify-center gap-3">
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">CLASS · DIPLOMAT</span>
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">CITY · BETHLEHEM</span>
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">JUDGES 12:8-10</span>
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">JUDGED · 7 YEARS</span>
+    </div>
+  </div>
+</section>
+<section class="border-y border-gold/15 bg-deep/40 py-20">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center mb-10">
+      <div class="display text-gold tracking-[0.5em] text-xs">— THE FRAGMENT —</div>
+      <h2 class="display text-3xl md:text-5xl text-parch mt-2 uppercase">본문 그 자체</h2>
+    </div>
+    <div class="scroll-edge"></div>
+    <div class="parchment p-10 md:p-14">
+      <div class="hebrew text-xl text-gold/80 mb-6 leading-loose">
+        וַיִּשְׁפֹּט אַחֲרָיו אֶת־יִשְׂרָאֵל אִבְצָן מִבֵּית לָחֶם<br/>
+        וַיְהִי־לוֹ שְׁלֹשִׁים בָּנִים וּשְׁלֹשִׁים בָּנוֹת
+      </div>
+      <div class="ornate-line my-6"></div>
+      <p class="serif text-xl md:text-2xl text-parch leading-relaxed">
+        "그 후에 베들레헴의 <span class="text-gold2">입산</span>이 이스라엘의 사사가 되었더라.<br/>
+        그가 아들 삼십 명과 딸 삼십 명을 두었더니, 그가 그의 딸들을 밖으로 시집 보냈고, 자기 아들들을 위하여는 밖에서부터 여자 삼십 명을 데려왔더라.<br/>
+        그가 이스라엘의 사사가 된 지 칠 년이라. 입산이 죽으매 베들레헴에 장사되었더라."
+      </p>
+      <p class="text-[11px] tracking-[0.3em] uppercase text-gold/70 mt-6 text-right">— JUDGES 12:8-10</p>
+    </div>
+    <div class="scroll-edge"></div>
+  </div>
+</section>
+<section class="py-20">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="display text-gold tracking-[0.5em] text-xs">— SCRIBE'S NOTE —</div>
+    <h2 class="display text-3xl md:text-5xl text-parch mt-2 uppercase">정략 결혼의 시대</h2>
+    <div class="ornate-line my-6 max-w-xs"></div>
+    <div class="serif text-parch/90 text-lg leading-relaxed space-y-5">
+      <p>입다의 비극 직후. 본문이 이어가는 한 사사 — <span class="text-gold2">베들레헴의 입산</span>. 어떤 베들레헴인지(유다 베들레헴 vs 스불론 베들레헴)는 본문이 분명히 하지 않는다. 후대 전승은 유다 베들레헴으로 본다.</p>
+      <p>그의 핵심 행적은 전투가 아니라 <span class="text-gold2">결혼 외교</span>였다. 30 딸을 "밖으로(외부 가문에)" 시집 보냈고, 30 며느리도 "밖에서부터" 데려왔다. 즉 60건의 정략 결혼이 그의 통치 7년 동안 일어났다.</p>
+      <p>이는 그가 단순한 가장이 아니라, <span class="text-gold2">동맹 네트워크의 설계자</span>였음을 의미한다. 동족 결혼만 했다면 본문이 굳이 "밖으로"를 강조하지 않았을 것이다. 입다가 검으로 깎은 자리 위에, 입산은 결혼으로 다리를 놓았다.</p>
+      <p>그러나 7년이라는 짧은 기간이 그의 한계도 말한다. 평화는 외교로 시작되지만, 외교만으로 오래가지는 못한다.</p>
+    </div>
+  </div>
+</section>
+<section class="border-y border-gold/15 bg-ink py-12">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6">
+    <div class="text-center"><div class="display text-4xl text-gold">3v</div><div class="text-[10px] tracking-[0.3em] uppercase text-parch/60 mt-2">Verses In Judges</div></div>
+    <div class="text-center md:border-l border-gold/15"><div class="display text-4xl text-gold">7y</div><div class="text-[10px] tracking-[0.3em] uppercase text-parch/60 mt-2">Years Judged</div></div>
+    <div class="text-center md:border-l border-gold/15"><div class="display text-4xl text-gold">60</div><div class="text-[10px] tracking-[0.3em] uppercase text-parch/60 mt-2">Marriages Arranged</div></div>
+    <div class="text-center md:border-l border-gold/15"><div class="display text-4xl text-gold">IX</div><div class="text-[10px] tracking-[0.3em] uppercase text-parch/60 mt-2">Of The Twelve</div></div>
+  </div>
+</section>
+<section class="border-b border-gold/15 bg-ink">
+  <div class="max-w-7xl mx-auto px-6 py-10 grid md:grid-cols-2 gap-px bg-gold/20">
+    <a href="judge-jephthah.html" class="bg-deep p-8 hover:bg-mid transition group">
+      <div class="display tracking-[0.3em] text-[11px] text-gold/70">← PREVIOUS</div>
+      <div class="display text-3xl text-parch mt-2 group-hover:text-gold2">JEPHTHAH</div>
+      <div class="serif italic text-parch/60 mt-1">입다 · Judge VIII</div>
+    </a>
+    <a href="judge-elon.html" class="bg-deep p-8 hover:bg-mid transition group md:text-right">
+      <div class="display tracking-[0.3em] text-[11px] text-gold/70">NEXT →</div>
+      <div class="display text-3xl text-parch mt-2 group-hover:text-gold2">ELON</div>
+      <div class="serif italic text-parch/60 mt-1">엘론 · Judge X</div>
+    </a>
+  </div>
+</section>
+<footer class="bg-ink/80 backdrop-blur-sm">
+  <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-4">
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">© NON-COMMERCIAL · MINOR FRAGMENT — JUDGE IX · IBZAN</div>
+    <div class="hebrew text-2xl text-gold/60">אִבְצָן · מִבֵּית־לֶחֶם</div>
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">BUILT WITH <span class="text-gold">LAZYWEB MCP</span></div>
+  </div>
+</footer>
+<script src="judges-app.js"></script>
+</body>
+</html>

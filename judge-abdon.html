@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ABDON · עַבְדּוֹן — Judge 11 · Fragment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700;900&family=Frank+Ruhl+Libre:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { colors: { ink:'#050810', deep:'#0a1628', mid:'#11203a', gold:'#d4b06a', gold2:'#e8d5a0', parch:'#ece1c4', heroclr:'#8a7a3a' }, fontFamily: { display:['Cinzel','"Noto Serif KR"','serif'], serif:['"Cormorant Garamond"','serif'], hebrew:['"Frank Ruhl Libre"','serif'] }}}}
+</script>
+<style>
+  html,body { background:#050810; color:#ece1c4; font-family:Inter,'Noto Serif KR',sans-serif; }
+  html { scroll-behavior:smooth; }
+  .display { font-family:Cinzel,'Noto Serif KR',serif; letter-spacing:.05em; }
+  .serif { font-family:'Cormorant Garamond','Frank Ruhl Libre',serif; }
+  .hebrew { font-family:'Frank Ruhl Libre',serif; direction:rtl; }
+  .scene-mini { position:relative; min-height:60vh;
+    background: radial-gradient(ellipse 800px 400px at 50% 30%, rgba(138,122,58,.35), transparent 70%), linear-gradient(180deg,#050810 0%,#0a1628 100%);
+    overflow:hidden;
+  }
+  .stars{ position:absolute; inset:0; background-image: radial-gradient(1px 1px at 12% 13%, rgba(232,213,160,.7), transparent 60%), radial-gradient(1px 1px at 78% 22%, rgba(232,213,160,.5), transparent 60%); }
+  .ornate-line { height:1px; background: linear-gradient(90deg, transparent, #d4b06a 20%, #d4b06a 80%, transparent); }
+  .gold-frame { background: linear-gradient(#0a1628,#0a1628) padding-box, linear-gradient(135deg,#d4b06a 0%,#6a4f25 50%,#d4b06a 100%) border-box; border:1px solid transparent; }
+  .text-shadow-gold { text-shadow: 0 0 18px rgba(212,176,106,.45); }
+  .vignette { background: radial-gradient(ellipse at center, transparent 50%, rgba(5,8,16,.95) 100%); }
+  .sigil-mid { width:120px; height:120px; background: radial-gradient(circle at center, rgba(138,122,58,.5), transparent 70%); position:relative; border-radius:50%; filter: drop-shadow(0 0 40px rgba(138,122,58,.4)); }
+  .sigil-mid::before { content:'עַ'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Frank Ruhl Libre',serif; font-size:80px; color:#ece1c4; text-shadow: 0 0 30px rgba(138,122,58,.8); }
+  .parchment { background: radial-gradient(ellipse at top left, rgba(212,176,106,.05), transparent 60%), linear-gradient(135deg, #11203a 0%, #0a1628 100%); position:relative; }
+  .parchment::before { content:""; position:absolute; inset:14px; border:1px solid rgba(212,176,106,.15); pointer-events:none; }
+  .parchment::after { content:""; position:absolute; inset:0; background-image: radial-gradient(rgba(212,176,106,.05) 1px, transparent 1px); background-size: 4px 4px; pointer-events:none; mix-blend-mode: overlay; }
+  .scroll-edge { background: linear-gradient(180deg, #d4b06a, #6a4f25, #d4b06a); height:8px; border-radius:4px; }
+  .kbd-hint{ position:fixed; bottom:16px; right:16px; z-index:60; display:flex; gap:6px; align-items:center; padding:8px 12px; background:rgba(5,8,16,.85); backdrop-filter:blur(10px); border:1px solid rgba(212,176,106,.3); border-radius:4px; font-family:Cinzel,serif; font-size:10px; letter-spacing:.15em; color:rgba(232,213,160,.7); }
+  kbd { display:inline-block; padding:2px 7px; background:rgba(212,176,106,.12); border:1px solid rgba(212,176,106,.35); border-radius:3px; font-family:monospace; font-size:11px; color:#e8d5a0; }
+  #shortcut-help{ position:fixed; inset:0; z-index:80; background:rgba(5,8,16,.92); backdrop-filter:blur(16px); display:flex; align-items:center; justify-content:center; }
+  #shortcut-help.hidden{ display:none; }
+  @media (max-width: 767px) { .kbd-hint { display:none; } }
+</style>
+</head>
+<body>
+<header class="fixed top-0 inset-x-0 z-50 border-b border-gold/20 backdrop-blur-md bg-ink/70">
+  <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+    <a href="judges-roster.html" class="display tracking-[0.3em] text-xs text-parch/80 hover:text-gold2">← BACK TO ROSTER</a>
+    <div class="hidden md:flex items-center gap-2 text-[11px] tracking-[0.3em] uppercase text-parch/50">
+      <a href="judges-roster.html" class="hover:text-gold">ROSTER</a><span>/</span><span class="text-gold/60">MINOR</span><span>/</span><span class="text-gold2">ABDON</span>
+    </div>
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">11 / 12</div>
+  </div>
+</header>
+<section class="scene-mini pt-20">
+  <div class="stars"></div>
+  <div class="absolute inset-0 vignette pointer-events-none"></div>
+  <div class="relative max-w-5xl mx-auto px-6 pt-16 pb-12 text-center">
+    <div class="display text-gold/60 tracking-[0.5em] text-[11px]">— MINOR JUDGE · BEFORE THE STORM —</div>
+    <div class="mt-8 flex justify-center"><div class="sigil-mid"></div></div>
+    <h1 class="display text-6xl md:text-8xl text-parch text-shadow-gold leading-[0.85] uppercase mt-6">ABDON</h1>
+    <div class="hebrew text-4xl md:text-5xl text-gold mt-4 tracking-wider">עַבְדּוֹן</div>
+    <div class="ornate-line my-6 max-w-md mx-auto"></div>
+    <p class="serif italic text-xl md:text-2xl text-parch/85 max-w-2xl mx-auto leading-snug">"아들 사십 명, 손자 삼십 명. 어린 나귀 칠십 마리를 탔더라."</p>
+    <p class="text-[11px] tracking-[0.4em] text-gold/70 mt-3">JUDGES 12:14</p>
+    <div class="mt-10 flex flex-wrap justify-center gap-3">
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">CLASS · PATRIARCH II</span>
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">CITY · PIRATHON</span>
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">JUDGES 12:13-15</span>
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">JUDGED · 8 YEARS</span>
+    </div>
+  </div>
+</section>
+<section class="border-y border-gold/15 bg-deep/40 py-20">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center mb-10">
+      <div class="display text-gold tracking-[0.5em] text-xs">— THE FRAGMENT —</div>
+      <h2 class="display text-3xl md:text-5xl text-parch mt-2 uppercase">본문 그 자체</h2>
+    </div>
+    <div class="scroll-edge"></div>
+    <div class="parchment p-10 md:p-14">
+      <div class="hebrew text-xl text-gold/80 mb-6 leading-loose">
+        וַיִּשְׁפֹּט אַחֲרָיו אֶת־יִשְׂרָאֵל עַבְדּוֹן בֶּן־הִלֵּל הַפִּרְעָתוֹנִי<br/>
+        וַיְהִי־לוֹ אַרְבָּעִים בָּנִים וּשְׁלֹשִׁים בְּנֵי בָנִים<br/>
+        רֹכְבִים עַל־שִׁבְעִים עֲיָרִים
+      </div>
+      <div class="ornate-line my-6"></div>
+      <p class="serif text-xl md:text-2xl text-parch leading-relaxed">
+        "그 뒤를 이어 비라돈 사람 힐렐의 아들 <span class="text-gold2">압돈</span>이 이스라엘의 사사가 되었더라.<br/>
+        그에게 아들 사십 명과 손자 삼십 명이 있어 어린 나귀 칠십 마리를 탔더라.<br/>
+        그가 이스라엘의 사사가 된 지 팔 년이라. 비라돈 사람 힐렐의 아들 압돈이 죽으매 에브라임 땅 아말렉 사람의 산지 비라돈에 장사되었더라."
+      </p>
+      <p class="text-[11px] tracking-[0.3em] uppercase text-gold/70 mt-6 text-right">— JUDGES 12:13-15</p>
+    </div>
+    <div class="scroll-edge"></div>
+  </div>
+</section>
+<section class="py-20">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="display text-gold tracking-[0.5em] text-xs">— SCRIBE'S NOTE —</div>
+    <h2 class="display text-3xl md:text-5xl text-parch mt-2 uppercase">폭풍 직전의 풍요</h2>
+    <div class="ornate-line my-6 max-w-xs"></div>
+    <div class="serif text-parch/90 text-lg leading-relaxed space-y-5">
+      <p>마지막 소사사. 그의 출신지 <span class="text-gold2">비라돈</span>은 본문이 한 가지로 더 정의한다 — "에브라임 땅 <span class="text-gold2">아말렉 사람의 산지</span>." 즉 출애굽 시대의 적 아말렉이 한때 거주했던 변방.</p>
+      <p>야일은 30, 입산도 30, 압돈은 <span class="text-gold2">40 + 30 = 70</span>. 사사 시대의 부와 가문이 한 사람에게 가장 크게 모인 기록. "어린 나귀 칠십 마리를 탔다" — 70은 70 장로(민 11), 70 이스라엘 자손(창 46)을 떠올리게 하는 작은 왕국.</p>
+      <p>그러나 본문은 그를 평가하지 않는다. 8년의 사사. 다음 절(13장 1절)이 곧장 외친다 — <span class="text-gold2">"이스라엘 자손이 또 여호와의 목전에 악을 행하매, 여호와께서 그들을 사십 년 동안 블레셋 사람의 손에 넘겨 주시니라."</span></p>
+      <p>그래서 압돈의 8년은 폭풍 직전의 한 페이지. 70 마리 어린 나귀 위에 앉아 있던 풍요 다음에, 본문은 갑자기 사사 시대 가장 어두운 한 장 — <span class="text-gold2">삼손의 시대</span>를 펼친다.</p>
+    </div>
+  </div>
+</section>
+<section class="border-y border-gold/15 bg-ink py-12">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6">
+    <div class="text-center"><div class="display text-4xl text-gold">3v</div><div class="text-[10px] tracking-[0.3em] uppercase text-parch/60 mt-2">Verses In Judges</div></div>
+    <div class="text-center md:border-l border-gold/15"><div class="display text-4xl text-gold">8y</div><div class="text-[10px] tracking-[0.3em] uppercase text-parch/60 mt-2">Years Judged</div></div>
+    <div class="text-center md:border-l border-gold/15"><div class="display text-4xl text-gold">70</div><div class="text-[10px] tracking-[0.3em] uppercase text-parch/60 mt-2">Donkeys Of Lineage</div></div>
+    <div class="text-center md:border-l border-gold/15"><div class="display text-4xl text-gold">XI</div><div class="text-[10px] tracking-[0.3em] uppercase text-parch/60 mt-2">Of The Twelve</div></div>
+  </div>
+</section>
+<section class="border-b border-gold/15 bg-ink">
+  <div class="max-w-7xl mx-auto px-6 py-10 grid md:grid-cols-2 gap-px bg-gold/20">
+    <a href="judge-elon.html" class="bg-deep p-8 hover:bg-mid transition group">
+      <div class="display tracking-[0.3em] text-[11px] text-gold/70">← PREVIOUS</div>
+      <div class="display text-3xl text-parch mt-2 group-hover:text-gold2">ELON</div>
+      <div class="serif italic text-parch/60 mt-1">엘론 · Judge X</div>
+    </a>
+    <a href="judge-samson.html" class="bg-deep p-8 hover:bg-mid transition group md:text-right">
+      <div class="display tracking-[0.3em] text-[11px] text-gold/70">NEXT → FINALE</div>
+      <div class="display text-3xl text-parch mt-2 group-hover:text-gold2">SAMSON</div>
+      <div class="serif italic text-parch/60 mt-1">삼손 · Judge XII</div>
+    </a>
+  </div>
+</section>
+<footer class="bg-ink/80 backdrop-blur-sm">
+  <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-4">
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">© NON-COMMERCIAL · MINOR FRAGMENT — JUDGE XI · ABDON</div>
+    <div class="hebrew text-2xl text-gold/60">עַבְדּוֹן · בֶּן־הִלֵּל</div>
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">BUILT WITH <span class="text-gold">LAZYWEB MCP</span></div>
+  </div>
+</footer>
+<script src="judges-app.js"></script>
+</body>
+</html>

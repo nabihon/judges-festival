@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SAMSON · שִׁמְשׁוֹן — Judge 12 · The Beast of Dan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700;900&family=Frank+Ruhl+Libre:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink:'#050810', deep:'#0a1628', mid:'#11203a', slate:'#1a2c4a',
+          gold:'#d4b06a', gold2:'#e8d5a0', parch:'#ece1c4',
+          ember:'#c45a3a', blood:'#8b1c2b', samson:'#e0a040',
+        },
+        fontFamily: {
+          display: ['Cinzel','"Noto Serif KR"','serif'],
+          serif:   ['"Cormorant Garamond"','"Frank Ruhl Libre"','serif'],
+          hebrew:  ['"Frank Ruhl Libre"','serif'],
+          sans:    ['Inter','"Noto Serif KR"','sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html,body { background:#050810; color:#ece1c4; }
+  body { font-family: Inter,'Noto Serif KR',sans-serif; }
+  .display { font-family: Cinzel,'Noto Serif KR',serif; letter-spacing:.05em; }
+  .serif { font-family:'Cormorant Garamond','Frank Ruhl Libre',serif; }
+  .hebrew { font-family:'Frank Ruhl Libre',serif; direction:rtl; }
+  html { scroll-behavior:smooth; }
+
+  /* hero scenery */
+  .scene {
+    position:relative; min-height: 92vh;
+    background:
+      radial-gradient(ellipse 1200px 600px at 70% 30%, rgba(224,160,64,.35), transparent 70%),
+      radial-gradient(ellipse 800px 400px at 20% 70%, rgba(139,28,43,.35), transparent 70%),
+      radial-gradient(ellipse 600px 700px at 50% 100%, rgba(196,90,58,.4), transparent 70%),
+      linear-gradient(180deg, #050810 0%, #0a1628 40%, #1a0a14 100%);
+    overflow:hidden;
+  }
+  .stars{
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(1px 1px at 12% 13%, rgba(232,213,160,.7), transparent 60%),
+      radial-gradient(1px 1px at 78% 22%, rgba(232,213,160,.5), transparent 60%),
+      radial-gradient(1.5px 1.5px at 42% 70%, rgba(255,255,255,.6), transparent 60%),
+      radial-gradient(1px 1px at 60% 8%, rgba(232,213,160,.6), transparent 60%),
+      radial-gradient(1px 1px at 90% 60%, rgba(255,255,255,.5), transparent 60%),
+      radial-gradient(1px 1px at 35% 40%, rgba(212,176,106,.55), transparent 60%);
+  }
+  .embers{
+    position:absolute; inset:0;
+    background:
+      radial-gradient(2px 2px at 30% 80%, rgba(224,160,64,.9), transparent 70%),
+      radial-gradient(1.5px 1.5px at 65% 90%, rgba(196,90,58,.8), transparent 70%),
+      radial-gradient(1px 1px at 80% 70%, rgba(224,160,64,.8), transparent 70%),
+      radial-gradient(2px 2px at 45% 95%, rgba(196,90,58,.8), transparent 70%);
+    animation: float 18s linear infinite;
+  }
+  @keyframes float {
+    0% { transform: translateY(0); opacity:1; }
+    100% { transform: translateY(-200px); opacity:.2; }
+  }
+  .ornate-line { height:1px; background: linear-gradient(90deg, transparent, #d4b06a 20%, #d4b06a 80%, transparent); }
+  .gold-frame {
+    background:
+      linear-gradient(#0a1628,#0a1628) padding-box,
+      linear-gradient(135deg, #d4b06a 0%, #6a4f25 50%, #d4b06a 100%) border-box;
+    border: 1px solid transparent;
+  }
+  .text-shadow-gold { text-shadow: 0 0 18px rgba(212,176,106,.45), 0 0 60px rgba(224,160,64,.25); }
+  .vignette { background: radial-gradient(ellipse at center, transparent 50%, rgba(5,8,16,.95) 100%); }
+  .stat-bar { height:6px; background: rgba(232,213,160,.1); position:relative; overflow:hidden; }
+  .stat-fill { height:100%; background:linear-gradient(90deg,#d4b06a,#e0a040); }
+  .stat-fill.crit{ background:linear-gradient(90deg,#c45a3a,#e0a040); }
+  .stat-fill.weak{ background:linear-gradient(90deg,#3a4a5a,#6a7a8a); }
+  .drop::first-letter {
+    font-family: Cinzel, serif;
+    float:left; font-size:5rem; line-height:.85; padding-right:.5rem; padding-top:.3rem;
+    color:#d4b06a;
+  }
+  .scroll-indicator {
+    width:1px; height:60px;
+    background: linear-gradient(180deg, transparent, #d4b06a);
+  }
+  .tab-active { color:#e8d5a0; border-color:#d4b06a; }
+  .chapter-num {
+    font-family: Cinzel,serif; color:rgba(212,176,106,.18); font-size:14rem; line-height:.8; font-weight:900;
+  }
+  .pillar {
+    position:absolute; bottom:0; width:120px; background: linear-gradient(180deg, transparent, rgba(212,176,106,.08) 30%, rgba(212,176,106,.18));
+    border-left:1px solid rgba(212,176,106,.2); border-right:1px solid rgba(212,176,106,.2);
+  }
+  .scrollline { background:
+      repeating-linear-gradient(180deg, rgba(212,176,106,.15) 0 20px, transparent 20px 28px); width:1px;
+  }
+  details > summary { list-style:none; cursor:pointer; }
+  details > summary::-webkit-details-marker { display:none; }
+  /* sigil */
+  .sigil-big {
+    width:180px; height:180px;
+    background: radial-gradient(circle at center, rgba(224,160,64,.5), transparent 70%);
+    position:relative; border-radius:50%;
+    filter: drop-shadow(0 0 60px rgba(224,160,64,.4));
+  }
+  .sigil-big::before {
+    content:'שׁ'; position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Frank Ruhl Libre',serif; font-size:120px;
+    color:#ece1c4;
+    text-shadow: 0 0 40px rgba(224,160,64,.8), 0 0 80px rgba(196,90,58,.6);
+  }
+  .sigil-big::after {
+    content:''; position:absolute; inset:-10px;
+    border:1px solid rgba(212,176,106,.4); border-radius:50%;
+    animation: spin 60s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  /* manuscript style margin number */
+  .verse {
+    position:relative; padding-left:2.5rem;
+  }
+  .verse::before {
+    content: attr(data-v);
+    position:absolute; left:0; top:.25rem;
+    font-family: Cinzel, serif; font-size:.7rem;
+    color:#d4b06a; letter-spacing:.2em;
+  }
+  /* illustration plates */
+  .illust-plate {
+    aspect-ratio: 21 / 9;
+    min-height: 260px;
+    background:
+      radial-gradient(ellipse at center, rgba(212,176,106,.06) 0%, rgba(10,22,40,.95) 70%),
+      linear-gradient(135deg, #0a1628 0%, #11203a 100%);
+    position: relative;
+  }
+  .illust-plate.dark {
+    background:
+      radial-gradient(ellipse at center, rgba(196,90,58,.10) 0%, rgba(10,22,40,.95) 70%),
+      linear-gradient(135deg, #1a0a14 0%, #0a1628 100%);
+  }
+  .illust-plate::before {
+    content: ""; position: absolute; inset: 14px;
+    border: 1px dashed rgba(212,176,106,.18);
+    pointer-events: none;
+  }
+  .illust-corner {
+    position: absolute; width: 18px; height: 18px;
+    border-color: #d4b06a;
+  }
+  .illust-corner.tl { top: 6px; left: 6px; border-top: 2px solid; border-left: 2px solid; }
+  .illust-corner.tr { top: 6px; right: 6px; border-top: 2px solid; border-right: 2px solid; }
+  .illust-corner.bl { bottom: 6px; left: 6px; border-bottom: 2px solid; border-left: 2px solid; }
+  .illust-corner.br { bottom: 6px; right: 6px; border-bottom: 2px solid; border-right: 2px solid; }
+  .illust-glyph {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 96px; line-height: 1;
+    color: rgba(232,213,160,.4);
+    text-shadow: 0 0 30px rgba(212,176,106,.4);
+  }
+  .illust-plate.dark .illust-glyph {
+    color: rgba(224,160,64,.45);
+    text-shadow: 0 0 30px rgba(196,90,58,.5);
+  }
+  /* keyboard hint */
+  .kbd-hint {
+    position: fixed; bottom: 16px; right: 16px; z-index: 60;
+    display: flex; gap: 6px; align-items: center;
+    padding: 8px 12px;
+    background: rgba(5,8,16,.85); backdrop-filter: blur(10px);
+    border: 1px solid rgba(212,176,106,.3);
+    border-radius: 4px;
+    font-family: Cinzel, serif;
+    font-size: 10px; letter-spacing: .15em;
+    color: rgba(232,213,160,.7);
+  }
+  kbd {
+    display: inline-block;
+    padding: 2px 7px;
+    background: rgba(212,176,106,.12);
+    border: 1px solid rgba(212,176,106,.35);
+    border-radius: 3px;
+    font-family: monospace;
+    font-size: 11px;
+    color: #e8d5a0;
+  }
+  /* help modal */
+  #shortcut-help {
+    position: fixed; inset: 0; z-index: 80;
+    background: rgba(5,8,16,.92); backdrop-filter: blur(16px);
+    display: flex; align-items: center; justify-content: center;
+  }
+  #shortcut-help.hidden { display: none; }
+  @media (max-width: 767px) { .kbd-hint { display:none; } }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<header class="fixed top-0 inset-x-0 z-50 border-b border-gold/20 backdrop-blur-md bg-ink/70">
+  <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+    <a href="judges-roster.html" class="flex items-center gap-3 text-parch/80 hover:text-gold2 transition">
+      <span class="display tracking-[0.3em] text-xs">← BACK TO ROSTER</span>
+    </a>
+    <div class="hidden md:flex items-center gap-2 text-[11px] tracking-[0.3em] uppercase text-parch/50">
+      <a href="judges-roster.html" class="hover:text-gold">ROSTER</a>
+      <span>/</span>
+      <span class="text-gold/60">JUDGES</span>
+      <span>/</span>
+      <span class="text-gold2">SAMSON</span>
+    </div>
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">12 / 12</div>
+  </div>
+</header>
+
+<!-- HERO SCENE -->
+<section class="scene pt-20">
+  <div class="stars"></div>
+  <div class="embers"></div>
+
+  <!-- silhouette pillars on sides -->
+  <div class="pillar left-[8%] h-[70%]"></div>
+  <div class="pillar right-[8%] h-[70%]"></div>
+
+  <div class="absolute inset-0 vignette"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 pt-24 pb-12 text-center">
+    <div class="display text-gold/60 tracking-[0.5em] text-[11px]">— JUDGE TWELVE — THE FINAL SAVIOUR —</div>
+
+    <div class="mt-12 flex justify-center">
+      <div class="sigil-big"></div>
+    </div>
+
+    <h1 class="display text-7xl md:text-[10rem] text-parch text-shadow-gold leading-[0.85] uppercase mt-10">
+      SAMSON
+    </h1>
+    <div class="hebrew text-5xl md:text-7xl text-gold mt-6 tracking-wider">שִׁמְשׁוֹן</div>
+
+    <div class="ornate-line my-10 max-w-md mx-auto"></div>
+
+    <p class="serif italic text-2xl md:text-3xl text-parch/85 max-w-3xl mx-auto leading-snug">
+      "And the Spirit of the Lord came mightily upon him,<br/>
+      and he tare him as he would have rent a kid."
+    </p>
+    <p class="text-[11px] tracking-[0.4em] text-gold/70 mt-3">JUDGES 14:6</p>
+
+    <!-- info badges -->
+    <div class="mt-14 flex flex-wrap justify-center gap-3">
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">CLASS · BEAST / NAZIRITE</span>
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">TRIBE · DAN</span>
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">JUDGES 13-16</span>
+      <span class="px-4 py-2 gold-frame rounded-sm display tracking-[0.25em] text-[11px] text-gold">JUDGED · 20 YEARS</span>
+    </div>
+
+    <div class="mt-16 flex flex-col items-center gap-3">
+      <span class="display text-[10px] tracking-[0.4em] text-gold/60">SCROLL TO BEGIN</span>
+      <div class="scroll-indicator"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TAB NAV (sticky chapter nav) -->
+<nav class="sticky top-12 z-40 border-y border-gold/20 bg-ink/90 backdrop-blur-md">
+  <div class="max-w-7xl mx-auto px-6 flex justify-center overflow-x-auto">
+    <div class="flex gap-1 md:gap-3">
+      <a href="#origin"   class="px-4 md:px-6 py-4 display tracking-[0.25em] text-[11px] text-parch/60 border-b-2 border-transparent hover:text-gold2 hover:border-gold/40 transition whitespace-nowrap">I · ORIGIN</a>
+      <a href="#trial"    class="px-4 md:px-6 py-4 display tracking-[0.25em] text-[11px] text-parch/60 border-b-2 border-transparent hover:text-gold2 hover:border-gold/40 transition whitespace-nowrap">II · TRIAL</a>
+      <a href="#battle"   class="px-4 md:px-6 py-4 display tracking-[0.25em] text-[11px] text-parch/60 border-b-2 border-transparent hover:text-gold2 hover:border-gold/40 transition whitespace-nowrap">III · BATTLE</a>
+      <a href="#fall"     class="px-4 md:px-6 py-4 display tracking-[0.25em] text-[11px] text-parch/60 border-b-2 border-transparent hover:text-gold2 hover:border-gold/40 transition whitespace-nowrap">IV · FALL</a>
+      <a href="#legacy"   class="px-4 md:px-6 py-4 display tracking-[0.25em] text-[11px] text-parch/60 border-b-2 border-transparent hover:text-gold2 hover:border-gold/40 transition whitespace-nowrap">V · LEGACY</a>
+    </div>
+  </div>
+</nav>
+
+<!-- STAT DOSSIER STRIP -->
+<section class="border-b border-gold/15 bg-deep/60">
+  <div class="max-w-7xl mx-auto px-6 py-12 grid lg:grid-cols-3 gap-10">
+    <!-- profile -->
+    <div class="space-y-3">
+      <div class="display text-gold tracking-[0.4em] text-[11px]">— PROFILE —</div>
+      <div class="text-parch text-sm space-y-2 serif">
+        <div class="flex justify-between border-b border-gold/10 py-2"><span class="text-parch/60">Father</span><span>Manoah · 마노아</span></div>
+        <div class="flex justify-between border-b border-gold/10 py-2"><span class="text-parch/60">Vow</span><span>Nazirite · 나실인</span></div>
+        <div class="flex justify-between border-b border-gold/10 py-2"><span class="text-parch/60">Birthplace</span><span>Zorah · 소라</span></div>
+        <div class="flex justify-between border-b border-gold/10 py-2"><span class="text-parch/60">Adversary</span><span>Philistines · 블레셋</span></div>
+        <div class="flex justify-between border-b border-gold/10 py-2"><span class="text-parch/60">Death</span><span>Gaza · 가사 · Dagon's Temple</span></div>
+      </div>
+    </div>
+    <!-- stats -->
+    <div class="space-y-3">
+      <div class="display text-gold tracking-[0.4em] text-[11px]">— STATS —</div>
+      <div class="space-y-3 mt-2">
+        <div>
+          <div class="flex justify-between text-[11px] tracking-[0.25em] uppercase text-parch/70 mb-1"><span>Power</span><span class="text-gold2">10</span></div>
+          <div class="stat-bar"><div class="stat-fill crit" style="width:100%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-[11px] tracking-[0.25em] uppercase text-parch/70 mb-1"><span>Wrath</span><span class="text-gold2">9</span></div>
+          <div class="stat-bar"><div class="stat-fill crit" style="width:90%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-[11px] tracking-[0.25em] uppercase text-parch/70 mb-1"><span>Cunning</span><span class="text-gold2">6</span></div>
+          <div class="stat-bar"><div class="stat-fill" style="width:60%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-[11px] tracking-[0.25em] uppercase text-parch/70 mb-1"><span>Discipline</span><span class="text-gold2">3</span></div>
+          <div class="stat-bar"><div class="stat-fill weak" style="width:30%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-[11px] tracking-[0.25em] uppercase text-parch/70 mb-1"><span>Vow Keeping</span><span class="text-gold2">2</span></div>
+          <div class="stat-bar"><div class="stat-fill weak" style="width:20%"></div></div>
+        </div>
+      </div>
+    </div>
+    <!-- abilities -->
+    <div class="space-y-3">
+      <div class="display text-gold tracking-[0.4em] text-[11px]">— ABILITIES —</div>
+      <ul class="space-y-2 text-sm serif text-parch/85">
+        <li class="flex gap-2"><span class="text-gold">⚔</span> <span><b class="text-gold2">Lion Sunder</b> — 사자를 맨손으로 찢음 (Judg 14:6)</span></li>
+        <li class="flex gap-2"><span class="text-gold">🦊</span> <span><b class="text-gold2">300 Foxfire</b> — 여우 300마리 꼬리 횃불 (15:4-5)</span></li>
+        <li class="flex gap-2"><span class="text-gold">🦴</span> <span><b class="text-gold2">Jawbone Strike</b> — 나귀 턱뼈로 1,000명 (15:15)</span></li>
+        <li class="flex gap-2"><span class="text-gold">🚪</span> <span><b class="text-gold2">Gate Carry</b> — 가사 성문을 어깨에 메다 (16:3)</span></li>
+        <li class="flex gap-2"><span class="text-gold">🏛</span> <span><b class="text-gold2">Pillar Collapse</b> — 다곤 신전 붕괴 (16:30)</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- I · ORIGIN -->
+<section id="origin" class="relative py-32 border-b border-gold/15">
+  <div class="absolute top-10 right-6 chapter-num select-none">I</div>
+  <div class="max-w-5xl mx-auto px-6 relative">
+    <div class="display text-gold tracking-[0.5em] text-xs">CHAPTER ONE</div>
+    <h2 class="display text-5xl md:text-7xl text-parch mt-2 uppercase">Origin</h2>
+    <div class="serif italic text-gold2 text-2xl mt-2">— 출생과 부르심 —</div>
+    <div class="ornate-line my-8 max-w-xs"></div>
+
+    <div class="illust-plate gold-frame rounded-sm my-10 overflow-hidden">
+      <img src="images/samson-origin.png" alt="Scene I — The Promise of Manoah" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+      <span class="illust-corner tl z-10"></span><span class="illust-corner tr z-10"></span>
+      <span class="illust-corner bl z-10"></span><span class="illust-corner br z-10"></span>
+      <div class="absolute inset-x-0 bottom-3 text-center z-10">
+        <div class="display text-gold tracking-[0.4em] text-[10px] inline-block px-3 py-1.5 bg-ink/70 backdrop-blur-sm rounded-sm">— SCENE I · THE PROMISE OF MANOAH —</div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-8 items-start">
+      <div class="md:col-span-7 serif text-parch/90 text-lg leading-relaxed space-y-5">
+        <p class="drop">단의 지파, 소라 사람 마노아의 아내는 잉태하지 못하는 자였다. 그러나 여호와의 사자가 그녀에게 나타나 한 아들을 약속했다. 그 아이는 모태에서부터 <span class="text-gold2">나실인</span>이 될 것이며 — 포도주를 마시지 말고, 부정한 것을 먹지 말며, 머리에 삭도를 대지 말 것이라.</p>
+
+        <p>그 아이가 자라자 여호와께서 복을 주셨고, 단 진영에서 여호와의 영이 비로소 그를 감동시키기 시작하셨다.</p>
+      </div>
+
+      <aside class="md:col-span-5 gold-frame rounded-sm p-6 bg-deep/40">
+        <div class="display text-gold tracking-[0.3em] text-[11px] mb-3">— THE NAZIRITE VOW —</div>
+        <div class="hebrew text-2xl text-gold2 mb-3">נָזִיר</div>
+        <ul class="space-y-3 text-parch/85 text-sm serif">
+          <li class="verse" data-v="I.">포도주와 독주를 멀리할 것</li>
+          <li class="verse" data-v="II.">시체를 만져 부정해지지 말 것</li>
+          <li class="verse" data-v="III.">머리에 삭도를 대지 말 것</li>
+        </ul>
+        <p class="text-[12px] text-parch/60 mt-4 italic">민수기 6장 · Judges 13:5</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- II · TRIAL -->
+<section id="trial" class="relative py-32 border-b border-gold/15 bg-deep/40">
+  <div class="absolute top-10 right-6 chapter-num select-none">II</div>
+  <div class="max-w-5xl mx-auto px-6 relative">
+    <div class="display text-gold tracking-[0.5em] text-xs">CHAPTER TWO</div>
+    <h2 class="display text-5xl md:text-7xl text-parch mt-2 uppercase">Trial</h2>
+    <div class="serif italic text-gold2 text-2xl mt-2">— 사자, 꿀, 그리고 수수께끼 —</div>
+    <div class="ornate-line my-8 max-w-xs"></div>
+
+    <div class="illust-plate gold-frame rounded-sm my-10 overflow-hidden">
+      <img src="images/samson-trial.png" alt="Scene II — The Lion of Timnah" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+      <span class="illust-corner tl z-10"></span><span class="illust-corner tr z-10"></span>
+      <span class="illust-corner bl z-10"></span><span class="illust-corner br z-10"></span>
+      <div class="absolute inset-x-0 bottom-3 text-center z-10">
+        <div class="display text-gold tracking-[0.4em] text-[10px] inline-block px-3 py-1.5 bg-ink/70 backdrop-blur-sm rounded-sm">— SCENE II · THE LION OF TIMNAH —</div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-8">
+      <div class="md:col-span-7 serif text-parch/90 text-lg leading-relaxed space-y-5">
+        <p class="drop">딤나에서 한 블레셋 여인을 보고 사랑하게 된다. 부모의 만류에도 그는 뜻을 굽히지 않는다 — 본문은 말한다, "그것이 여호와께로부터 난 것" 이라고. 가는 길에 어린 사자가 으르렁대며 그를 마주치자, 여호와의 영이 임하니 그가 사자를 염소 새끼 찢듯 찢었다.</p>
+
+        <p>며칠 후 그 사자의 사체에 벌 떼와 꿀이 있는 것을 발견하고는 손에 떠서 먹었다. 잔치에서 그는 수수께끼를 낸다 —</p>
+      </div>
+
+      <blockquote class="md:col-span-5 gold-frame rounded-sm p-8 bg-ink/60">
+        <div class="display text-gold tracking-[0.3em] text-[11px] mb-3">— RIDDLE OF SAMSON —</div>
+        <div class="serif italic text-2xl text-parch leading-snug">
+          "먹는 자에게서 먹는 것이 나오고,<br/>
+          <span class="text-gold2">강한 자에게서 단 것이 나왔느니라.</span>"
+        </div>
+        <div class="ornate-line my-4"></div>
+        <p class="text-[12px] tracking-[0.3em] uppercase text-gold/70">Judges 14:14</p>
+        <p class="text-parch/70 text-sm serif italic mt-3">— 7일을 풀지 못한 블레셋 사람 30명. 신부의 눈물이 답을 빼냈다.</p>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- III · BATTLE -->
+<section id="battle" class="relative py-32 border-b border-gold/15">
+  <div class="absolute top-10 right-6 chapter-num select-none">III</div>
+  <div class="max-w-5xl mx-auto px-6 relative">
+    <div class="display text-gold tracking-[0.5em] text-xs">CHAPTER THREE</div>
+    <h2 class="display text-5xl md:text-7xl text-parch mt-2 uppercase">Battle</h2>
+    <div class="serif italic text-gold2 text-2xl mt-2">— 여우, 턱뼈, 성문 —</div>
+    <div class="ornate-line my-8 max-w-xs"></div>
+
+    <div class="illust-plate gold-frame rounded-sm my-10 overflow-hidden">
+      <img src="images/samson-battle.png" alt="Scene III — The Jawbone at Ramath-Lehi" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+      <span class="illust-corner tl z-10"></span><span class="illust-corner tr z-10"></span>
+      <span class="illust-corner bl z-10"></span><span class="illust-corner br z-10"></span>
+      <div class="absolute inset-x-0 bottom-3 text-center z-10">
+        <div class="display text-gold tracking-[0.4em] text-[10px] inline-block px-3 py-1.5 bg-ink/70 backdrop-blur-sm rounded-sm">— SCENE III · THE JAWBONE AT RAMATH-LEHI —</div>
+      </div>
+    </div>
+
+    <p class="serif text-parch/90 text-lg leading-relaxed mb-12 max-w-3xl drop">
+      신부가 다른 자에게 주어졌음을 안 그는 분노한다. 이후 그의 삶은 한 사람 군대였다 — 비공식 전쟁, 피로 갚는 셈, 그러나 본문이 거듭 말하길 "여호와께로부터 난 것" 이었다. 블레셋과의 단판이 시작된 셈이다.</p>
+
+    <div class="grid md:grid-cols-3 gap-px bg-gold/20">
+      <article class="bg-deep p-8">
+        <div class="display text-6xl text-samson">300</div>
+        <h3 class="display text-2xl text-parch mt-3 uppercase">Foxes</h3>
+        <p class="serif text-parch/75 mt-2 text-[15px] leading-relaxed">
+          여우 300마리를 잡아 꼬리 끝에 횃불을 묶고 둘씩 묶어 곡식밭으로 풀어놓다. 추수 직전 블레셋의 곡식, 포도원, 감람나무가 모두 잿더미.
+        </p>
+        <div class="text-[11px] tracking-[0.3em] text-gold/60 mt-4">Judges 15:4-5</div>
+      </article>
+
+      <article class="bg-deep p-8">
+        <div class="display text-6xl text-samson">1,000</div>
+        <h3 class="display text-2xl text-parch mt-3 uppercase">Slain</h3>
+        <p class="serif text-parch/75 mt-2 text-[15px] leading-relaxed">
+          유다 사람들에게 포박되어 넘겨졌으나, 새 줄이 불탄 삼처럼 끊어진다.
+          나귀의 새 턱뼈를 손에 잡아 1,000명을 죽인다. 그 자리는 라맛 레히 — "턱뼈의 산."
+        </p>
+        <div class="text-[11px] tracking-[0.3em] text-gold/60 mt-4">Judges 15:15-17</div>
+      </article>
+
+      <article class="bg-deep p-8">
+        <div class="display text-6xl text-samson">1</div>
+        <h3 class="display text-2xl text-parch mt-3 uppercase">Gate</h3>
+        <p class="serif text-parch/75 mt-2 text-[15px] leading-relaxed">
+          가사에서 매복을 알아챈 그는 한밤중 일어나 성문 두 짝과 두 문설주를 빗장째 뽑아 어깨에 메고 헤브론 앞 산꼭대기까지 끌고 간다.
+        </p>
+        <div class="text-[11px] tracking-[0.3em] text-gold/60 mt-4">Judges 16:3</div>
+      </article>
+    </div>
+
+    <blockquote class="mt-12 max-w-3xl mx-auto text-center">
+      <div class="serif italic text-2xl text-parch leading-snug">
+        "내가 나귀 턱뼈로 한 더미, 두 더미를 쌓았음이여,<br/>
+        <span class="text-gold2">나귀 턱뼈로 천 명을 죽였도다."</span>
+      </div>
+      <div class="text-[11px] tracking-[0.3em] text-gold/70 mt-3">JUDGES 15:16 · SAMSON'S SONG</div>
+    </blockquote>
+  </div>
+</section>
+
+<!-- IV · FALL -->
+<section id="fall" class="relative py-32 border-b border-gold/15"
+         style="background: linear-gradient(180deg, #0a1628 0%, #1a0a14 100%);">
+  <div class="absolute top-10 right-6 chapter-num select-none">IV</div>
+  <div class="max-w-5xl mx-auto px-6 relative">
+    <div class="display text-blood tracking-[0.5em] text-xs">CHAPTER FOUR · THE TURNING</div>
+    <h2 class="display text-5xl md:text-7xl text-ember mt-2 uppercase">The Fall</h2>
+    <div class="serif italic text-parch/80 text-2xl mt-2">— 들릴라, 비밀, 그리고 어둠 —</div>
+    <div class="ornate-line my-8 max-w-xs" style="background: linear-gradient(90deg, transparent, #c45a3a 20%, #c45a3a 80%, transparent);"></div>
+
+    <div class="illust-plate dark rounded-sm my-10 overflow-hidden" style="border:1px solid rgba(196,90,58,.4);">
+      <img src="images/samson-fall.png" alt="Scene IV — Sorek by Lamplight" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+      <span class="illust-corner tl z-10" style="border-color:#c45a3a;"></span>
+      <span class="illust-corner tr z-10" style="border-color:#c45a3a;"></span>
+      <span class="illust-corner bl z-10" style="border-color:#c45a3a;"></span>
+      <span class="illust-corner br z-10" style="border-color:#c45a3a;"></span>
+      <div class="absolute inset-x-0 bottom-3 text-center z-10">
+        <div class="display tracking-[0.4em] text-[10px] inline-block px-3 py-1.5 bg-ink/70 backdrop-blur-sm rounded-sm" style="color:#c45a3a;">— SCENE IV · SOREK BY LAMPLIGHT —</div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-10 items-start">
+      <div class="md:col-span-7 serif text-parch/90 text-lg leading-relaxed space-y-5">
+        <p class="drop"><span style="color:#c45a3a">소</span>렉 골짜기, 들릴라. 블레셋 방백들이 은 1,100세겔씩을 약속하며 그의 힘의 비밀을 캐달라 한다. 세 번을 그는 거짓으로 답한다 — 새 활줄, 새 밧줄, 일곱 머리타래.</p>
+
+        <p>네 번째, 그녀가 매일 졸라 그의 마음이 죽기까지 답답하게 되었을 때, 그가 진심을 토해낸다 —</p>
+
+        <blockquote class="border-l-2 border-ember pl-5 italic text-parch/95 text-xl">
+          "내 머리에 삭도를 대지 아니하였나니 이는 내가 모태에서부터 하나님의 나실인이 되었음이라. 만일 내 머리가 밀리면 내 힘이 내게서 떠나고…"
+        </blockquote>
+
+        <p>그가 그녀의 무릎에서 잠든 사이, 사람을 시켜 일곱 머리카락을 밀게 한다.
+        <span class="text-ember">"여호와께서 자기를 떠나신 줄을 알지 못하더라."</span></p>
+
+        <p>그들은 그의 눈을 빼고, 놋줄로 매어 가사로 끌어가, 옥중에서 맷돌을 돌리게 했다.</p>
+      </div>
+
+      <aside class="md:col-span-5 space-y-6">
+        <div class="gold-frame rounded-sm p-6 bg-ink/60" style="background: linear-gradient(#1a0a14,#1a0a14) padding-box, linear-gradient(135deg, #c45a3a 0%, #6a2515 50%, #c45a3a 100%) border-box;">
+          <div class="display tracking-[0.3em] text-[11px] mb-3" style="color:#e0a040">— THE PRICE —</div>
+          <div class="space-y-3 text-sm serif text-parch/85">
+            <div class="flex justify-between border-b border-ember/30 py-2">
+              <span class="text-parch/60">Blade</span><span>일곱 머리타래</span>
+            </div>
+            <div class="flex justify-between border-b border-ember/30 py-2">
+              <span class="text-parch/60">Eyes</span><span>두 눈을 빼앗김</span>
+            </div>
+            <div class="flex justify-between border-b border-ember/30 py-2">
+              <span class="text-parch/60">Chains</span><span>놋줄로 결박</span>
+            </div>
+            <div class="flex justify-between border-b border-ember/30 py-2">
+              <span class="text-parch/60">Labor</span><span>가사 옥에서 맷돌질</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <div class="hebrew text-3xl text-ember">נָסַר יְהוָה מֵעָלָיו</div>
+          <p class="serif italic text-parch/70 mt-2">"여호와께서 자기를 떠나신 줄을 알지 못하더라."</p>
+          <p class="text-[11px] tracking-[0.3em] text-ember/80 mt-2">JUDGES 16:20</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- V · LEGACY -->
+<section id="legacy" class="relative py-32 border-b border-gold/15">
+  <div class="absolute top-10 right-6 chapter-num select-none">V</div>
+  <div class="max-w-5xl mx-auto px-6 relative">
+    <div class="display text-gold tracking-[0.5em] text-xs">CHAPTER FIVE · THE LAST PRAYER</div>
+    <h2 class="display text-5xl md:text-7xl text-parch mt-2 uppercase">Legacy</h2>
+    <div class="serif italic text-gold2 text-2xl mt-2">— 두 기둥과 더 큰 승리 —</div>
+    <div class="ornate-line my-8 max-w-xs"></div>
+
+    <div class="illust-plate gold-frame rounded-sm my-10 overflow-hidden">
+      <img src="images/samson-legacy.png" alt="Scene V — Between Two Pillars" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+      <span class="illust-corner tl z-10"></span><span class="illust-corner tr z-10"></span>
+      <span class="illust-corner bl z-10"></span><span class="illust-corner br z-10"></span>
+      <div class="absolute inset-x-0 bottom-3 text-center z-10">
+        <div class="display text-gold tracking-[0.4em] text-[10px] inline-block px-3 py-1.5 bg-ink/70 backdrop-blur-sm rounded-sm">— SCENE V · BETWEEN TWO PILLARS —</div>
+      </div>
+    </div>
+
+    <div class="serif text-parch/90 text-lg leading-relaxed space-y-6 max-w-3xl">
+      <p class="drop">머리카락이 다시 자라나기 시작했다. 본문은 단 한 줄로 그것을 지나친다 — 그러나 그 한 줄에 모든 회복이 담겨 있다.</p>
+
+      <p>블레셋 방백들이 다곤에게 큰 제사를 드리며 삼손을 끌어내 조롱한다. 신전엔 남녀 약 3,000명. 그가 자기 손을 잡은 소년에게 묻는다, "이 집을 버틴 두 기둥을 더듬게 하라."</p>
+
+      <p>그리고 마지막 기도 —</p>
+
+      <blockquote class="serif italic text-3xl md:text-4xl text-gold2 leading-snug border-l-2 border-gold pl-6 my-8">
+        "주 여호와여 구하옵나니 나를 생각하옵소서.<br/>
+        하나님이여 구하옵나니 이번만 나를 강하게 하사<br/>
+        <span class="text-parch">나의 두 눈을 뺀 원수를 단번에 갚게 하옵소서."</span>
+      </blockquote>
+
+      <p>두 가운데 기둥을 끌어안고, 오른손과 왼손에 의지해 힘써 굽히매, 신전이 방백들과 모든 백성 위에 무너졌다.
+      <span class="text-gold2 font-semibold">그가 죽을 때 죽인 자가 살았을 때 죽인 자보다 더 많았다.</span></p>
+    </div>
+
+    <!-- final stat -->
+    <div class="mt-16 grid md:grid-cols-3 gap-px bg-gold/20">
+      <div class="bg-deep p-8 text-center">
+        <div class="display text-5xl text-gold">3,000+</div>
+        <div class="text-[11px] tracking-[0.3em] uppercase text-parch/60 mt-2">In One Collapse</div>
+      </div>
+      <div class="bg-deep p-8 text-center">
+        <div class="display text-5xl text-gold">20y</div>
+        <div class="text-[11px] tracking-[0.3em] uppercase text-parch/60 mt-2">Years Judged</div>
+      </div>
+      <div class="bg-deep p-8 text-center">
+        <div class="display text-5xl text-gold">XII</div>
+        <div class="text-[11px] tracking-[0.3em] uppercase text-parch/60 mt-2">Last Of The Judges</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMENTARY / FAITH HALL OF FAME -->
+<section class="relative py-24 bg-deep/40 border-b border-gold/15">
+  <div class="max-w-5xl mx-auto px-6 text-center">
+    <div class="display text-gold tracking-[0.5em] text-xs">— ECHOES —</div>
+    <h3 class="display text-3xl md:text-5xl text-parch mt-3 uppercase">Hebrews Hall of Faith</h3>
+    <div class="ornate-line my-6 max-w-xs mx-auto"></div>
+    <blockquote class="serif italic text-2xl text-parch/85 leading-relaxed max-w-3xl mx-auto">
+      "내가 무슨 말을 더 하리요. 기드온, 바락, 삼손과 입다와 다윗과 사무엘과 및 선지자들의 일을 말하려면 내게 시간이 부족하리로다."
+    </blockquote>
+    <p class="text-[11px] tracking-[0.3em] text-gold/70 mt-4">HEBREWS 11:32</p>
+    <p class="serif italic text-parch/60 mt-6">— 신약은 그를 비극이 아니라 <span class="text-gold2">믿음의 명단</span>에 올려놓는다.</p>
+  </div>
+</section>
+
+<!-- PREV / NEXT -->
+<section class="border-b border-gold/15 bg-ink">
+  <div class="max-w-7xl mx-auto px-6 py-10 grid md:grid-cols-2 gap-px bg-gold/20">
+    <a href="judge-abdon.html" class="bg-deep p-8 hover:bg-mid transition group">
+      <div class="display tracking-[0.3em] text-[11px] text-gold/70">← PREVIOUS</div>
+      <div class="display text-3xl text-parch mt-2 group-hover:text-gold2">ABDON</div>
+      <div class="serif italic text-parch/60 mt-1">압돈 · Judge XI</div>
+    </a>
+    <a href="judges-roster.html" class="bg-deep p-8 hover:bg-mid transition group md:text-right">
+      <div class="display tracking-[0.3em] text-[11px] text-gold/70">RETURN →</div>
+      <div class="display text-3xl text-parch mt-2 group-hover:text-gold2">JUDGES OF ISRAEL</div>
+      <div class="serif italic text-parch/60 mt-1">전체 로스터로 돌아가기</div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-ink/80 backdrop-blur-sm">
+  <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-4">
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">
+      © NON-COMMERCIAL · CHARACTER DETAIL — JUDGE XII · SAMSON
+    </div>
+    <div class="hebrew text-2xl text-gold/60">שִׁמְשׁוֹן · בֶּן־מָנוֹחַ</div>
+    <div class="text-[11px] tracking-[0.3em] uppercase text-parch/50">
+      BUILT WITH <span class="text-gold">LAZYWEB MCP</span> · REF · SHADOWVERSE WORLD
+    </div>
+  </div>
+</footer>
+
+<!-- KEYBOARD HINT (always visible) -->
+<script src="judges-app.js"></script>
+
+</body>
+</html>
